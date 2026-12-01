@@ -1,6 +1,6 @@
 # For the Thursday review team
 
-**Repository:** `I2GDS_Class_Project` (private)
+**Repository:** `LiLabAtVT/I2GDS2026`, folder `FinalIndividualProject/Elowen_Cox`
 
 Thank you for running this. What follows is everything you need, and what I
 would most like to learn from you.
@@ -25,7 +25,8 @@ the biology.
 ## The run
 
 ```bash
-git clone <repo-url> I2GDS_Class_Project && cd I2GDS_Class_Project
+git clone https://github.com/LiLabAtVT/I2GDS2026.git
+cd I2GDS2026/FinalIndividualProject/Elowen_Cox
 cp config/arc.example.yaml config/arc.yaml && $EDITOR config/arc.yaml
 cp ~/Downloads/10038_2019_684_MOESM1_ESM.pdf resources/manual_inputs/
 

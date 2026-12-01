@@ -79,8 +79,8 @@ hard-code `-1` anywhere.
 
 ```bash
 # On a TinkerCliffs login node
-git clone <this-repo-url> I2GDS_Class_Project
-cd I2GDS_Class_Project
+git clone https://github.com/LiLabAtVT/I2GDS2026.git
+cd I2GDS2026/FinalIndividualProject/Elowen_Cox
 
 # 1. Fill in the three required settings (Slurm account, project dir, scratch dir)
 cp config/arc.example.yaml config/arc.yaml

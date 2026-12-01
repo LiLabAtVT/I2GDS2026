@@ -23,7 +23,7 @@ If you are setting up on ARC, copy it across directly rather than expecting a
 
 ```bash
 scp "10038_2019_684_MOESM1_ESM.pdf" \
-    <user>@tinkercliffs1.arc.vt.edu:~/<repo>/resources/manual_inputs/
+    <user>@tinkercliffs1.arc.vt.edu:~/I2GDS2026/FinalIndividualProject/Elowen_Cox/resources/manual_inputs/
 ```
 
 ## Why a PDF is a pipeline input at all
