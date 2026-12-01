@@ -132,6 +132,10 @@ fi
 # 1-5. the pipeline
 # -----------------------------------------------------------------------------
 step "1/5  Environment check"
+# A fresh clone has no Slurm profile yet (it is gitignored), and the environment
+# check fails without one. Render it first; it is idempotent. If config/arc.yaml
+# is unfilled the render fails quietly and 00_check_environment.sh reports why.
+bash scripts/05_render_slurm_profile.sh >/dev/null 2>&1 || true
 bash scripts/00_check_environment.sh
 
 if ((SKIP_FETCH)); then
