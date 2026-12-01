@@ -1,0 +1,46 @@
+# =============================================================================
+# workflow/profiles/arc.template.yaml  --  TEMPLATE, not a usable profile
+# =============================================================================
+# Rendered to workflow/profiles/arc/config.yaml by
+# scripts/05_render_slurm_profile.sh, substituting @...@ from config/arc.yaml.
+#
+# Kept OUTSIDE the profile directory on purpose: a file named config*.yaml
+# sitting next to the real profile can be picked up by the profile loader, and
+# a template full of @MARKERS@ then reaches Snakemake as resource values.
+#
+# NOTE ON QUOTING -- this is the subtle part.
+#   Snakemake evaluates each default-resources value as a PYTHON EXPRESSION.
+#   A YAML mapping of  slurm_account: "introtogds"  hands Snakemake the bare
+#   token introtogds, which it tries to evaluate as a name -> NameError.
+#   String values therefore need quotes INSIDE the value, which is why the
+#   list form below reads  slurm_account='introtogds'  with single quotes
+#   nested in the YAML string. Numbers are left unquoted; they evaluate fine.
+# =============================================================================
+
+executor: slurm
+jobs: 20
+latency-wait: 60
+rerun-incomplete: true
+keep-going: false
+printshellcmds: true
+use-conda: true
+conda-frontend: conda
+
+# Rules that need an ARC module declare it with `envmodules:`. Without this
+# flag Snakemake ignores those declarations and the tool is simply absent on
+# the compute node -- a login-node `module load` does not propagate into a job.
+use-envmodules: true
+
+default-resources:
+  - "slurm_account='@SLURM_ACCOUNT@'"
+  - "slurm_partition='@PARTITION@'"
+  - "qos='@QOS@'"
+  - "constraint='@CONSTRAINT@'"
+  - "runtime=240"
+  - "mem_mb=16000"
+  - "cpus_per_task=4"
+
+# Per-rule resources are NOT set here. They are computed in the Snakefile from
+# the `resources:` block of config/arc.yaml, so one file governs both the
+# scheduler request and the documentation. A set-resources block here would
+# silently override that.

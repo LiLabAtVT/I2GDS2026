@@ -1,0 +1,90 @@
+# =============================================================================
+# config/modules.yaml
+# =============================================================================
+#
+# Site module versions, PINNED. Verified present in ARC's software table
+# (docs.arc.vt.edu/software/01table.html) on 2026-11-12.
+#
+# Why pin to site modules instead of conda: a conda environment re-solves at
+# install time, so two people running "the same" pipeline six months apart can
+# get different versions of everything. A named EasyBuild module is the same
+# build every time, and it is the build ARC actually supports.
+#
+# If a module here stops resolving, ARC has rotated its stack. Do not silently
+# substitute a different version -- bump it here AND record the change in
+# docs/05_assumptions_register.md, because a version change can move results.
+#
+# Check a name with:  module spider <name>
+# =============================================================================
+
+snakemake: snakemake/8.27.0-foss-2024a
+python: Python/3.12.3-GCCcore-13.3.0
+r: R/4.5.2-gfbf-2025b   # 4.4.1-gfbf-2023b was pinned and does not exist
+                        # on ARC; spider lists 4.3.2-gfbf-2023a,
+                        # 4.4.2-gfbf-2024a, 4.5.2-gfbf-2025b.
+                        #
+                        # Moved 4.4.2 -> 4.5.2 on 2026-11-15. Under 4.4.2,
+                        # CRAN served no `Deriv` (doBy needs it, lme4 needs
+                        # doBy, glmmTMB needs lme4), and the only CMake
+                        # available for nloptr was built against
+                        # GCCcore-15.2.0 while 4.4.2 uses GCCcore-13.3.0 --
+                        # lme4 then compiled and failed at load with
+                        # "undefined symbol: __cxa_call_terminate".
+                        # 2025b carries the newer GCCcore, so the toolchains
+                        # agree and current CRAN sources apply.
+                        #
+                        # Scientifically free: the paper used R 4.2.2, which
+                        # ARC does not have, so this gap was already open and
+                        # recorded in docs/11. R is used only for the analysis
+                        # layer; no pipeline module depends on it.
+                        #
+                        # COST: R_LIBS_USER is version-scoped
+                        # (~/R/tinkercliffs-rome/<version>), so DESeq2 and
+                        # zCompositions must be reinstalled under 4.5.2. The
+                        # 4.4.2 library is left in place, not deleted.
+# gfbf-2024a deliberately: same toolchain generation as snakemake/8.27.0-foss-2024a.
+# ARC also offers 3.7.2, 3.8.2 and 3.10.5; the figure code uses only stable
+# matplotlib APIs (patches, gridspec, Path) so any of them would render it, but
+# mixing toolchain generations is how you end up debugging a linker error.
+matplotlib: matplotlib/3.9.2-gfbf-2024a
+blast: BLAST+/2.14.1-gompi-2023a
+diamond: DIAMOND/2.1.8-GCC-12.3.0
+hmmer: HMMER/3.4-gompi-2023a
+mmseqs2: MMseqs2/14-7e284-gompi-2023a
+orthofinder: OrthoFinder/2.5.5-foss-2023a
+mafft: MAFFT/7.526-GCC-13.2.0-with-extensions
+trimal: trimAl/1.4.1-GCCcore-12.3.0
+iqtree: IQ-TREE/2.3.6-gompi-2023a
+raxmlng: RAxML-NG/1.2.2-GCC-13.2.0
+fasttree: FastTree/2.2-GCCcore-13.3.0
+busco: BUSCO/5.8.2-foss-2023a
+prodigal: prodigal/2.6.3-GCCcore-12.3.0
+trnascan: tRNAscan-SE/2.0.12-foss-2023a
+infernal: Infernal/1.1.5-foss-2023a
+minimap2: minimap2/2.28-GCCcore-13.2.0
+bowtie2: Bowtie2/2.5.4-GCC-13.3.0
+hisat2: HISAT2/2.2.1-gompi-2023a
+salmon: Salmon/1.10.3-GCC-12.3.0
+subread: Subread/2.0.6-GCC-12.3.0
+fastp: fastp/0.23.4-GCC-13.2.0
+fastqc: FastQC/0.12.1-Java-11
+multiqc: MultiQC/1.22.3-foss-2023b
+samtools: SAMtools/1.21-GCC-13.3.0
+bedtools: BEDTools/2.31.1-GCC-13.3.0
+eggnog: eggnog-mapper/2.1.12-foss-2023a
+sratoolkit: SRA-Toolkit/3.2.0-gompi-2024a
+entrezdirect: EntrezDirect/24.4.20250710
+qiime2: QIIME2/2025.10-amplicon
+biopython: Biopython/1.84-foss-2024a
+apptainer: ""   # site default; `module load apptainer` or already on PATH
+
+# -----------------------------------------------------------------------------
+# NOT AVAILABLE AS SITE MODULES -- these need conda or Apptainer.
+# Listed here so the gap is visible rather than discovered at runtime.
+# -----------------------------------------------------------------------------
+# checkm2   -> workflow/envs/checkm2.yaml
+#              NOTE: the 2020 paper used CheckM (v1) with the Chlamydiae
+#              taxon_set. CheckM2 is a DIFFERENT tool with a different model.
+#              This is a published-method discrepancy, not an equivalence.
+#              See docs/05_assumptions_register.md A-07.
+# mcscanx   -> workflow/envs/synteny.yaml

@@ -1,0 +1,24 @@
+# The F-box cluster region of Neochlamydia sp. S13 chromosome 1, in both
+# identifier namespaces. Coordinates and INSDC products read from AP017977.1;
+# MiGAP identifiers from the 2020 annotation supplement. Verified 2026-11-12.
+#
+# in_paper_cluster: TRUE for the 14 genes the 2020 paper describes as the
+# tandem F-box array ("NCS13_1_0045-0058", 14 genes).
+migap_id	insdc_locus_tag	start	end	length_bp	strand	in_paper_cluster	insdc_product
+NCS13_1_0044.1	NCS13_1_0043	66360	67706	1347	+	FALSE	hypothetical protein
+NCS13_1_0045.1	NCS13_1_0044	68000	68215	216	-	TRUE	Uncharacterized protein
+NCS13_1_0046.1	NCS13_1_0045	68534	68911	378	-	TRUE	hypothetical protein
+NCS13_1_0047.1	NCS13_1_0046	69369	69605	237	-	TRUE	GA15183, isoform B
+NCS13_1_0048.1	NCS13_1_0047	69925	70299	375	-	TRUE	hypothetical protein
+NCS13_1_0049.1	NCS13_1_0048	70447	70821	375	-	TRUE	hypothetical protein
+NCS13_1_0050.1	NCS13_1_0049	70966	71343	378	-	TRUE	Uncharacterized protein
+NCS13_1_0051.1	NCS13_1_0050	71489	71863	375	-	TRUE	hypothetical protein
+NCS13_1_0052.1	NCS13_1_0051	72008	72382	375	-	TRUE	F-box only protein 11
+NCS13_1_0053.1	NCS13_1_0052	72528	72911	384	-	TRUE	hypothetical protein
+NCS13_1_0054.1	NCS13_1_0053	73228	73608	381	-	TRUE	hypothetical protein
+NCS13_1_0055.1	NCS13_1_0054	73753	74130	378	-	TRUE	hypothetical protein
+NCS13_1_0056.1	NCS13_1_0055	74448	74822	375	-	TRUE	F-box/LRR-repeat protein 12-like protein
+NCS13_1_0057.1	NCS13_1_0056	74968	75351	384	-	TRUE	AAEL004875-PA
+NCS13_1_0058.1	NCS13_1_0057	75571	75783	213	-	TRUE	Ankyrin repeat containing protein
+NCS13_1_0059.1	NCS13_1_0058	76922	79102	2181	+	FALSE	Uncharacterized protein
+NCS13_1_0060.1	NCS13_1_0059	79991	80965	975	+	FALSE	Putative glycosyltransferase

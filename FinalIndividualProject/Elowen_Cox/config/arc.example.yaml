@@ -1,0 +1,185 @@
+# =============================================================================
+# config/arc.example.yaml
+# =============================================================================
+#
+# Copy to config/arc.yaml and replace every REQUIRED_USER_SETTING.
+# config/arc.yaml is gitignored so that no one's account string or paths are
+# ever committed.
+#
+# NOTHING IN THIS FILE IS GUESSED. The cluster facts below were read from
+# docs.arc.vt.edu on 2026-11-12 and are cited inline. The three values you must
+# supply are the three that are specific to YOU and cannot be looked up by
+# anyone else -- they are left as sentinels so that a mistyped or forgotten
+# value fails immediately and loudly rather than running a job under someone
+# else's allocation or writing to a path that does not exist.
+#
+# 00_check_environment.sh refuses to proceed while any REQUIRED_USER_SETTING
+# remains.
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# YOU MUST SET THESE THREE
+# -----------------------------------------------------------------------------
+
+# Your Slurm account (the "-A" / "--account" value).
+# Find it with:   sacctmgr show assoc user=$USER format=account%30,partition%20
+# or look at your project in https://coldfront.arc.vt.edu
+# This is NOT your PID and NOT your PI's name; it is an allocation string.
+slurm_account: REQUIRED_USER_SETTING
+
+# Your project (group) storage directory, for results that must outlive scratch.
+# Typically /projects/<allocation-name>. Confirm with:   ls -ld /projects/*
+# Requested by a PI through ColdFront; 50 TB per PI at no cost.
+# NOTE: project storage is NOT backed up.
+project_dir: REQUIRED_USER_SETTING
+
+# Your scratch directory on the cluster you will run on.
+# Normally /scratch/$USER -- but each cluster has its OWN scratch, so scratch
+# written on TinkerCliffs is invisible from Owl or Falcon.
+# If /scratch/$USER does not exist yet, force its creation with:
+#     srun --account=<your account> ls -l /scratch/$USER
+scratch_dir: REQUIRED_USER_SETTING
+
+# -----------------------------------------------------------------------------
+# Cluster facts (verified from ARC documentation -- change only if ARC does)
+# -----------------------------------------------------------------------------
+
+cluster: tinkercliffs
+login_nodes:
+  - tinkercliffs1.arc.vt.edu
+  - tinkercliffs2.arc.vt.edu
+
+partition: normal_q
+
+# Quality of Service. tc_normal_base is the default and is right for this work.
+#   tc_normal_base   priority 1000, max wall  7-00:00:00, usage factor 1
+#   tc_normal_long   priority  500, max wall 14-00:00:00, fewer resources
+#   tc_normal_short  priority 1200, max wall  1-00:00:00, USAGE FACTOR 2
+# tc_normal_short burns your allocation twice as fast. Use it only when a short
+# turnaround is genuinely worth double the service units.
+qos: tc_normal_base
+
+# Restrict to the AMD EPYC 7702 ("Rome") base compute nodes. The partition also
+# contains Intel nodes; pinning the architecture keeps timings comparable
+# between runs, which matters because this pipeline's resource requests are
+# calibrated from pilot jobs.
+constraint: amd
+
+# Base compute node limits. Memory is the SLURM-VISIBLE maximum (243 GB), not
+# the nameplate 256 GB -- requesting 256G will never schedule.
+cores_per_node: 128
+max_mem_gb_per_node: 243
+default_mem_per_cpu_mb: 1944
+
+# -----------------------------------------------------------------------------
+# Storage policy
+# -----------------------------------------------------------------------------
+#
+# Scratch has a HARD 90-day deletion policy, applied by FILE AGE:
+#   - an hourly job adds files older than 90 days to a deletion queue
+#   - a daily job at 12:00 UTC (19:00 EST) processes that queue
+#   - empty directories are removed regardless of age
+#
+# Because deletion is by age, staging a file with its ORIGINAL timestamp can
+# make it instantly eligible for deletion. The pipeline therefore never uses
+# `rsync -t`, `rsync -a`, `cp -p`, or `mv` into scratch, and passes
+# --no-use-server-timestamps to wget. See scripts/lib/stage.sh.
+
+scratch_retention_days: 90
+
+# Warn when any file under scratch_dir is older than this. Set below 90 so that
+# there is time to react.
+scratch_age_warning_days: 60
+
+# Results that must survive are copied to project_dir by the `archive` rule.
+# Everything else stays in scratch and is allowed to expire.
+archive_on_completion: true
+
+# -----------------------------------------------------------------------------
+# Per-rule resource requests
+# -----------------------------------------------------------------------------
+#
+# THESE ARE STARTING POINTS, NOT MEASUREMENTS. Every one of them must be
+# replaced with a value measured from a pilot job on YOUR data before a full
+# run. docs/03_arc_guide.md gives the pilot procedure and the sacct incantation
+# for reading back actual usage.
+#
+# Over-requesting memory is not free: it reduces how many of your jobs can run
+# at once and it bills against the allocation.
+
+resources:
+  default:
+    cpus: 4
+    mem_gb: 16
+    walltime: "04:00:00"
+
+  fetch_data:          # login-node step, not submitted
+    cpus: 1
+    mem_gb: 2
+    walltime: "01:00:00"
+
+  extract_annotation:
+    cpus: 1
+    mem_gb: 2
+    walltime: "00:20:00"
+
+  assembly_qc:         # CheckM2 / BUSCO; memory-hungry, pilot this first
+    cpus: 16
+    mem_gb: 64
+    walltime: "06:00:00"
+
+  dotplot:
+    cpus: 8
+    mem_gb: 32
+    walltime: "02:00:00"
+
+  domain_scan:         # hmmscan against Pfam-A
+    cpus: 16
+    mem_gb: 32
+    walltime: "08:00:00"
+
+  orthology:           # OrthoFinder; scales with the square of the panel size
+    cpus: 32
+    mem_gb: 120
+    walltime: "24:00:00"
+
+  hgt_screen:          # DIAMOND/BLASTP against a large database
+    cpus: 32
+    mem_gb: 120
+    walltime: "24:00:00"
+
+  phylogenetics:       # MAFFT -> trimAl -> IQ-TREE with bootstraps
+    cpus: 16
+    mem_gb: 32
+    walltime: "12:00:00"
+
+  rnaseq_map:
+    cpus: 16
+    mem_gb: 48
+    walltime: "08:00:00"
+
+  amplicon:
+    cpus: 16
+    mem_gb: 48
+    walltime: "12:00:00"
+
+# -----------------------------------------------------------------------------
+# Reference databases
+# -----------------------------------------------------------------------------
+#
+# Check whether ARC already hosts these before downloading your own copy --
+# see the Common Datasets page in the ARC documentation. A private copy of nr
+# is hundreds of GB and will consume your allocation for no benefit if a shared
+# copy exists.
+databases:
+  # CheckM2's DIAMOND database, ~3 GB. Leave empty on a first run: module 30
+  # then reports CheckM2 as SKIPPED and still produces every other assembly
+  # statistic. To enable it, fetch the database once on a LOGIN node and point
+  # this at the .dmnd file:
+  #   checkm2 database --download --path /projects/<alloc>/checkm2_db
+  checkm2_db: ""
+
+  pfam_a: REQUIRED_USER_SETTING_OR_AUTO   # Pfam-A.hmm; 45_domain_scan.sh can fetch it
+  nr: ""                                   # leave empty to use the project-scoped
+                                           # custom database instead of full nr
+  use_custom_hgt_db: true                  # strongly recommended: see 55_hgt_screen.sh

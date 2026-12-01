@@ -1,0 +1,53 @@
+# --- user-specific configuration (never commit an account string or a path) ---
+config/arc.yaml
+
+# --- downloaded reference data: large, re-fetchable, and not ours to vendor ---
+resources/genomes/
+resources/annotations/
+resources/databases/
+resources/sra/
+resources/manual_inputs/*.pdf
+!resources/manual_inputs/README.md
+# CC BY, redistributable, and a pipeline input -- tracked deliberately:
+!resources/manual_inputs/pone.0095166.s014.pdf
+
+# --- everything the pipeline produces ---
+results/
+logs/
+.snakemake/
+benchmarks/
+
+# --- scratch and junk ---
+*.tmp
+*.swp
+.DS_Store
+__pycache__/
+*.pyc
+.Rhistory
+.RData
+.Rproj.user/
+
+# --- but DO keep the small, validated artefacts that define correctness ---
+!config/crosswalk_s13_ids.tsv
+!config/paper_gene_ids.txt
+
+# figures are small, validated deliverables and are tracked
+!figures/
+
+# rendered from config.yaml.in by scripts/05_render_slurm_profile.sh
+workflow/profiles/arc/config.yaml
+workflow/profiles/_old_config.yaml.in.bak
+
+# per-person ssh settings (full project only; kept so a copied config stays untracked)
+config/ship.local
+
+# --- fetched from ARC: machine-specific, re-fetchable ---
+logs/arc/
+logs/arc_slurm/
+logs/ship_last.log
+results_from_arc/
+
+# --- staging for third-party data (full project only) ---
+data_inbox/*
+!data_inbox/README.md
+!data_inbox/provenance.tsv

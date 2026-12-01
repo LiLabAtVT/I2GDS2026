@@ -1,0 +1,45 @@
+# =============================================================================
+# workflow/envs/checkm2.yaml
+# =============================================================================
+# CheckM2 is one of exactly two tools this pipeline needs that ARC does not
+# provide as a module (the other is MCScanX). It is therefore the only place
+# conda is used.
+#
+# DO NOT PIN diamond HERE.
+#   An earlier version pinned diamond=2.1.8 to match the ARC DIAMOND module,
+#   which was wrong reasoning: this environment is independent of the site
+#   module stack, and CheckM2 1.0.2 declares its own requirement of
+#   diamond 2.0.4.*. The two pins are unsatisfiable together and the solve
+#   fails with:
+#     package checkm2-1.0.2-pyh7cba7a3_0 requires diamond 2.0.4.*
+#   Let the solver take whatever diamond CheckM2 asks for.
+#
+#   The consequence is that the diamond CheckM2 runs (2.0.4) is NOT the diamond
+#   module 55 uses for the HGT screen (2.1.8 via the ARC module). That is
+#   correct and intended -- they are separate analyses with separate tools, and
+#   CheckM2's completeness model was trained against its own diamond. Do not
+#   "harmonise" them.
+#
+# IMPORTANT -- THIS IS NOT CheckM.
+#   Yamagishi et al. 2020 used CheckM v1 with the Chlamydiae taxon_set, and
+#   reported 93.5% complete / 2.0% contamination for the complete assembly and
+#   93.5% / 18.6% for the draft. CheckM2 is a different tool with a different
+#   model: it predicts completeness from a machine-learning model rather than
+#   from lineage-specific marker colocalisation. Its numbers are NOT a
+#   reproduction of CheckM's and must never be presented as one.
+#   See docs/05_assumptions_register.md A-07.
+#
+# NOTE ON CHANNEL PRIORITY
+#   Snakemake warns if conda is not set to strict channel priority. It is worth
+#   setting once per account, because mixed-priority solves can silently pick a
+#   package from the wrong channel:
+#     conda config --set channel_priority strict
+# =============================================================================
+name: checkm2
+channels:
+  - conda-forge
+  - bioconda
+  - defaults
+dependencies:
+  - python=3.8
+  - checkm2=1.0.2

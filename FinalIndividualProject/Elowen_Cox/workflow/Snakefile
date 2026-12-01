@@ -1,0 +1,355 @@
+# =============================================================================
+# workflow/Snakefile
+# =============================================================================
+#
+# PURPOSE
+#   Orchestrate the numbered modules of the REPLICATION ARM: the analyses
+#   that reproduce Yamagishi et al. 2020 from deposited data. The extension
+#   analyses (orthology, HGT, expression, amplicon, integration) are not in
+#   this repository -- see README.md.
+#
+#   Orchestrate the numbered modules. Each rule wraps one script in scripts/;
+#   the biology and the parameter reasoning live in the script headers, not
+#   here. This file's job is dependency order, resources, and provenance.
+#
+# DESIGN NOTES
+#   * Rules are named after their script number so that a Slurm job name,
+#     a log file and a script can be matched without guessing.
+#   * Data acquisition (10) is NOT a rule. It needs outbound internet and runs
+#     on a login node before the workflow starts. Making it a rule would hide a
+#     step that can fail for reasons the scheduler cannot report usefully.
+#   * The two QC gates (20, 25) are ordinary rules, but their scripts exit
+#     non-zero on failure, which stops the DAG. That is deliberate: a bad
+#     crosswalk must not be recoverable by re-running a downstream rule.
+#   * Conditional modules are present but guarded. They fail with an explanatory
+#     message rather than running on assumed inputs.
+#
+# USAGE
+#   module load snakemake/8.27.0-foss-2024a
+#   snakemake -n --profile workflow/profiles/arc      # dry run
+#   snakemake    --profile workflow/profiles/arc      # submit
+#
+# =============================================================================
+
+import os
+from pathlib import Path
+
+configfile: "config/arc.yaml"
+
+# The pinned site-module names live in their own file so that a version bump is
+# a one-line change in one place. Rules reference them through MODULES[...] and
+# declare them with `envmodules:`, which Snakemake loads on the compute node --
+# a login-node `module load` does not propagate into a Slurm job.
+import yaml as _yaml
+MODULES = _yaml.safe_load(
+    (Path(workflow.basedir).parent / "config" / "modules.yaml").read_text()
+)
+
+REPO = Path(workflow.basedir).parent
+SCRATCH = Path(config["scratch_dir"])
+RESOURCES = SCRATCH / "resources"
+RESULTS = SCRATCH / "results"
+LOGS = REPO / "logs"
+
+# Inputs that must be supplied by hand (publisher-hosted supplements).
+MANUAL = REPO / "resources" / "manual_inputs"
+S13_SUPPLEMENT_PDF = MANUAL / "10038_2019_684_MOESM1_ESM.pdf"
+
+
+def _rule_cfg(rule_name):
+    """Merge the `default:` block of config/arc.yaml with this rule's overrides."""
+    r = config.get("resources", {})
+    merged = dict(r.get("default", {}))
+    merged.update(r.get(rule_name, {}))
+    return merged
+
+
+# The Slurm executor plugin reads cpus_per_task / mem_mb / runtime. It does NOT
+# read cpus / mem_gb / walltime -- an earlier version of this file used those
+# names, so every per-rule request was silently discarded and every job ran on
+# the profile defaults. config/arc.yaml keeps the human-readable units; these
+# three helpers convert them to what the scheduler actually consumes.
+# -----------------------------------------------------------------------------
+# Module loading inside rule shells
+#
+# `envmodules:` is declared on every rule that needs site software, and the
+# profile carries use-envmodules. On ARC that did not reach the Slurm jobs:
+# module 65 died with ModuleNotFoundError for matplotlib while
+# scripts/06_check_compute_node_modules.sh confirmed every pinned module loads
+# and works on a compute node. The pins are right; the mechanism did not fire.
+#
+# This matters more than one figure. `python3` on a compute node is
+# /apps/common/software/Miniconda3/.../python3 -- a interpreter with none of
+# the EasyBuild packages -- so any rule running bare python3 without a module
+# actually in effect fails the same way.
+#
+# mload() returns a shell prefix that initialises Lmod if the job shell has no
+# `module` command, then loads the pinned names. Versions still come from
+# config/modules.yaml, so there is one source of truth and no duplication.
+# The envmodules: declarations stay: they document the dependency and work if
+# the mechanism starts firing. See docs/05_assumptions_register.md D-18.
+# -----------------------------------------------------------------------------
+def mload(*keys):
+    names = " ".join(MODULES[k] for k in keys if MODULES.get(k))
+    if not names:
+        return ""
+    # STRICT-MODE SAFE. Snakemake runs rule shells with `set -euo pipefail`.
+    # Sourcing ARC's lmod init under `set -u` aborts the moment it touches an
+    # unset variable: no message, no traceback, an empty log. That is exactly
+    # how this failed -- the rule log was zero bytes and the FATAL guard below
+    # never ran, because the shell was already gone.
+    #
+    # So: relax -e and -u around the module machinery, capture the outcome,
+    # restore strict mode, and only then decide. Traces go to stderr so the
+    # log shows how far it got. No braces anywhere -- Snakemake treats { } in
+    # a shell template as format fields.
+    return (
+        'set +eu; '
+        'if ! command -v module >/dev/null 2>&1; then '
+        'for i in /etc/profile.d/lmod.sh /etc/profile.d/modules.sh '
+        '/usr/share/lmod/lmod/init/bash /opt/apps/lmod/lmod/init/bash; do '
+        'if [ -r "$i" ]; then . "$i"; break; fi; done; fi; '
+        'echo "[mload] module cmd: $(command -v module >/dev/null 2>&1 '
+        '&& echo yes || echo NO)" >&2; '
+        # RESET, not purge. The job inherits the master process's environment,
+        # which has snakemake/...-foss-2024a loaded. On a hierarchical Lmod
+        # stack that activates the 2024a branch and HIDES every other
+        # toolchain generation, so HMMER/3.4-gompi-2023a fails with "exist but
+        # cannot be loaded as requested" -- the module is there, the branch is
+        # not active. `module reset` restores the site default set (including
+        # DefaultModules) and clears the inherited toolchain; `module purge`
+        # would strip the site defaults too and hide everything.
+        'module reset >/dev/null 2>&1 || true; '
+        'echo "[mload] after reset: $(module -t list 2>&1 | tr \'\\n\' \' \')" >&2; '
+        'module load ' + names + '; _mload_rc=$?; '
+        'echo "[mload] load rc=$_mload_rc for ' + names + '" >&2; '
+        # Export every shell function the modules defined, so it survives
+        # into the CHILD bash that actually runs the script. QIIME2's module
+        # loads cleanly, prints "Run 'qiime' to start", and leaves no qiime
+        # on PATH -- because it provides it as a shell function (typically a
+        # container wrapper), and functions are not inherited by child
+        # processes unless exported. That is why module 06 reported qiime2
+        # OK while module 90 died with "qiime not on PATH": the probe ran in
+        # the loading shell, the rule runs one level down.
+        # cut, not awk: awk's braces are format fields to Snakemake.
+        'for _f in $(declare -F | cut -d" " -f3); do '
+        'export -f "$_f" >/dev/null 2>&1 || true; done; '
+        'echo "[mload] exported $(declare -Fx | wc -l) shell function(s) '
+        'to child shells" >&2; '
+        'echo "[mload] python3: $(command -v python3 || echo none)" >&2; '
+        'set -eu; '
+        'if [ "$_mload_rc" -ne 0 ]; then '
+        'echo "FATAL: could not load ' + names + '" >&2; exit 1; fi; '
+    )
+
+
+MLOAD_MPL = mload("matplotlib")
+MLOAD_HMMER = mload("hmmer")
+# Several modules need more than one piece of software. They are loaded in a
+# SINGLE `module load` so Lmod resolves dependencies together rather than
+# swapping one out for another. If the pinned versions span different toolchain
+# generations Lmod will refuse the combination -- that surfaces as the FATAL
+# above, loudly, and the fix is to align the pins in config/modules.yaml rather
+# than to load them separately and hope.
+MLOAD_DOTPLOT  = mload("minimap2", "matplotlib")
+# No MLOAD_SRA: the amplicon fetch no longer uses SRA-Toolkit. It pulls from
+# ENA over plain HTTPS with md5 verification, because every fasterq-dump job
+# failed at accession resolution -- a step that depends on a per-user config
+# a compute node did not have. Loading sratoolkit alongside qiime2 had also
+# left qiime off PATH, which is why they were split in the first place.
+# NOT under SCRATCH. ship.sh pushes data_inbox/ to ${ARC_REPO}/resources/inbox,
+# which is on home. Pointing this at scratch meant the files were never found
+# and every data-dependent module silently took its skip path.
+#
+# Home is also the right place for it: scratch is purged on a 90-day age rule,
+# and this is user-supplied third-party data that cannot be re-fetched by the
+# pipeline itself.
+
+# Amplicon reads live on HOME, not scratch. Scratch is purged on a
+# 90-day age rule and these cost real bandwidth to re-fetch; a purge
+# partway through a project would silently re-trigger a multi-hour
+# download, or worse, a partial one.
+
+# Fixed reference artefacts (SILVA classifier). HOME, not scratch:
+# a 90-day purge of a verified 150 MB download is pure waste, and the
+# checksum makes re-use safe.
+
+# -----------------------------------------------------------------------------
+# GSE125876 carries one count matrix per organism. BOTH are analysed: the
+# symbiont's response to Legionella, and Legionella's response to the symbiont.
+# They answer different questions and neither is privileged here.
+#
+# NEITHER IS S13. Any S13 locus tag on a module 85 result is an
+# ortholog-mediated inference via module 50, labelled as such in the output.
+# -----------------------------------------------------------------------------
+def n_cpus(rule_name, default=4):
+    return int(_rule_cfg(rule_name).get("cpus", default))
+
+
+def mem_in_mb(rule_name, default_gb=16):
+    return int(_rule_cfg(rule_name).get("mem_gb", default_gb)) * 1000
+
+
+def minutes(rule_name, default="04:00:00"):
+    h, m, sec = (int(x) for x in str(_rule_cfg(rule_name).get("walltime", default)).split(":"))
+    return h * 60 + m + (1 if sec else 0)
+
+
+# -----------------------------------------------------------------------------
+# Targets
+# -----------------------------------------------------------------------------
+
+# -----------------------------------------------------------------------------
+# ANALYSIS_OUTPUTS: everything this repository computes -- the replication
+# arm, nothing else. In the full project this list is longer and is split
+# from TERMINAL_OUTPUTS so that the figure set and the report depend on the
+# analyses rather than racing them. Here the two are the same list, because
+# neither the evidence map nor the report is part of this repository.
+# -----------------------------------------------------------------------------
+ANALYSIS_OUTPUTS = [
+        RESULTS / "20_annotation" / "s13_migap_features.tsv",
+        RESULTS / "25_crosswalk" / "crosswalk_s13_ids.tsv",
+        RESULTS / "28_crosswalk_figure" / "fig_identifier_crosswalk.png",
+        RESULTS / "30_assembly_qc" / "assembly_qc_summary.tsv",
+        RESULTS / "35_dotplot" / "alignment_summary.tsv",
+        RESULTS / "45_domains" / "domain_calls.tsv",
+        RESULTS / "65_cluster_figure" / "fig_fbox_cluster_architecture.png",
+]
+
+TERMINAL_OUTPUTS = ANALYSIS_OUTPUTS
+
+
+# `all` MUST be the first rule in this file: Snakemake takes the first rule
+# it sees as the default target. In the full project, defining a convenience
+# target above it made a multi-hour read fetch the default -- the exact
+# opposite of the intent. Keep `all` first.
+rule all:
+    input:
+        TERMINAL_OUTPUTS,
+
+
+rule gates_only:
+    """Run just the two correctness gates. Use this first, always."""
+    input:
+        RESULTS / "20_annotation" / "s13_migap_features.tsv",
+        RESULTS / "25_crosswalk" / "crosswalk_s13_ids.tsv",
+
+
+rule replication:
+    """
+    Convenience target: only the analyses that reproduce Yamagishi et al. 2020
+    from deposited data. This is the arm handed to an outside team, because it
+    is the arm with a published answer to check a run against.
+
+        bash scripts/run_workflow.sh replication
+
+    Covers, in order of the paper:
+      Table 2   genome statistics and completeness          (module 30)
+      Fig. 2    draft-versus-complete redundancy dot plot   (module 35)
+      Fig. 4    F-box cluster architecture and domains      (modules 45, 65)
+    plus the two correctness gates every one of those depends on (20, 25) and
+    the crosswalk figure that documents them (28). Module 40 is pulled in as a
+    dependency of 45, not named here.
+
+    Deliberately EXCLUDED: orthology (50), the HGT screen (55), phylogenetics
+    (60) and every extension layer (70+). Those are either expensive enough to
+    belong in a piloted Slurm job or they extend past the paper, so a reviewer
+    has nothing published to compare them against.
+
+    Like `amplicon`, this must stay BELOW `rule all`: Snakemake takes the first
+    rule in the file as the default target.
+    """
+    input:
+        RESULTS / "20_annotation" / "s13_migap_features.tsv",
+        RESULTS / "25_crosswalk" / "crosswalk_s13_ids.tsv",
+        RESULTS / "28_crosswalk_figure" / "fig_identifier_crosswalk.png",
+        RESULTS / "30_assembly_qc" / "assembly_qc_summary.tsv",
+        RESULTS / "35_dotplot" / "alignment_summary.tsv",
+        RESULTS / "45_domains" / "domain_calls.tsv",
+        RESULTS / "65_cluster_figure" / "fig_fbox_cluster_architecture.png",
+
+
+# -----------------------------------------------------------------------------
+# 20 · Recover the MiGAP annotation from the PDF supplement        [QC GATE]
+# -----------------------------------------------------------------------------
+
+rule extract_pdf_annotation:
+    """
+    Parse the PDF-rendered GFF3 from the 2020 supplement.
+
+    This is the only route to the gene identifiers the paper actually uses.
+    The script validates its output against Table 2 and exits non-zero if the
+    CDS counts do not reconcile, which stops the DAG here.
+    """
+    input:
+        pdf=S13_SUPPLEMENT_PDF,
+    output:
+        tsv=RESULTS / "20_annotation" / "s13_migap_features.tsv",
+        gff=RESULTS / "20_annotation" / "s13_migap.gff3",
+        report=RESULTS / "20_annotation" / "20_extraction_report.txt",
+    log:
+        LOGS / "20_extract_pdf_annotation.log",
+    resources:
+        cpus_per_task=n_cpus("extract_annotation", 1),
+        mem_mb=mem_in_mb("extract_annotation", 2),
+        runtime=minutes("extract_annotation", "00:20:00"),
+    shell:
+        r"""
+        mkdir -p "$(dirname {log})"
+        python3 {REPO}/scripts/20_extract_pdf_annotation.py \
+            --pdf {input.pdf:q} \
+            --outdir "$(dirname {output.tsv})" \
+            > {log} 2>&1
+        """
+
+
+# -----------------------------------------------------------------------------
+# 25 · Identifier crosswalk                                        [QC GATE]
+# -----------------------------------------------------------------------------
+
+rule build_id_crosswalk:
+    """
+    Join the paper's MiGAP identifiers to the deposited INSDC locus tags by
+    coordinate.
+
+    Nothing downstream may use a gene identifier that has not passed through
+    this rule. The script fails if any CDS is unmapped, if a mapping is
+    ambiguous, or if the observed offset pattern contradicts the recorded
+    expectation.
+    """
+    input:
+        migap=RESULTS / "20_annotation" / "s13_migap_features.tsv",
+        insdc=RESOURCES / "annotations" / "insdc_features.tsv",
+        paper_ids=REPO / "config" / "paper_gene_ids.txt",
+    output:
+        crosswalk=RESULTS / "25_crosswalk" / "crosswalk_s13_ids.tsv",
+        paper=RESULTS / "25_crosswalk" / "crosswalk_paper_ids.tsv",
+        report=RESULTS / "25_crosswalk" / "25_crosswalk_report.txt",
+    log:
+        LOGS / "25_build_id_crosswalk.log",
+    resources:
+        cpus_per_task=1, mem_mb=2000, runtime=10,
+    shell:
+        r"""
+        mkdir -p "$(dirname {log})"
+        python3 {REPO}/scripts/25_build_id_crosswalk.py \
+            --migap {input.migap} \
+            --insdc {input.insdc} \
+            --paper-ids {input.paper_ids} \
+            --outdir "$(dirname {output.crosswalk})" \
+            > {log} 2>&1
+        cp {output.crosswalk} {REPO}/config/crosswalk_s13_ids.tsv
+        """
+
+
+# -----------------------------------------------------------------------------
+# Downstream modules
+#
+# These are declared with their full interface so the DAG is complete and a
+# dry run tells the truth about what will execute. Implementations land in
+# workflow/rules/*.smk as each is built and piloted.
+# -----------------------------------------------------------------------------
+
+include: "rules/30_assembly_qc.smk"
+include: "rules/40_comparative.smk"
+include: "rules/95_report.smk"

@@ -1,0 +1,52 @@
+// REPLICATION REPO: rows in the `expression` and `amplicon` sets are listed
+// for provenance only. No module in this repository reads them.
+// This file is the single source of truth for every external accession used by
+// the pipeline. Nothing downstream may read an accession that is not listed here.
+//
+// Columns
+//   set                 primary | background | host_proxy | expression | amplicon | exploratory
+//   organism            as given by the submitter
+//   strain
+//   host_pairing        the amoeba host this symbiont was studied in; NA if not applicable
+//   accession           the accession actually downloaded
+//   accession_type      assembly | nucleotide | geo_series | bioproject
+//   assembly_level      complete | draft | scaffold | NA
+//   annotation_source   where gene models come from
+//   id_namespace        the gene-ID namespace this record carries
+//   phenotype_category  entry-inhibition | post-entry-inhibition | no-demonstrated-protection | unknown | direct-antagonism
+//   assay               the assay the phenotype label rests on; NA if unknown
+//   timepoint           assay timepoint(s); NA if unknown
+//   phenotype_evidence  citation for the phenotype, NOT for the genome
+//   confidence          high | medium | low | none
+//   notes
+//
+// GENOME AVAILABILITY AND PHENOTYPE AVAILABILITY ARE SEPARATE. A genome with no
+// published Legionella outcome is `unknown`, never `no-demonstrated-protection`.
+// `no-demonstrated-protection` means an experiment was done and protection was
+// not observed. `unknown` means no experiment is published.
+set	organism	strain	host_pairing	accession	accession_type	assembly_level	annotation_source	id_namespace	phenotype_category	assay	timepoint	phenotype_evidence	confidence	notes
+primary	Neochlamydia sp.	S13	Acanthamoeba sp. genotype T4 (uncharacterised, no deposited genome)	GCA_000648235.2	assembly	complete	INSDC submitter (MiGAP 2.20)	NCS13_1_* / NCS13_2_*	entry-inhibition	GFP-Legionella uptake by fluorescence microscopy; CFU; 2D-DIGE actin; symbiont microarray	2-18 h uptake; 3-4 d growth	Maita et al. 2018 Microbes Infect 20:236-244	high	ASM64823v2. Comprises AP017977.1 + AP017978.1. Phenotype established in the eS13/S13WT amoeba line, not in the sequenced DNA per se.
+primary	Neochlamydia sp.	S13	same	AP017977.1	nucleotide	complete	INSDC	NCS13_1_*	entry-inhibition	see above	see above	Maita et al. 2018	high	Chromosome, 2586667 bp, circular. 2002 CDS / 32 tRNA / 6 rRNA in the deposited record.
+primary	Neochlamydia sp.	S13	same	AP017978.1	nucleotide	complete	INSDC	NCS13_2_*	entry-inhibition	see above	see above	Maita et al. 2018	high	DEPOSITED AS A PLASMID NAMED pS13, 231307 bp, circular. The 2020 paper calls it "chromosome 2" throughout. Same molecule, two names. 172 CDS / 6 tRNA / 0 rRNA.
+primary	Neochlamydia sp.	S13	same	BASK01000001-BASK01001342	nucleotide	draft	RAST (2014)	NEOS13_*	entry-inhibition	see above	see above	Maita et al. 2018	high	The superseded 2014 draft, 3206086 bp / 2832 CDS. Retained ONLY as the source of the 30 LRR candidates in Ishida Table S2 and for the draft-vs-complete redundancy comparison. Do not use for gene content.
+primary	Candidatus Protochlamydia amoebophila	UWE25	Acanthamoeba castellanii Neff	BX908798.1	nucleotide	complete	INSDC (ENA)	pc*	post-entry-inhibition	FISH infection scoring; CFU; released-progeny infectivity; dual RNA-seq	24 h, 96 h, 5 wk	Konig et al. 2019 mBio 10:e00333-19	high	Uptake explicitly tested and NOT impaired. Inhibition is of the transition to the transmissive phase.
+primary	Protochlamydia sp.	R18	Acanthamoeba sp.	BASL01000001-BASL01000795	nucleotide	draft	submitter	NA	no-demonstrated-protection	Legionella growth in symbiont-bearing amoebae	NA	Ishida et al. 2014 PLoS ONE 9:e95166	medium	DRAFT, 795 contigs. Gene-content absences are not interpretable. Treated as a comparator, not as a clean negative.
+background	Neochlamydia sp.	EPS4	environmental Acanthamoeba	GCA_000813665.1	assembly	draft	submitter	NA	unknown	NA	NA	NA	none	Genus-level comparator. Carries homologs of the S13 F-box family (2020 Table 3). No published Legionella outcome.
+background	Neochlamydia sp.	TUME1	environmental Acanthamoeba	GCA_000813645.1	assembly	draft	submitter	NA	unknown	NA	NA	NA	none	As EPS4.
+background	Parachlamydia acanthamoebae	UV-7	Acanthamoeba	GCA_000253035.1	assembly	complete	INSDC (ENA)	NA	unknown	NA	NA	NA	none	Parachlamydiaceae outgroup within the family.
+background	Simkania negevensis	Z	NA	GCA_000237205.1	assembly	complete	INSDC (ENA)	NA	unknown	NA	NA	NA	none	Simkaniaceae.
+background	Waddlia chondrophila	WSU 86-1044	NA	GCA_000092785.1	assembly	complete	INSDC (ENA)	NA	unknown	NA	NA	NA	none	Waddliaceae.
+background	Chlamydia psittaci	6BC	NA	GCA_000204255.1	assembly	complete	INSDC (ENA)	NA	unknown	NA	NA	NA	none	Chlamydiaceae; from 2020 Table 3.
+background	Chlamydia trachomatis	A2497	NA	GCA_000068585.1	assembly	complete	INSDC (ENA)	NA	unknown	NA	NA	NA	none	Chlamydiaceae; from 2020 Table 3.
+background	Chlamydia abortus	S26/3	NA	GCA_000026025.1	assembly	complete	INSDC (ENA)	NA	unknown	NA	NA	NA	none	Listed as Chlamydophila abortus in 2020 Table 3.
+background	Chlamydia caviae	GPIC	NA	GCA_000007605.1	assembly	complete	INSDC (ENA)	NA	unknown	NA	NA	NA	none	Listed as Chlamydophila caviae in 2020 Table 3.
+background	Chlamydia felis	Fe/C-56	NA	GCA_000009945.1	assembly	complete	INSDC (ENA)	NA	unknown	NA	NA	NA	none	From 2020 Table 3.
+background	Chlamydia pecorum	E58	NA	GCA_000204135.1	assembly	complete	INSDC (ENA)	NA	unknown	NA	NA	NA	none	Listed as Chlamydophila pecorum in 2020 Table 3.
+background	Chlamydia pneumoniae	AR39	NA	GCA_000008745.1	assembly	complete	INSDC (ENA)	NA	unknown	NA	NA	NA	none	Listed as Chlamydophila pneumoniae in 2020 Table 3.
+background	Candidatus Protochlamydia amoebophila	UWE25	A. castellanii Neff	GCA_000011565.1	assembly	complete	INSDC (ENA)	NA	post-entry-inhibition	see BX908798.1 row	24 h, 96 h, 5 wk	Konig et al. 2019	high	Assembly-level accession for the same organism as BX908798.1. Appears in both the primary and background sets by design; de-duplicate on organism before counting.
+host_proxy	Acanthamoeba castellanii	Neff	NA	GCA_000313135.1	assembly	scaffold	submitter	ACA1_*	NA	NA	NA	NA	NA	HOST PROXY ONLY. This is NOT the S13 host. The actual S13 host is an uncharacterised Acanthamoeba sp. (genotype T4) with no deposited genome. The 2020 paper used Neff for the same reason and said so explicitly. Every downstream output depending on this record must carry host_proxy=true. Neff IS the genuine host in the Konig system.
+expression	Legionella pneumophila + Ca. P. amoebophila + A. castellanii	Paris / UWE25 / Neff	A. castellanii Neff	GSE125876	geo_series	NA	NA	NA	post-entry-inhibition	dual RNA-seq, Illumina HiSeq 2500, 100 bp, Ribo-Zero gold	24 hpi, 96 hpi intracellular, 96 hpi extracellular	Konig et al. 2019	high	Some replicates were excluded by the original authors on the grounds that the expression profile did not match. Reproduce the published analysis AND run a labelled sensitivity analysis including them. See docs/05_assumptions_register.md.
+expression	Neochlamydia sp.	eS13	S13WT Acanthamoeba	GSE54012	geo_series	NA	NA	S13_NIH_c*_g*	entry-inhibition	custom Agilent 4x44K microarray	20 h post-infection	LINKAGE UNCONFIRMED	low	CONDITIONAL. Appears related to the Maita Table S1 microarray but the sample set and design have NOT been reconciled with that table. Do not merge until proven. If linkage cannot be established, exclude and record as a data gap.
+amplicon	drinking-water microbial community	NA	NA	PRJNA1242969	bioproject	NA	NA	NA	NA	16S rRNA amplicon	NA	Pruden-lab 2025	low	CONDITIONAL. Ecological context only. Relative abundance is compositional. Nothing about intracellular pairing may be inferred from co-occurrence.
+amplicon	drinking-water microbial community	NA	NA	PRJNA1229645	bioproject	NA	NA	NA	NA	16S rRNA amplicon	NA	Pruden-lab 2025	low	CONDITIONAL. As above. Design covariates (source water, pipe material, copper, time/event, biological replication) are not yet available because the paper and its SI are not in hand.
+exploratory	NA	NA	NA	NA	NA	NA	NA	NA	direct-antagonism	NA	NA	see config/manifest_antagonists.tsv	NA	The direct-antagonist set is maintained in a SEPARATE file and is never pooled with symbiont-mediated phenotypes. Placeholder row so that the category is visible here.

@@ -1,0 +1,17 @@
+# RefSeq accessions cited in Yamagishi et al. 2020 Table 3 and their INSDC
+# equivalents, which is what this pipeline fetches. ENA serves only INSDC
+# records; a RefSeq accession returns HTTP 400 there. Each pairing below was
+# confirmed against https://www.ebi.ac.uk/ena/browser/api/summary/ on 2026-11-13.
+refseq	insdc_assembly	insdc_sequences	organism
+NC_005861.1	GCA_000011565.1	BX908798.1	Candidatus Protochlamydia amoebophila UWE25
+GCF_000011565.1	GCA_000011565.1	BX908798.1	Candidatus Protochlamydia amoebophila UWE25
+GCF_000253035.1	GCA_000253035.1	FR872580.1	Parachlamydia acanthamoebae UV-7
+GCF_000237205.1	GCA_000237205.1	FR872582.1;FR872581.1	Simkania negevensis Z
+GCF_000092785.1	GCA_000092785.1	CP001928.1;CP001929.1	Waddlia chondrophila WSU 86-1044
+GCF_000204255.1	GCA_000204255.1	CP002586.1;CP002587.1	Chlamydia psittaci 6BC
+GCF_000068585.1	GCA_000068585.1	AM884176.1	Chlamydia trachomatis A2497
+GCF_000026025.1	GCA_000026025.1	CR848038.1	Chlamydia abortus S26/3
+GCF_000007605.1	GCA_000007605.1	AE015925.1;AE015926.1	Chlamydia caviae GPIC
+GCF_000009945.1	GCA_000009945.1	AP006861.1;AP006862.1	Chlamydia felis Fe/C-56
+GCF_000204135.1	GCA_000204135.1	CP002608.1	Chlamydia pecorum E58
+GCF_000008745.1	GCA_000008745.1	AE001363.1	Chlamydia pneumoniae AR39
