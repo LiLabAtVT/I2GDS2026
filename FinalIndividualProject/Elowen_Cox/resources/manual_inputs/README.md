@@ -18,7 +18,14 @@ Drop it in this directory under exactly that filename. The pipeline looks for it
 here by name and `20_extract_pdf_annotation.py` fails with an explicit message
 if it is absent, rather than proceeding without it.
 
-If you are setting up on ARC, copy it across directly rather than expecting a
+**Class members (I2GDS 2026):** a copy is kept in the class project folder on
+ARC, readable by the class allocation only. From this folder on TinkerCliffs:
+
+```bash
+cp /projects/intro2gds/I2GDS2026/Team3/Elowen_Cox_inputs/10038_2019_684_MOESM1_ESM.pdf resources/manual_inputs/
+```
+
+Otherwise, if you are setting up on ARC, copy your own download across directly rather than expecting a
 `git clone` to bring it:
 
 ```bash

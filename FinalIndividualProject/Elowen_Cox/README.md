@@ -86,8 +86,9 @@ cd I2GDS2026/FinalIndividualProject/Elowen_Cox
 cp config/arc.example.yaml config/arc.yaml
 $EDITOR config/arc.yaml          # every REQUIRED_USER_SETTING must be replaced
 
-# 2. Supply the one restricted supplement (see resources/manual_inputs/README.md)
-#    Fetch it from the DOI with your institutional access.
+# 2. Supply the one restricted supplement (see resources/manual_inputs/README.md).
+#    Class members: copy it from the class project folder on ARC.
+cp /projects/intro2gds/I2GDS2026/Team3/Elowen_Cox_inputs/10038_2019_684_MOESM1_ESM.pdf resources/manual_inputs/
 
 # 3. Verify the environment before anything else
 bash scripts/00_check_environment.sh

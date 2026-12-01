@@ -19,7 +19,8 @@ the biology.
    (https://doi.org/10.1038/s10038-019-0684-3, supplementary annotation,
    `10038_2019_684_MOESM1_ESM.pdf`). VT has access. It is a subscription work,
    so it is deliberately not in this repository — see
-   `resources/manual_inputs/README.md`.
+   `resources/manual_inputs/README.md`. Class members can copy it from the
+   class project folder on ARC (the `cp` line below).
 3. Nothing else. Genomes and annotations are fetched from INSDC by script 10.
 
 ## The run
@@ -28,7 +29,7 @@ the biology.
 git clone https://github.com/LiLabAtVT/I2GDS2026.git
 cd I2GDS2026/FinalIndividualProject/Elowen_Cox
 cp config/arc.example.yaml config/arc.yaml && $EDITOR config/arc.yaml
-cp ~/Downloads/10038_2019_684_MOESM1_ESM.pdf resources/manual_inputs/
+cp /projects/intro2gds/I2GDS2026/Team3/Elowen_Cox_inputs/10038_2019_684_MOESM1_ESM.pdf resources/manual_inputs/
 
 bash run.sh
 ```
