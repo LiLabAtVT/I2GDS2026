@@ -22,7 +22,7 @@ if it is absent, rather than proceeding without it.
 ARC, readable by the class allocation only. From this folder on TinkerCliffs:
 
 ```bash
-cp /projects/intro2gds/I2GDS2026/Team3/Elowen_Cox_inputs/10038_2019_684_MOESM1_ESM.pdf resources/manual_inputs/
+cp "/projects/intro2gds/I2GDS2026/Team3/Elowen Final Project/10038_2019_684_MOESM1_ESM.pdf" resources/manual_inputs/
 ```
 
 Otherwise, if you are setting up on ARC, copy your own download across directly rather than expecting a

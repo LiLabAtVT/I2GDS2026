@@ -29,7 +29,7 @@ the biology.
 git clone https://github.com/LiLabAtVT/I2GDS2026.git
 cd I2GDS2026/FinalIndividualProject/Elowen_Cox
 cp config/arc.example.yaml config/arc.yaml && $EDITOR config/arc.yaml
-cp /projects/intro2gds/I2GDS2026/Team3/Elowen_Cox_inputs/10038_2019_684_MOESM1_ESM.pdf resources/manual_inputs/
+cp "/projects/intro2gds/I2GDS2026/Team3/Elowen Final Project/10038_2019_684_MOESM1_ESM.pdf" resources/manual_inputs/
 
 bash run.sh
 ```
