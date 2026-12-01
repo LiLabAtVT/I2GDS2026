@@ -179,7 +179,11 @@ databases:
   #   checkm2 database --download --path /projects/<alloc>/checkm2_db
   checkm2_db: ""
 
-  pfam_a: REQUIRED_USER_SETTING_OR_AUTO   # Pfam-A.hmm; 45_domain_scan.sh can fetch it
+  # Pfam-A.hmm, pressed with hmmpress. Without it module 45 reports SKIPPED and
+  # the F-box cluster figure (module 65) has nothing to plot. Class members
+  # (I2GDS 2026) can use the shared copy below as-is. Anyone else: fetch it
+  # once on a LOGIN node (see the header of scripts/45_domain_scan.sh).
+  pfam_a: /projects/intro2gds/I2GDS2026/Team3/pfam/Pfam-A.hmm
   nr: ""                                   # leave empty to use the project-scoped
                                            # custom database instead of full nr
   use_custom_hgt_db: true                  # strongly recommended: see 55_hgt_screen.sh
