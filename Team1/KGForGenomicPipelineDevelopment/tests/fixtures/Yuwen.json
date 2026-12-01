@@ -1,0 +1,109 @@
+{
+ "model": "MANUAL-FIXTURE (not model output)",
+ "usage": {
+  "input_tokens": 0,
+  "output_tokens": 0
+ },
+ "result": {
+  "nodes": [
+   {
+    "name": "Approach 2: Time-course analysis",
+    "type": "Approach",
+    "description": "Approach 2: Time-course analysis",
+    "evidence": "Approach 2: Time-course analysis"
+   },
+   {
+    "name": "Approach 1: Time-point-specific differential expression analysis",
+    "type": "Approach",
+    "description": "Approach 1: Time-point-specific differential expression analysis",
+    "evidence": "Approach 1: Time-point-specific differential expression analysis"
+   },
+   {
+    "name": "DESeq2",
+    "type": "Tool",
+    "description": "DESeq2",
+    "evidence": "DESeq2 likelihood ratio tests (LRT)"
+   },
+   {
+    "name": "likelihood ratio test",
+    "type": "Parameter",
+    "description": "likelihood ratio test",
+    "evidence": "DESeq2 likelihood ratio tests (LRT)"
+   },
+   {
+    "name": "maSigPro",
+    "type": "Tool",
+    "description": "maSigPro",
+    "evidence": "(LRT) and maSigPro"
+   },
+   {
+    "name": "time-course differential expression",
+    "type": "Step",
+    "description": "time-course differential expression",
+    "evidence": "investigate genotype-dependent temporal expression responses"
+   },
+   {
+    "name": "unevenly spaced sampling times",
+    "type": "Constraint",
+    "description": "unevenly spaced sampling times",
+    "evidence": "the unevenly spaced sampling times"
+   },
+   {
+    "name": "limited replication",
+    "type": "Constraint",
+    "description": "limited replication",
+    "evidence": "limited replication in some conditions"
+   }
+  ],
+  "edges": [
+   {
+    "source": "Approach 2: Time-course analysis",
+    "target": "time-course differential expression",
+    "type": "USES",
+    "evidence": "This approach uses DESeq2 likelihood ratio tests (LRT) and maSigPro to investigate genotype-dependent temporal expression responses"
+   },
+   {
+    "source": "time-course differential expression",
+    "target": "DESeq2",
+    "type": "USES",
+    "evidence": "uses DESeq2 likelihood ratio tests (LRT) and maSigPro"
+   },
+   {
+    "source": "time-course differential expression",
+    "target": "maSigPro",
+    "type": "USES",
+    "evidence": "uses DESeq2 likelihood ratio tests (LRT) and maSigPro"
+   },
+   {
+    "source": "DESeq2",
+    "target": "likelihood ratio test",
+    "type": "USES",
+    "evidence": "DESeq2 likelihood ratio tests (LRT)"
+   },
+   {
+    "source": "maSigPro",
+    "target": "DESeq2",
+    "type": "ALTERNATIVE_TO",
+    "evidence": "DESeq2 likelihood ratio tests (LRT) and maSigPro"
+   },
+   {
+    "source": "Approach 2: Time-course analysis",
+    "target": "unevenly spaced sampling times",
+    "type": "HAS_LIMITATION",
+    "evidence": "the unevenly spaced sampling times and limited replication in some conditions may affect the reliability of temporal patterns"
+   },
+   {
+    "source": "Approach 2: Time-course analysis",
+    "target": "limited replication",
+    "type": "HAS_LIMITATION",
+    "evidence": "the unevenly spaced sampling times and limited replication in some conditions may affect the reliability of temporal patterns"
+   },
+   {
+    "source": "Approach 2: Time-course analysis",
+    "target": "Approach 1: Time-point-specific differential expression analysis",
+    "type": "CHOSEN_OVER",
+    "evidence": "I selected Approach 2 as my main approach"
+   }
+  ]
+ }
+}

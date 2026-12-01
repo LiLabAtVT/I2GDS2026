@@ -1,0 +1,247 @@
+{
+ "model": "MANUAL-FIXTURE (not model output)",
+ "usage": {
+  "input_tokens": 0,
+  "output_tokens": 0
+ },
+ "result": {
+  "nodes": [
+   {
+    "name": "Approach A - ASV-based",
+    "type": "Approach",
+    "description": "Approach A - ASV-based",
+    "evidence": "Approach A \u2013 ASV-based"
+   },
+   {
+    "name": "Approach B - read-level abundance estimation",
+    "type": "Approach",
+    "description": "Approach B - read-level abundance estimation",
+    "evidence": "Approach B \u2013 read-level abundance estimation"
+   },
+   {
+    "name": "DADA2",
+    "type": "Tool",
+    "description": "DADA2",
+    "evidence": "DADA2 (PacBio mode)"
+   },
+   {
+    "name": "PacBio mode",
+    "type": "Parameter",
+    "description": "PacBio mode",
+    "evidence": "DADA2 (PacBio mode)"
+   },
+   {
+    "name": "SILVA",
+    "type": "Database",
+    "description": "SILVA",
+    "evidence": "naive Bayesian classifier against SILVA"
+   },
+   {
+    "name": "naive Bayesian classifier",
+    "type": "Tool",
+    "description": "naive Bayesian classifier",
+    "evidence": "naive Bayesian classifier"
+   },
+   {
+    "name": "phyloseq",
+    "type": "Tool",
+    "description": "phyloseq",
+    "evidence": "phyloseq/vegan"
+   },
+   {
+    "name": "vegan",
+    "type": "Tool",
+    "description": "vegan",
+    "evidence": "phyloseq/vegan"
+   },
+   {
+    "name": "ASVs",
+    "type": "DataFormat",
+    "description": "ASVs",
+    "evidence": "exact amplicon sequence variants (ASVs)"
+   },
+   {
+    "name": "remove primers and orient reads",
+    "type": "Step",
+    "description": "remove primers and orient reads",
+    "evidence": "Remove primers and orient reads"
+   },
+   {
+    "name": "quality-filter",
+    "type": "Step",
+    "description": "quality-filter",
+    "evidence": "quality-filter"
+   },
+   {
+    "name": "learn PacBio-specific error rates",
+    "type": "Step",
+    "description": "learn PacBio-specific error rates",
+    "evidence": "learn PacBio-specific error rates"
+   },
+   {
+    "name": "infer ASVs",
+    "type": "Step",
+    "description": "infer ASVs",
+    "evidence": "infer exact amplicon sequence variants (ASVs)"
+   },
+   {
+    "name": "remove chimeras",
+    "type": "Step",
+    "description": "remove chimeras",
+    "evidence": "remove chimeras"
+   },
+   {
+    "name": "assign taxonomy",
+    "type": "Step",
+    "description": "assign taxonomy",
+    "evidence": "assign taxonomy with the naive Bayesian classifier against SILVA"
+   },
+   {
+    "name": "community analysis",
+    "type": "Step",
+    "description": "community analysis",
+    "evidence": "then analyze in phyloseq/vegan"
+   }
+  ],
+  "edges": [
+   {
+    "source": "Approach A - ASV-based",
+    "target": "DADA2",
+    "type": "USES",
+    "evidence": "DADA2 (PacBio mode) + SILVA"
+   },
+   {
+    "source": "Approach A - ASV-based",
+    "target": "SILVA",
+    "type": "USES",
+    "evidence": "DADA2 (PacBio mode) + SILVA"
+   },
+   {
+    "source": "DADA2",
+    "target": "PacBio mode",
+    "type": "USES",
+    "evidence": "DADA2 (PacBio mode)"
+   },
+   {
+    "source": "infer ASVs",
+    "target": "ASVs",
+    "type": "PRODUCES",
+    "evidence": "infer exact amplicon sequence variants (ASVs)"
+   },
+   {
+    "source": "infer ASVs",
+    "target": "DADA2",
+    "type": "USES",
+    "evidence": "DADA2 (PacBio mode)"
+   },
+   {
+    "source": "assign taxonomy",
+    "target": "naive Bayesian classifier",
+    "type": "USES",
+    "evidence": "assign taxonomy with the naive Bayesian classifier against SILVA"
+   },
+   {
+    "source": "assign taxonomy",
+    "target": "SILVA",
+    "type": "USES",
+    "evidence": "assign taxonomy with the naive Bayesian classifier against SILVA"
+   },
+   {
+    "source": "community analysis",
+    "target": "phyloseq",
+    "type": "USES",
+    "evidence": "analyze in phyloseq/vegan"
+   },
+   {
+    "source": "community analysis",
+    "target": "vegan",
+    "type": "USES",
+    "evidence": "analyze in phyloseq/vegan"
+   },
+   {
+    "source": "Approach A - ASV-based",
+    "target": "Approach B - read-level abundance estimation",
+    "type": "CHOSEN_OVER",
+    "evidence": "I selected Approach A (DADA2 + SILVA) as the primary pipeline"
+   },
+   {
+    "source": "Approach A - ASV-based",
+    "target": "remove primers and orient reads",
+    "type": "USES",
+    "evidence": "Remove primers and orient reads, quality-filter, learn PacBio-specific error rates"
+   },
+   {
+    "source": "Approach A - ASV-based",
+    "target": "quality-filter",
+    "type": "USES",
+    "evidence": "Remove primers and orient reads, quality-filter, learn PacBio-specific error rates"
+   },
+   {
+    "source": "Approach A - ASV-based",
+    "target": "learn PacBio-specific error rates",
+    "type": "USES",
+    "evidence": "Remove primers and orient reads, quality-filter, learn PacBio-specific error rates"
+   },
+   {
+    "source": "Approach A - ASV-based",
+    "target": "infer ASVs",
+    "type": "USES",
+    "evidence": "Remove primers and orient reads, quality-filter, learn PacBio-specific error rates"
+   },
+   {
+    "source": "Approach A - ASV-based",
+    "target": "remove chimeras",
+    "type": "USES",
+    "evidence": "Remove primers and orient reads, quality-filter, learn PacBio-specific error rates"
+   },
+   {
+    "source": "Approach A - ASV-based",
+    "target": "assign taxonomy",
+    "type": "USES",
+    "evidence": "Remove primers and orient reads, quality-filter, learn PacBio-specific error rates"
+   },
+   {
+    "source": "Approach A - ASV-based",
+    "target": "community analysis",
+    "type": "USES",
+    "evidence": "Remove primers and orient reads, quality-filter, learn PacBio-specific error rates"
+   },
+   {
+    "source": "remove primers and orient reads",
+    "target": "quality-filter",
+    "type": "PRECEDES",
+    "evidence": "Remove primers and orient reads, quality-filter, learn PacBio-specific error rates, infer exact amplicon sequence variants (ASVs), remove chimeras, assign taxonomy with the naive Bayesian classifier against SILVA, then analyze in phyloseq/vegan"
+   },
+   {
+    "source": "quality-filter",
+    "target": "learn PacBio-specific error rates",
+    "type": "PRECEDES",
+    "evidence": "Remove primers and orient reads, quality-filter, learn PacBio-specific error rates, infer exact amplicon sequence variants (ASVs), remove chimeras, assign taxonomy with the naive Bayesian classifier against SILVA, then analyze in phyloseq/vegan"
+   },
+   {
+    "source": "learn PacBio-specific error rates",
+    "target": "infer ASVs",
+    "type": "PRECEDES",
+    "evidence": "Remove primers and orient reads, quality-filter, learn PacBio-specific error rates, infer exact amplicon sequence variants (ASVs), remove chimeras, assign taxonomy with the naive Bayesian classifier against SILVA, then analyze in phyloseq/vegan"
+   },
+   {
+    "source": "infer ASVs",
+    "target": "remove chimeras",
+    "type": "PRECEDES",
+    "evidence": "Remove primers and orient reads, quality-filter, learn PacBio-specific error rates, infer exact amplicon sequence variants (ASVs), remove chimeras, assign taxonomy with the naive Bayesian classifier against SILVA, then analyze in phyloseq/vegan"
+   },
+   {
+    "source": "remove chimeras",
+    "target": "assign taxonomy",
+    "type": "PRECEDES",
+    "evidence": "Remove primers and orient reads, quality-filter, learn PacBio-specific error rates, infer exact amplicon sequence variants (ASVs), remove chimeras, assign taxonomy with the naive Bayesian classifier against SILVA, then analyze in phyloseq/vegan"
+   },
+   {
+    "source": "assign taxonomy",
+    "target": "community analysis",
+    "type": "PRECEDES",
+    "evidence": "Remove primers and orient reads, quality-filter, learn PacBio-specific error rates, infer exact amplicon sequence variants (ASVs), remove chimeras, assign taxonomy with the naive Bayesian classifier against SILVA, then analyze in phyloseq/vegan"
+   }
+  ]
+ }
+}

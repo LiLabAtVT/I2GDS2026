@@ -1,0 +1,940 @@
+{
+ "directed": true,
+ "multigraph": true,
+ "graph": {
+  "plans": {
+   "Yuwen": "Bulk RNA seq, chestnut blight time course (Castanea mollissima, C. dentata, F1)",
+   "Shuang": "16S full length PacBio, crabmeat shelf life",
+   "Orlando": "16S Illumina V3V4, soybean rhizosphere community assembly"
+  }
+ },
+ "nodes": [
+  {
+   "name": "Approach 2",
+   "type": "Approach",
+   "description": "Time-course analysis using DESeq2 likelihood ratio tests (LRT) and maSigPro to investigate genotype-dependent temporal expression responses.",
+   "provenance": [
+    {
+     "plan": "Yuwen",
+     "passage_id": "Yuwen-1",
+     "source_text": "Approach 2: Time-course analysis. This approach uses DESeq2 likelihood ratio tests (LRT) and maSigPro to investigate genotype-dependent temporal expression responses.",
+     "from_highlight": true
+    }
+   ],
+   "plans": [
+    "Yuwen"
+   ],
+   "id": "Approach:approach2"
+  },
+  {
+   "name": "DESeq2",
+   "type": "Tool",
+   "description": "Differential expression analysis tool used with likelihood ratio tests (LRT).",
+   "provenance": [
+    {
+     "plan": "Yuwen",
+     "passage_id": "Yuwen-1",
+     "source_text": "This approach uses DESeq2 likelihood ratio tests (LRT) and maSigPro",
+     "from_highlight": true
+    }
+   ],
+   "plans": [
+    "Yuwen"
+   ],
+   "id": "Tool:deseq2"
+  },
+  {
+   "name": "maSigPro",
+   "type": "Tool",
+   "description": "Tool for investigating genotype-dependent temporal expression responses.",
+   "provenance": [
+    {
+     "plan": "Yuwen",
+     "passage_id": "Yuwen-1",
+     "source_text": "This approach uses DESeq2 likelihood ratio tests (LRT) and maSigPro",
+     "from_highlight": true
+    }
+   ],
+   "plans": [
+    "Yuwen"
+   ],
+   "id": "Tool:masigpro"
+  },
+  {
+   "name": "likelihood ratio tests (LRT)",
+   "type": "Parameter",
+   "description": "Statistical test mode for DESeq2.",
+   "provenance": [
+    {
+     "plan": "Yuwen",
+     "passage_id": "Yuwen-1",
+     "source_text": "DESeq2 likelihood ratio tests (LRT)",
+     "from_highlight": true
+    }
+   ],
+   "plans": [
+    "Yuwen"
+   ],
+   "id": "Parameter:likelihoodratiotestslrt"
+  },
+  {
+   "name": "unevenly spaced sampling times and limited replication",
+   "type": "Constraint",
+   "description": "May affect the reliability of temporal patterns.",
+   "provenance": [
+    {
+     "plan": "Yuwen",
+     "passage_id": "Yuwen-1",
+     "source_text": "the unevenly spaced sampling times and limited replication in some conditions may affect the reliability of temporal patterns.",
+     "from_highlight": true
+    }
+   ],
+   "plans": [
+    "Yuwen"
+   ],
+   "id": "Constraint:unevenlyspacedsamplingtimesandlimitedreplication"
+  },
+  {
+   "name": "Approach A",
+   "type": "Approach",
+   "description": "ASV-based pipeline using DADA2 and SILVA in R.",
+   "provenance": [
+    {
+     "plan": "Shuang",
+     "passage_id": "Shuang-1",
+     "source_text": "Approach A \u2013 ASV-based: DADA2 (PacBio mode) + SILVA, downstream in R.",
+     "from_highlight": true
+    }
+   ],
+   "plans": [
+    "Shuang"
+   ],
+   "id": "Approach:approacha"
+  },
+  {
+   "name": "DADA2",
+   "type": "Tool",
+   "description": "Software for amplicon sequence processing.",
+   "provenance": [
+    {
+     "plan": "Shuang",
+     "passage_id": "Shuang-1",
+     "source_text": "DADA2 (PacBio mode)",
+     "from_highlight": true
+    },
+    {
+     "plan": "Orlando",
+     "passage_id": "Orlando-1",
+     "source_text": "DADA2 ASVs",
+     "from_highlight": true
+    }
+   ],
+   "plans": [
+    "Orlando",
+    "Shuang"
+   ],
+   "id": "Tool:dada2"
+  },
+  {
+   "name": "PacBio mode",
+   "type": "Parameter",
+   "description": "Parameter specifying PacBio-specific mode for DADA2.",
+   "provenance": [
+    {
+     "plan": "Shuang",
+     "passage_id": "Shuang-1",
+     "source_text": "DADA2 (PacBio mode)",
+     "from_highlight": true
+    }
+   ],
+   "plans": [
+    "Shuang"
+   ],
+   "id": "Parameter:pacbiomode"
+  },
+  {
+   "name": "SILVA",
+   "type": "Database",
+   "description": "Reference database for taxonomy.",
+   "provenance": [
+    {
+     "plan": "Shuang",
+     "passage_id": "Shuang-1",
+     "source_text": "DADA2 (PacBio mode) + SILVA",
+     "from_highlight": true
+    }
+   ],
+   "plans": [
+    "Shuang"
+   ],
+   "id": "Database:silva"
+  },
+  {
+   "name": "phyloseq",
+   "type": "Tool",
+   "description": "R package for microbiome data analysis.",
+   "provenance": [
+    {
+     "plan": "Shuang",
+     "passage_id": "Shuang-1",
+     "source_text": "then analyze in phyloseq/vegan.",
+     "from_highlight": true
+    }
+   ],
+   "plans": [
+    "Shuang"
+   ],
+   "id": "Tool:phyloseq"
+  },
+  {
+   "name": "vegan",
+   "type": "Tool",
+   "description": "R package for ecological analysis.",
+   "provenance": [
+    {
+     "plan": "Shuang",
+     "passage_id": "Shuang-1",
+     "source_text": "then analyze in phyloseq/vegan.",
+     "from_highlight": true
+    }
+   ],
+   "plans": [
+    "Shuang"
+   ],
+   "id": "Tool:vegan"
+  },
+  {
+   "name": "Remove primers and orient reads",
+   "type": "Step",
+   "description": "Step to remove primers and orient sequencing reads.",
+   "provenance": [
+    {
+     "plan": "Shuang",
+     "passage_id": "Shuang-1",
+     "source_text": "Remove primers and orient reads, quality-filter, learn PacBio-specific error rates, infer exact amplicon sequence variants (ASVs), remove chimeras, assign taxonomy with the naive Bayesian classifier against SILVA, then analyze in phyloseq/vegan.",
+     "from_highlight": true
+    }
+   ],
+   "plans": [
+    "Shuang"
+   ],
+   "id": "Step:removeprimersandorientreads"
+  },
+  {
+   "name": "quality-filter",
+   "type": "Step",
+   "description": "Step to filter reads based on quality.",
+   "provenance": [
+    {
+     "plan": "Shuang",
+     "passage_id": "Shuang-1",
+     "source_text": "Remove primers and orient reads, quality-filter, learn PacBio-specific error rates, infer exact amplicon sequence variants (ASVs), remove chimeras, assign taxonomy with the naive Bayesian classifier against SILVA, then analyze in phyloseq/vegan.",
+     "from_highlight": true
+    }
+   ],
+   "plans": [
+    "Shuang"
+   ],
+   "id": "Step:qualityfilter"
+  },
+  {
+   "name": "learn PacBio-specific error rates",
+   "type": "Step",
+   "description": "Step to learn error rates specific to PacBio data.",
+   "provenance": [
+    {
+     "plan": "Shuang",
+     "passage_id": "Shuang-1",
+     "source_text": "Remove primers and orient reads, quality-filter, learn PacBio-specific error rates, infer exact amplicon sequence variants (ASVs), remove chimeras, assign taxonomy with the naive Bayesian classifier against SILVA, then analyze in phyloseq/vegan.",
+     "from_highlight": true
+    }
+   ],
+   "plans": [
+    "Shuang"
+   ],
+   "id": "Step:learnpacbiospecificerrorrates"
+  },
+  {
+   "name": "infer exact amplicon sequence variants (ASVs)",
+   "type": "Step",
+   "description": "Step to infer exact amplicon sequence variants.",
+   "provenance": [
+    {
+     "plan": "Shuang",
+     "passage_id": "Shuang-1",
+     "source_text": "Remove primers and orient reads, quality-filter, learn PacBio-specific error rates, infer exact amplicon sequence variants (ASVs), remove chimeras, assign taxonomy with the naive Bayesian classifier against SILVA, then analyze in phyloseq/vegan.",
+     "from_highlight": true
+    }
+   ],
+   "plans": [
+    "Shuang"
+   ],
+   "id": "Step:inferexactampliconsequencevariantsasvs"
+  },
+  {
+   "name": "remove chimeras",
+   "type": "Step",
+   "description": "Step to remove chimeric sequences.",
+   "provenance": [
+    {
+     "plan": "Shuang",
+     "passage_id": "Shuang-1",
+     "source_text": "Remove primers and orient reads, quality-filter, learn PacBio-specific error rates, infer exact amplicon sequence variants (ASVs), remove chimeras, assign taxonomy with the naive Bayesian classifier against SILVA, then analyze in phyloseq/vegan.",
+     "from_highlight": true
+    }
+   ],
+   "plans": [
+    "Shuang"
+   ],
+   "id": "Step:removechimeras"
+  },
+  {
+   "name": "assign taxonomy",
+   "type": "Step",
+   "description": "Step to assign taxonomy using a naive Bayesian classifier against SILVA.",
+   "provenance": [
+    {
+     "plan": "Shuang",
+     "passage_id": "Shuang-1",
+     "source_text": "Remove primers and orient reads, quality-filter, learn PacBio-specific error rates, infer exact amplicon sequence variants (ASVs), remove chimeras, assign taxonomy with the naive Bayesian classifier against SILVA, then analyze in phyloseq/vegan.",
+     "from_highlight": true
+    }
+   ],
+   "plans": [
+    "Shuang"
+   ],
+   "id": "Step:assigntaxonomy"
+  },
+  {
+   "name": "reads",
+   "type": "DataFormat",
+   "description": "Raw sequencing reads.",
+   "provenance": [
+    {
+     "plan": "Shuang",
+     "passage_id": "Shuang-1",
+     "source_text": "Remove primers and orient reads",
+     "from_highlight": true
+    }
+   ],
+   "plans": [
+    "Shuang"
+   ],
+   "id": "DataFormat:reads"
+  },
+  {
+   "name": "ASVs",
+   "type": "DataFormat",
+   "description": "Amplicon sequence variants generated by inference step.",
+   "provenance": [
+    {
+     "plan": "Shuang",
+     "passage_id": "Shuang-1",
+     "source_text": "infer exact amplicon sequence variants (ASVs)",
+     "from_highlight": true
+    }
+   ],
+   "plans": [
+    "Shuang"
+   ],
+   "id": "DataFormat:asvs"
+  },
+  {
+   "name": "ASV + compositional + bin-level null model",
+   "type": "Approach",
+   "description": "Selected approach using ASVs, compositional correction, and bin-level null model",
+   "provenance": [
+    {
+     "plan": "Orlando",
+     "passage_id": "Orlando-1",
+     "source_text": "A. ASV + compositional + bin-level null model (selected)",
+     "from_highlight": true
+    }
+   ],
+   "plans": [
+    "Orlando"
+   ],
+   "id": "Approach:asvcompositionalbinlevelnullmodel"
+  },
+  {
+   "name": "ANCOM-BC2",
+   "type": "Tool",
+   "description": "Differential abundance tool",
+   "provenance": [
+    {
+     "plan": "Orlando",
+     "passage_id": "Orlando-1",
+     "source_text": "ANCOM-BC2 paired by plot",
+     "from_highlight": true
+    }
+   ],
+   "plans": [
+    "Orlando"
+   ],
+   "id": "Tool:ancombc2"
+  },
+  {
+   "name": "PERMANOVA",
+   "type": "Tool",
+   "description": "Statistical test for community differences",
+   "provenance": [
+    {
+     "plan": "Orlando",
+     "passage_id": "Orlando-1",
+     "source_text": "split-plot PERMANOVA",
+     "from_highlight": true
+    }
+   ],
+   "plans": [
+    "Orlando"
+   ],
+   "id": "Tool:permanova"
+  },
+  {
+   "name": "iCAMP",
+   "type": "Tool",
+   "description": "Tool for estimating assembly processes per phylogenetic bin",
+   "provenance": [
+    {
+     "plan": "Orlando",
+     "passage_id": "Orlando-1",
+     "source_text": "iCAMP (phylogenetic bins)",
+     "from_highlight": true
+    }
+   ],
+   "plans": [
+    "Orlando"
+   ],
+   "id": "Tool:icamp"
+  },
+  {
+   "name": "paired by plot",
+   "type": "Parameter",
+   "description": "Analysis paired by plot",
+   "provenance": [
+    {
+     "plan": "Orlando",
+     "passage_id": "Orlando-1",
+     "source_text": "ANCOM-BC2 paired by plot",
+     "from_highlight": true
+    }
+   ],
+   "plans": [
+    "Orlando"
+   ],
+   "id": "Parameter:pairedbyplot"
+  },
+  {
+   "name": "phylogenetic bins",
+   "type": "Parameter",
+   "description": "Analysis using phylogenetic bins",
+   "provenance": [
+    {
+     "plan": "Orlando",
+     "passage_id": "Orlando-1",
+     "source_text": "iCAMP (phylogenetic bins)",
+     "from_highlight": true
+    }
+   ],
+   "plans": [
+    "Orlando"
+   ],
+   "id": "Parameter:phylogeneticbins"
+  },
+  {
+   "name": "needs HPC",
+   "type": "Constraint",
+   "description": "Requires high-performance computing",
+   "provenance": [
+    {
+     "plan": "Orlando",
+     "passage_id": "Orlando-1",
+     "source_text": "needs HPC (about one day per site)",
+     "from_highlight": true
+    }
+   ],
+   "plans": [
+    "Orlando"
+   ],
+   "id": "Constraint:needshpc"
+  },
+  {
+   "name": "processes are inferred, not measured",
+   "type": "Constraint",
+   "description": "Processes are inferred, not measured",
+   "provenance": [
+    {
+     "plan": "Orlando",
+     "passage_id": "Orlando-1",
+     "source_text": "Processes are inferred, not measured",
+     "from_highlight": true
+    }
+   ],
+   "plans": [
+    "Orlando"
+   ],
+   "id": "Constraint:processesareinferrednotmeasured"
+  },
+  {
+   "name": "V3\u2013V4 limits species names",
+   "type": "Constraint",
+   "description": "V3\u2013V4 region limits species names",
+   "provenance": [
+    {
+     "plan": "Orlando",
+     "passage_id": "Orlando-1",
+     "source_text": "V3\u2013V4 limits species names",
+     "from_highlight": true
+    }
+   ],
+   "plans": [
+    "Orlando"
+   ],
+   "id": "Constraint:v3v4limitsspeciesnames"
+  }
+ ],
+ "links": [
+  {
+   "type": "USES",
+   "provenance": [
+    {
+     "plan": "Yuwen",
+     "passage_id": "Yuwen-1",
+     "source_text": "This approach uses DESeq2 likelihood ratio tests (LRT) and maSigPro",
+     "from_highlight": true
+    }
+   ],
+   "plans": [
+    "Yuwen"
+   ],
+   "source": "Approach:approach2",
+   "target": "Tool:deseq2",
+   "key": "USES"
+  },
+  {
+   "type": "USES",
+   "provenance": [
+    {
+     "plan": "Yuwen",
+     "passage_id": "Yuwen-1",
+     "source_text": "This approach uses DESeq2 likelihood ratio tests (LRT) and maSigPro",
+     "from_highlight": true
+    }
+   ],
+   "plans": [
+    "Yuwen"
+   ],
+   "source": "Approach:approach2",
+   "target": "Tool:masigpro",
+   "key": "USES"
+  },
+  {
+   "type": "HAS_LIMITATION",
+   "provenance": [
+    {
+     "plan": "Yuwen",
+     "passage_id": "Yuwen-1",
+     "source_text": "the unevenly spaced sampling times and limited replication in some conditions may affect the reliability of temporal patterns.",
+     "from_highlight": true
+    }
+   ],
+   "plans": [
+    "Yuwen"
+   ],
+   "source": "Approach:approach2",
+   "target": "Constraint:unevenlyspacedsamplingtimesandlimitedreplication",
+   "key": "HAS_LIMITATION"
+  },
+  {
+   "type": "USES",
+   "provenance": [
+    {
+     "plan": "Yuwen",
+     "passage_id": "Yuwen-1",
+     "source_text": "DESeq2 likelihood ratio tests (LRT)",
+     "from_highlight": true
+    }
+   ],
+   "plans": [
+    "Yuwen"
+   ],
+   "source": "Tool:deseq2",
+   "target": "Parameter:likelihoodratiotestslrt",
+   "key": "USES"
+  },
+  {
+   "type": "USES",
+   "provenance": [
+    {
+     "plan": "Shuang",
+     "passage_id": "Shuang-1",
+     "source_text": "Approach A \u2013 ASV-based: DADA2 (PacBio mode) + SILVA, downstream in R.",
+     "from_highlight": true
+    }
+   ],
+   "plans": [
+    "Shuang"
+   ],
+   "source": "Approach:approacha",
+   "target": "Tool:dada2",
+   "key": "USES"
+  },
+  {
+   "type": "USES",
+   "provenance": [
+    {
+     "plan": "Shuang",
+     "passage_id": "Shuang-1",
+     "source_text": "Approach A \u2013 ASV-based: DADA2 (PacBio mode) + SILVA, downstream in R.",
+     "from_highlight": true
+    }
+   ],
+   "plans": [
+    "Shuang"
+   ],
+   "source": "Approach:approacha",
+   "target": "Database:silva",
+   "key": "USES"
+  },
+  {
+   "type": "USES",
+   "provenance": [
+    {
+     "plan": "Shuang",
+     "passage_id": "Shuang-1",
+     "source_text": "then analyze in phyloseq/vegan.",
+     "from_highlight": true
+    }
+   ],
+   "plans": [
+    "Shuang"
+   ],
+   "source": "Approach:approacha",
+   "target": "Tool:phyloseq",
+   "key": "USES"
+  },
+  {
+   "type": "USES",
+   "provenance": [
+    {
+     "plan": "Shuang",
+     "passage_id": "Shuang-1",
+     "source_text": "then analyze in phyloseq/vegan.",
+     "from_highlight": true
+    }
+   ],
+   "plans": [
+    "Shuang"
+   ],
+   "source": "Approach:approacha",
+   "target": "Tool:vegan",
+   "key": "USES"
+  },
+  {
+   "type": "USES",
+   "provenance": [
+    {
+     "plan": "Shuang",
+     "passage_id": "Shuang-1",
+     "source_text": "DADA2 (PacBio mode)",
+     "from_highlight": true
+    }
+   ],
+   "plans": [
+    "Shuang"
+   ],
+   "source": "Tool:dada2",
+   "target": "Parameter:pacbiomode",
+   "key": "USES"
+  },
+  {
+   "type": "PRECEDES",
+   "provenance": [
+    {
+     "plan": "Shuang",
+     "passage_id": "Shuang-1",
+     "source_text": "Remove primers and orient reads, quality-filter, learn PacBio-specific error rates, infer exact amplicon sequence variants (ASVs), remove chimeras, assign taxonomy with the naive Bayesian classifier against SILVA, then analyze in phyloseq/vegan.",
+     "from_highlight": true
+    }
+   ],
+   "plans": [
+    "Shuang"
+   ],
+   "source": "Step:removeprimersandorientreads",
+   "target": "Step:qualityfilter",
+   "key": "PRECEDES"
+  },
+  {
+   "type": "REQUIRES_INPUT",
+   "provenance": [
+    {
+     "plan": "Shuang",
+     "passage_id": "Shuang-1",
+     "source_text": "Remove primers and orient reads",
+     "from_highlight": true
+    }
+   ],
+   "plans": [
+    "Shuang"
+   ],
+   "source": "Step:removeprimersandorientreads",
+   "target": "DataFormat:reads",
+   "key": "REQUIRES_INPUT"
+  },
+  {
+   "type": "PRECEDES",
+   "provenance": [
+    {
+     "plan": "Shuang",
+     "passage_id": "Shuang-1",
+     "source_text": "Remove primers and orient reads, quality-filter, learn PacBio-specific error rates, infer exact amplicon sequence variants (ASVs), remove chimeras, assign taxonomy with the naive Bayesian classifier against SILVA, then analyze in phyloseq/vegan.",
+     "from_highlight": true
+    }
+   ],
+   "plans": [
+    "Shuang"
+   ],
+   "source": "Step:qualityfilter",
+   "target": "Step:learnpacbiospecificerrorrates",
+   "key": "PRECEDES"
+  },
+  {
+   "type": "PRECEDES",
+   "provenance": [
+    {
+     "plan": "Shuang",
+     "passage_id": "Shuang-1",
+     "source_text": "Remove primers and orient reads, quality-filter, learn PacBio-specific error rates, infer exact amplicon sequence variants (ASVs), remove chimeras, assign taxonomy with the naive Bayesian classifier against SILVA, then analyze in phyloseq/vegan.",
+     "from_highlight": true
+    }
+   ],
+   "plans": [
+    "Shuang"
+   ],
+   "source": "Step:learnpacbiospecificerrorrates",
+   "target": "Step:inferexactampliconsequencevariantsasvs",
+   "key": "PRECEDES"
+  },
+  {
+   "type": "PRECEDES",
+   "provenance": [
+    {
+     "plan": "Shuang",
+     "passage_id": "Shuang-1",
+     "source_text": "Remove primers and orient reads, quality-filter, learn PacBio-specific error rates, infer exact amplicon sequence variants (ASVs), remove chimeras, assign taxonomy with the naive Bayesian classifier against SILVA, then analyze in phyloseq/vegan.",
+     "from_highlight": true
+    }
+   ],
+   "plans": [
+    "Shuang"
+   ],
+   "source": "Step:inferexactampliconsequencevariantsasvs",
+   "target": "Step:removechimeras",
+   "key": "PRECEDES"
+  },
+  {
+   "type": "PRODUCES",
+   "provenance": [
+    {
+     "plan": "Shuang",
+     "passage_id": "Shuang-1",
+     "source_text": "infer exact amplicon sequence variants (ASVs)",
+     "from_highlight": true
+    }
+   ],
+   "plans": [
+    "Shuang"
+   ],
+   "source": "Step:inferexactampliconsequencevariantsasvs",
+   "target": "DataFormat:asvs",
+   "key": "PRODUCES"
+  },
+  {
+   "type": "PRECEDES",
+   "provenance": [
+    {
+     "plan": "Shuang",
+     "passage_id": "Shuang-1",
+     "source_text": "Remove primers and orient reads, quality-filter, learn PacBio-specific error rates, infer exact amplicon sequence variants (ASVs), remove chimeras, assign taxonomy with the naive Bayesian classifier against SILVA, then analyze in phyloseq/vegan.",
+     "from_highlight": true
+    }
+   ],
+   "plans": [
+    "Shuang"
+   ],
+   "source": "Step:removechimeras",
+   "target": "Step:assigntaxonomy",
+   "key": "PRECEDES"
+  },
+  {
+   "type": "USES",
+   "provenance": [
+    {
+     "plan": "Shuang",
+     "passage_id": "Shuang-1",
+     "source_text": "assign taxonomy with the naive Bayesian classifier against SILVA",
+     "from_highlight": true
+    }
+   ],
+   "plans": [
+    "Shuang"
+   ],
+   "source": "Step:assigntaxonomy",
+   "target": "Database:silva",
+   "key": "USES"
+  },
+  {
+   "type": "USES",
+   "provenance": [
+    {
+     "plan": "Orlando",
+     "passage_id": "Orlando-1",
+     "source_text": "DADA2 ASVs",
+     "from_highlight": true
+    }
+   ],
+   "plans": [
+    "Orlando"
+   ],
+   "source": "Approach:asvcompositionalbinlevelnullmodel",
+   "target": "Tool:dada2",
+   "key": "USES"
+  },
+  {
+   "type": "USES",
+   "provenance": [
+    {
+     "plan": "Orlando",
+     "passage_id": "Orlando-1",
+     "source_text": "ANCOM-BC2 paired by plot",
+     "from_highlight": true
+    }
+   ],
+   "plans": [
+    "Orlando"
+   ],
+   "source": "Approach:asvcompositionalbinlevelnullmodel",
+   "target": "Tool:ancombc2",
+   "key": "USES"
+  },
+  {
+   "type": "USES",
+   "provenance": [
+    {
+     "plan": "Orlando",
+     "passage_id": "Orlando-1",
+     "source_text": "split-plot PERMANOVA",
+     "from_highlight": true
+    }
+   ],
+   "plans": [
+    "Orlando"
+   ],
+   "source": "Approach:asvcompositionalbinlevelnullmodel",
+   "target": "Tool:permanova",
+   "key": "USES"
+  },
+  {
+   "type": "USES",
+   "provenance": [
+    {
+     "plan": "Orlando",
+     "passage_id": "Orlando-1",
+     "source_text": "iCAMP (phylogenetic bins)",
+     "from_highlight": true
+    }
+   ],
+   "plans": [
+    "Orlando"
+   ],
+   "source": "Approach:asvcompositionalbinlevelnullmodel",
+   "target": "Tool:icamp",
+   "key": "USES"
+  },
+  {
+   "type": "HAS_LIMITATION",
+   "provenance": [
+    {
+     "plan": "Orlando",
+     "passage_id": "Orlando-1",
+     "source_text": "needs HPC (about one day per site)",
+     "from_highlight": true
+    }
+   ],
+   "plans": [
+    "Orlando"
+   ],
+   "source": "Approach:asvcompositionalbinlevelnullmodel",
+   "target": "Constraint:needshpc",
+   "key": "HAS_LIMITATION"
+  },
+  {
+   "type": "HAS_LIMITATION",
+   "provenance": [
+    {
+     "plan": "Orlando",
+     "passage_id": "Orlando-1",
+     "source_text": "Processes are inferred, not measured",
+     "from_highlight": true
+    }
+   ],
+   "plans": [
+    "Orlando"
+   ],
+   "source": "Approach:asvcompositionalbinlevelnullmodel",
+   "target": "Constraint:processesareinferrednotmeasured",
+   "key": "HAS_LIMITATION"
+  },
+  {
+   "type": "HAS_LIMITATION",
+   "provenance": [
+    {
+     "plan": "Orlando",
+     "passage_id": "Orlando-1",
+     "source_text": "V3\u2013V4 limits species names",
+     "from_highlight": true
+    }
+   ],
+   "plans": [
+    "Orlando"
+   ],
+   "source": "Approach:asvcompositionalbinlevelnullmodel",
+   "target": "Constraint:v3v4limitsspeciesnames",
+   "key": "HAS_LIMITATION"
+  },
+  {
+   "type": "USES",
+   "provenance": [
+    {
+     "plan": "Orlando",
+     "passage_id": "Orlando-1",
+     "source_text": "ANCOM-BC2 paired by plot",
+     "from_highlight": true
+    }
+   ],
+   "plans": [
+    "Orlando"
+   ],
+   "source": "Tool:ancombc2",
+   "target": "Parameter:pairedbyplot",
+   "key": "USES"
+  },
+  {
+   "type": "USES",
+   "provenance": [
+    {
+     "plan": "Orlando",
+     "passage_id": "Orlando-1",
+     "source_text": "iCAMP (phylogenetic bins)",
+     "from_highlight": true
+    }
+   ],
+   "plans": [
+    "Orlando"
+   ],
+   "source": "Tool:icamp",
+   "target": "Parameter:phylogeneticbins",
+   "key": "USES"
+  }
+ ]
+}

@@ -1,0 +1,55 @@
+ALS 5224 Final Project_Preliminary Analysis Plan_Draft 1
+Nov 19, 2026  Shuang Yu
+Project: Bacterial community succession in crabmeat during refrigerated shelf life, from full-length 16S rRNA PacBio sequencing
+1. Research question and reference paper
+Research question. How does the bacterial community of blue crab (Callinectes sapidus) meat change over long-time refrigerated storage, and which taxa become dominant as the product approaches spoilage?
+Reference paper (pipeline). Callahan BJ et al. (2019). High-throughput amplicon sequencing of the full-length 16S rRNA gene with single-nucleotide resolution. Nucleic Acids Research 47(18):e103. https://doi.org/10.1093/nar/gkz569. This paper introduced DADA2 for PacBio CCS full-length 16S reads; it is the method my pipeline follows, and its public mock-community data provide a validation target.
+Biological context paper. Bacterial communities and potential spoilage markers of whole blue crab (Callinectes sapidus) stored under commercial simulated conditions. Food Microbiology (2019). https://pubmed.ncbi.nlm.nih.gov/31027790/. 
+This paper used 16S amplicon sequencing, it found the initial blue crab microbiota was dominated by Candidatus Bacilloplasma, with Rhodobacteraceae dominating at 4 °C and Vibrio at 10 °C, can be a benchmark for what my results should look like.
+2. Input data
+Source: Dr. Mengyi Dong's lab (Virginia Seafood AREC), crabmeat shelf-life study; stored on VT ARC at /projects/globus/CrabmeatShelfLife16S/ (raw data are never modified; all analysis is in a separate working folder).
+Data type: PacBio HiFi full-length 16S rRNA sequencing.
+Format: one FASTQ file per sample (.fastq.gz), with PacBio binned quality scores.
+Existing processed object: Dr. Dong's phyloseq object (ps_crabmeat_nochimera.rds), used as a comparison baseline with my Claude Code’s output.
+Reference databases: SILVA SSU r138.x (formatted for DADA2); Emu default database (for Approach B).
+3. Two analytical approaches considered
+Approach A – ASV-based: DADA2 (PacBio mode) + SILVA, downstream in R. Remove primers and orient reads, quality-filter, learn PacBio-specific error rates, infer exact amplicon sequence variants (ASVs), remove chimeras, assign taxonomy with the naive Bayesian classifier against SILVA, then analyze in phyloseq/vegan.
+Approach B – read-level abundance estimation: Emu. Map each full-length read to a curated 16S database (minimap2 inside Emu, PacBio preset --type map-pb) and estimate species-level relative abundances with an expectation–maximization algorithm, without denoising into ASVs.
+4. Selected approach and justification
+I selected Approach A (DADA2 + SILVA) as the primary pipeline, with Emu as a cross-check for species-level identification of the dominant taxa. Reasons: (1) DADA2's PacBio workflow was specifically validated on CCS full-length 16S data, recovering the expected sequence variants of mock communities without residual errors (Callahan 2019); (2) it produces a count table, which is needed for rarefaction, diversity, ordination, and differential abundance testing; (3) it matches the lab's existing pipeline, so I can validate my reprocessing against Dr. Dong's phyloseq object; (4) full-length 16S is known to improve resolution at species and strain level compared with short variable regions (Johnson 2019), and Emu offers an independent way to test whether species names assigned to ASVs hold up.
+One AI suggestion I verified and adjusted: the starting script used minQ = 3 in filterAndTrim. Because PacBio binned quality values include Q3, this setting removed ~55% of reads (any read with a single Q3 base is discarded). I am comparing minQ = 3 vs. minQ = 0 (relying on maxEE instead) and will keep the setting that preserves reads without increasing spurious ASVs.
+5. Pipeline outline
+Final outputs: a reproducible R/Quarto report and scripts (versioned on GitHub), the cleaned phyloseq object, diversity and composition figures over storage time, and a ranked table of candidate spoilage taxa.
+6. Validation strategy
+Reproduce published results: run my pipeline on the Zymo mock community PacBio data released with Callahan et al. (2019) and confirm it recovers the expected members with no spurious ASVs.
+Compare against the established lab result: compare per-step read retention, number of ASVs, and genus-level relative abundances with Dr. Dong's phyloseq object (Spearman correlation per sample; Procrustes/Mantel test on Bray–Curtis distances).
+Method agreement: compare genus-level profiles from DADA2+SILVA and Emu; species calls for dominant taxa are reported only when both methods agree.
+Technical checks: negative controls (decontam), rarefaction curves to confirm adequate sequencing depth, and the read-tracking table to flag samples with abnormal loss.
+Biological plausibility: compare the dominant spoilage-associated taxa with those reported for refrigerated blue crab (Food Microbiology 2019).
+7. References
+Callahan BJ et al. (2019) Full-length 16S with single-nucleotide resolution. Nucleic Acids Res 47:e103. https://doi.org/10.1093/nar/gkz569
+Callahan BJ et al. (2016) DADA2: high-resolution sample inference from Illumina amplicon data. Nat Methods 13:581–583. https://doi.org/10.1038/nmeth.3869
+Curry KD et al. (2022) Emu: species-level microbial community profiling of full-length 16S rRNA Oxford Nanopore sequencing data. Nat Methods 19:845–853. https://doi.org/10.1038/s41592-022-01520-4 ; software: https://github.com/treangenlab/emu
+Johnson JS et al. (2019) Evaluation of 16S rRNA gene sequencing for species and strain-level microbiome analysis. Nat Commun 10:5029. https://doi.org/10.1038/s41467-019-13036-1
+Lin H, Peddada SD (2024) Multigroup analysis of compositions of microbiomes with covariate adjustments and repeated measures (ANCOM-BC2). Nat Methods 21:83–91. https://doi.org/10.1038/s41592-023-02092-7
+Quast C et al. (2013) The SILVA ribosomal RNA gene database project. Nucleic Acids Res 41:D590–D596. https://doi.org/10.1093/nar/gks1219
+McMurdie PJ, Holmes S (2013) phyloseq. PLOS ONE 8:e61217. https://doi.org/10.1371/journal.pone.0061217
+Davis NM et al. (2018) Simple statistical identification and removal of contaminant sequences in marker-gene and metagenomics data (decontam). Microbiome 6:226. https://doi.org/10.1186/s40168-018-0605-2
+Bacterial communities and potential spoilage markers of whole blue crab stored under commercial simulated conditions. Food Microbiology (2019). https://pubmed.ncbi.nlm.nih.gov/31027790/
+Criterion | A: DADA2 + SILVA | B: Emu
+Scientific relevance | Exact sequence variants; validated on PacBio CCS with mock communities (Callahan 2019); standard in food microbiome studies | Designed for species-level profiling from full-length reads (Curry 2022); useful for naming candidate SSO species
+Output | ASV count table + sequences + taxonomy → full diversity and differential abundance analysis | Relative abundance per species; no sequence variants, no novel taxa outside the database
+Feasibility | Runs in R on ARC; lab already uses it, so results are directly comparable to Dr. Dong's object | Easy conda install; fast; but benchmarked mainly on Oxford Nanopore data
+Expected outcome | Genus- to species-level community profiles over storage time | Species-level profiles, likely sharper for well-represented spoilage genera
+Main limitations | Species assignment by SILVA is often ambiguous; filtering choices (e.g., minQ) strongly affect read retention | Database-bound; relative abundances only (not counts), which limits standard count-based statistics
+Step | Tool / method | Intermediate output
+1. Read QC | plotQualityProfile, read counts per sample | QC report; read length distribution
+2. Primer removal & orientation | dada2::removePrimers (27F/1492R) | primer-free, oriented FASTQs
+3. Filtering | filterAndTrim (minLen 1000, maxLen 1600, maxEE 2; minQ 0 vs 3 tested) | filtered FASTQs; read-retention table
+4. Error model & denoising | learnErrors (PacBioErrfun), dada | ASVs per sample; error-model plots
+5. Chimera removal | removeBimeraDenovo (method = "consensus") | ASV table (no chimeras); per-step read tracking table
+6. Taxonomy | assignTaxonomy + addSpecies against SILVA r138.x | taxonomy table
+7. Object & cleanup | phyloseq; remove chloroplast/mitochondria; decontam using negative controls | cleaned phyloseq object (.rds)
+8. Diversity | rarefaction curves; Shannon/observed richness vs. storage day; Bray–Curtis PCoA + PERMANOVA (vegan) | alpha/beta diversity figures and statistics
+9. Composition & differential abundance | stacked bar plots by day; ANCOM-BC2 with storage day as the variable | candidate spoilage taxa list
+10. Cross-check | Emu (--type map-pb) on the same reads | species-level abundance table; agreement with step 6
