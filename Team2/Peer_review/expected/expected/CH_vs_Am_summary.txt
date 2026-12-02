@@ -1,0 +1,9 @@
+up-regulated in both (n=5495): CH earlier 3274, Am earlier 690, same 1531 (binomial p=0); median |peak| CH 3.15 vs Am 3.13 (paired Wilcoxon p=0.59)
+down-regulated in both (n=8415): CH earlier 5492, Am earlier 1164, same 1759 (binomial p=0); median |peak| CH 3.05 vs Am 2.72 (paired Wilcoxon p=4.8e-34)
+Responsive genes (6h-11d): CH 18217, Am 17254, F1 16898
+CH-specific 3142, Am-specific 2179, shared same direction 13910
+Response differs CH vs Am (LRT padj<0.05): 13501 genes
+CH earlier (with significant CH-Am difference at CH onset): 7076; CH stronger: 6585; Am stronger: 5391
+Am patterns: early_only=3289, sustained=7587, late_only=6378, none=6818
+CH patterns: early_only=2853, sustained=8896, late_only=6468, none=5855
+F1 patterns: early_only=3310, sustained=6543, late_only=7045, none=7174
