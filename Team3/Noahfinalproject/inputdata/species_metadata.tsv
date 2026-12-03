@@ -1,0 +1,47 @@
+matrix_column	s4_name	phylum	s4_habitat_raw	s4_label	species_group_label	matrix_species_row	is_chlorophyta	label_used	y_salt	s4_vs_matrixrow_agree	s4_vs_speciesgroup_agree
+Auxenochlorella_protothecoides_0710	Auxenochlorella protothecoides 0710	Chlorophyta	fresh water	fresh	fresh_water	0	True	fresh	0	True	True
+Auxenochlorella_protothecoides_UTEX-25	Auxenochlorella protothecoides UTEX-25	Chlorophyta	fresh water	fresh	fresh_water	0	True	fresh	0	True	True
+Bathycoccus_prasinos_RCC1105	Bathycoccus prasinos RCC1105	Chlorophyta	salt water	salt	sea_water	1	True	salt	1	True	True
+Botryococcus_braunii	Botryococcus braunii Race B (Showa)	Chlorophyta	fresh water	fresh	fresh_water	0	True	fresh	0	True	True
+Chara_braunii	Chara braunii	Streptophyta	fresh water	fresh	outgroup	0	False	outgroup	-1	True	True
+Chlorokybus_atmophyticus	Chlorokybus atmophyticus	Streptophyta	fresh water	fresh	outgroup	0	False	outgroup	-1	True	True
+Chlamydomonas_eustigma	Chlamydomonas eustigma	Chlorophyta	fresh water; an acidophilic green alga	fresh	NA (absent)	0	True	fresh	0	True	False
+Chlorella_sp._A99	Chlorella sp. A99	Chlorophyta	fresh water; hydra-Chlorella symbiosis	fresh	fresh_water	0	True	fresh	0	True	True
+Chlorella_sorokiniana_DOE1412	Chlorella sorokiniana DOE1412	Chlorophyta	fresh water	fresh	fresh_water	0	True	fresh	0	True	True
+Chlorella_sorokiniana_1228	Chlorella sorokiniana 1228	Chlorophyta	fresh water	fresh	fresh_water	0	True	fresh	0	True	True
+Chlorella_sorokiniana_1230	Chlorella sorokiniana 1230	Chlorophyta	fresh water	fresh	fresh_water	0	True	fresh	0	True	True
+Chlorella_sorokiniana_1602	Chlorella sorokiniana 1602	Chlorophyta	fresh water	fresh	fresh_water	0	True	fresh	0	True	True
+FACHB-9	Chlorella pyrenoidosa FACHB-9	Chlorophyta	fresh water	fresh	fresh_water	0	True	fresh	0	True	True
+Chlamydomonas_reinhardtii	Chlamydomonas reinhardtii	Chlorophyta	fresh water	fresh	fresh_water	0	True	fresh	0	True	True
+Coccomyxa_subellipsoidea_C-169	Coccomyxa subellipsoidea C-169	Chlorophyta	fresh water;  a psychrotolerant green alga	fresh	fresh_water	0	True	fresh	0	True	True
+Cyanophora_paradoxa_CCMP329	Cyanophora paradoxa CCMP329	Glaucophyta	fresh water	fresh	outgroup	1	False	outgroup	-1	False	True
+Dunaliella_salina	Dunaliella salina	Chlorophyta	salt water	salt	sea_water	1	True	salt	1	True	True
+Enallax_costatus_CCAP_276/31	Enallax costatus CCAP 276/31	Chlorophyta	fresh water;  desiccation intolerant	fresh	fresh_water	0	True	fresh	0	True	True
+Flechtneria_rotunda_SEV3-VF49	Flechtneria rotunda SEV3-VF49	Chlorophyta	fresh water;  a terrestrial extremophile	fresh	fresh_water	0	True	fresh	0	True	True
+Gonium_pectorale_NIES-2863	Gonium pectorale NIES-2863	Chlorophyta	fresh water	fresh	fresh_water	0	True	fresh	0	True	True
+Haematococcus_lacustris	Haematococcus lacustris	Chlorophyta	fresh water	fresh	fresh_water	0	True	fresh	0	True	True
+Helicosporidium_sp._ATCC_50920	Helicosporidium sp. ATCC 50920	Chlorophyta	Parasitism	fresh	fresh_water	0	True	fresh	0	True	True
+Klebsormidium_nitens_NIES-2285	Klebsormidium nitens NIES-2285	Streptophyta	fresh water	fresh	outgroup	0	False	outgroup	-1	True	True
+Mesostigma_viride_CCAC_1140	Mesostigma viride CCAC 1140	Streptophyta	fresh water	fresh	outgroup	0	False	outgroup	-1	True	True
+Micromonas_commoda_NOUM17	Micromonas commoda NOUM17	Chlorophyta	salt water	salt	sea_water	1	True	salt	1	True	True
+Micractinium_conductrix_SAG241	Micractinium conductrix SAG241	Chlorophyta	fresh water; edosymbionts	fresh	fresh_water	0	True	fresh	0	True	True
+Micromonas_pusilla_CCMP1545	Micromonas pusilla CCMP1545	Chlorophyta	salt water	salt	sea_water	1	True	salt	1	True	True
+Monoraphidium_neglectum_strain-SAG-48-87	Monoraphidium neglectum SAG 48.87	Chlorophyta	fresh water	fresh	fresh_water	0	True	fresh	0	True	True
+Ostreococcus_lucimarinus	Ostreococcus lucimarinus	Chlorophyta	salt water	salt	sea_water	1	True	salt	1	True	True
+Ostreococcus_tauri	Ostreococcus tauri	Chlorophyta	salt water	salt	sea_water	1	True	salt	1	True	True
+Picochlorum_renovo	Picochlorum renovo	Chlorophyta	salt water	salt	sea_water	1	True	salt	1	True	True
+Picochlorum_soloecismus_DOE101	Picochlorum soloecismus DOE101	Chlorophyta	salt water	salt	sea_water	1	True	salt	1	True	True
+Porphyra_umbilicalis	Porphyra umbilicalis	Rhodophyta	salt water	salt	outgroup	1	False	outgroup	-1	True	True
+Pycnococcus_provasolii	Pycnococcus provasolii	Chlorophyta	salt water	salt	sea_water	1	True	salt	1	True	True
+Scenedesmus_obliquus_UTEX-393	Scenedesmus obliquus UTEX-393	Chlorophyta	fresh water	fresh	fresh_water	0	True	fresh	0	True	True
+Scenedesmus_sp._NREL-46B-D3	Scenedesmus sp. NREL-46B-D3	Chlorophyta	fresh water; but could  tolerant a salinity as high as 17.5	fresh	fresh_water	0	True	fresh	0	True	True
+Synechococcus_moorigangaii	Synechococcus moorigangaii	Cyanophyta	salt water	salt	outgroup	1	False	outgroup	-1	True	True
+Synechocystis_sp_PCC_6803	Synechocystis sp. PCC 6803	Cyanophyta	fresh water	fresh	outgroup	1	False	outgroup	-1	False	True
+Trebouxia_sp._A1-2	Trebouxia sp. A1-2	Chlorophyta	fresh water; a lichen symbiosis	fresh	fresh_water	0	True	fresh	0	True	True
+Ulva_mutabilis	Ulva mutabilis Føyn	Chlorophyta	salt water	salt	sea_water	1	True	salt	1	True	True
+Arabidopsis_thaliana	Arabidopsis thaliana	Embryophyta	fresh water	fresh	outgroup	0	False	outgroup	-1	True	True
+Chlorella_sp._NC64A	Chlorella sp. NC64A	Chlorophyta	fresh water	fresh	fresh_water	0	True	fresh	0	True	True
+CP_MEM25	Chlorella sp. MEM25	Chlorophyta	salt water	salt	sea_water	1	True	salt	1	True	True
+Oryza_sativa	Oryza sativa	Embryophyta	fresh water	fresh	outgroup	0	False	outgroup	-1	True	True
+Chloropicon_primus	Chloropicon primus CCMP1205	Chlorophyta	salt water	salt	sea_water	1	True	salt	1	True	True
+Picochlorum_SE3	Picochlorum sp. SE3	Chlorophyta	salt water	salt	sea_water	1	True	salt	1	True	True
