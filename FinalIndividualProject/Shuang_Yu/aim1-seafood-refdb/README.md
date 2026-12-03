@@ -272,8 +272,6 @@ haplotype is resolved by that marker.
 
 ## 10. Validation and verification of AI-generated code
 
-## 10. Validation and verification of AI-generated code
-
 Parts of this code were drafted with AI assistance (Claude / Claude Code). I verified
 the pipeline with independent sources (original papers, the NCBI website) and with
 tests whose correct answers I knew in advance.
