@@ -13,10 +13,12 @@
 3. [Repository structure](#3-repository-structure)
 4. [Installation](#4-installation)
 5. [Quick start for peer reviewers](#5-quick-start-for-peer-reviewers)
+   - [Regenerating the frozen snapshot (owner only)](#regenerating-the-frozen-snapshot-owner-only)
 6. [Input](#6-input)
 7. [Output](#7-output)
 8. [Key parameters](#8-key-parameters)
 9. [Expected results](#9-expected-results)
+   - [If your numbers differ](#if-your-numbers-differ)
 10. [Validation and verification of AI-generated code](#10-validation-and-verification-of-ai-generated-code)
 11. [References](#11-references)
 
@@ -69,15 +71,18 @@ aim1-seafood-refdb/
 ├── data/
 │   ├── species.csv              <- species list (input)
 │   ├── primers.csv              <- primer sequences + expected amplicon lengths
+│   ├── frozen_download_log.txt  <- log of the owner's download run
 │   └── frozen/                  <- frozen GenBank snapshot (input, do not edit)
 │       ├── accessions.csv       <- every record used + retrieval date
 │       ├── raw_12S.fasta
 │       └── raw_COI.fasta
 ├── scripts/
 │   └── 01_download_genbank.R    <- step 2, run once by the owner (needs internet)
+├── tests/                       <- synthetic test with known answers (see tests/README_tests.md)
 ├── example_output/
 │   ├── my_report.html           <- my rendered report: compare yours to this
-│   └── step_counts.csv          <- my record counts at each step
+│   ├── step_counts.csv          <- my record counts at each step
+│   └── amplicon_length_summary.csv
 └── results/                     <- created when you render
 ```
 
@@ -87,11 +92,12 @@ aim1-seafood-refdb/
 
 | Software | Version tested | Get it |
 |---|---|---|
-| R | ≥ 4.3 | https://cloud.r-project.org |
-| Quarto | ≥ 1.4 | https://quarto.org/docs/get-started/ (bundled with recent RStudio) |
+| R | 4.5.2 | https://cloud.r-project.org (on ARC: `module load R/4.5.2-gfbf-2025b`) |
+| Quarto | 1.11.9 | https://quarto.org/docs/get-started/ (bundled with recent RStudio) |
 | Git | any | https://git-scm.com (optional: you can download the ZIP instead) |
 
-**R packages:** run once in R:
+**R packages:** run once in R. Packages install into **your own** R library, so
+every peer needs to run this once, even on ARC:
 
 ```r
 install.packages(c("dplyr", "tidyr", "readr", "ggplot2", "knitr", "rmarkdown"))
@@ -101,21 +107,43 @@ BiocManager::install("Biostrings")
 install.packages("rentrez")
 ```
 
-**On VT ARC:** load R and Quarto modules first (names may differ; check with `module spider R`):
+**On VT ARC (Tinkercliffs):** load this exact R version in every new shell,
+before installing packages and before rendering:
 
 ```bash
-module load R
-module load Quarto      # if not available, use RStudio OnDemand, which includes Quarto
+module load R/4.5.2-gfbf-2025b
 ```
+
+Packages are built for the R version they were installed with. If you install
+them under a different R module (for example `R/4.4.2`), R 4.5.2 will not find
+them, and the reverse is also true.
+
+**Quarto on ARC:** there is no Quarto module on Tinkercliffs. Either:
+
+- use **RStudio OnDemand** (ood.arc.vt.edu), which includes Quarto: open
+  `aim1_module.qmd` → click **Render**; or
+- install Quarto in your home directory (no admin rights needed):
+
+  ```bash
+  V=1.11.9
+  mkdir -p ~/opt ~/.local/bin
+  curl -L -o /tmp/quarto.tar.gz \
+    https://github.com/quarto-dev/quarto-cli/releases/download/v$V/quarto-$V-linux-amd64.tar.gz
+  tar -xzf /tmp/quarto.tar.gz -C ~/opt
+  ln -sfn ~/opt/quarto-$V/bin/quarto ~/.local/bin/quarto
+  echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc && source ~/.bashrc
+  quarto --version
+  ```
 
 ## 5. Quick start for peer reviewers
 
 ```bash
-# 1. Get the repository
-git clone https://github.com/<USERNAME>/aim1-seafood-refdb.git
-cd aim1-seafood-refdb
+# 1. Get the class repository and go to this project
+git clone https://github.com/LiLabAtVT/I2GDS2026.git
+cd I2GDS2026/FinalIndividualProject/Shuang_Yu/aim1-seafood-refdb
 
 # 2. Render the module (runs in under a minute; no internet needed)
+module load R/4.5.2-gfbf-2025b      # on ARC only
 quarto render aim1_module.qmd
 
 # 3. Compare your results with mine
@@ -126,8 +154,32 @@ Rscript -e 'all.equal(read.csv("results/step_counts.csv"), read.csv("example_out
 
 **In RStudio instead:** open `aim1_module.qmd` → click **Render**.
 
+**X11 warning:** on ARC, rendering may print
+`unable to open connection to X11 display ''`. This is harmless: there is no
+screen on a compute node, so R falls back to another graphics device, and the
+heatmap still appears in the report.
+
 **Reproduction target (rubric item 4):** your `results/step_counts.csv` should be
 identical to `example_output/step_counts.csv`.
+
+## Regenerating the frozen snapshot (owner only)
+
+Peer reviewers do **not** need this step. It needs internet access and replaces
+the frozen input, so the numbers will no longer match `example_output/`. Run it
+from the project folder:
+
+```bash
+module load R/4.5.2-gfbf-2025b
+mkdir -p data/frozen        # tee needs the folder to exist before the script creates it
+Rscript scripts/01_download_genbank.R 2>&1 | tee data/frozen_download_log.txt
+```
+
+**Length limit:** the search terms are limited to sequences of 1–30,000 bp
+(`AND 1:30000[SLEN]`). Without it, the 12S search (`12S[All Fields]`) also
+matched a 25.6 Mb *Morone saxatilis* genome scaffold (`NW_023339763.1`) whose
+annotation mentions 12S, which made `raw_12S.fasta` 26 MB instead of about
+400 KB. The 30 kb limit still keeps complete mitogenomes (~16–18 kb), which the
+search includes on purpose because they contain both marker regions.
 
 ## 6. Input
 
@@ -151,6 +203,7 @@ Primers used:
 |---|---|
 | `aim1_module.html` | full report with code, tables and figure |
 | `results/step_counts.csv` | records remaining after each step, per species × marker (**the table to compare**) |
+| `results/amplicon_length_summary.csv` | amplicon length (shortest, median, longest) by marker × paired/rescued, before the length filter, and how many fall in the allowed range |
 | `results/coverage_heatmap.png` | unique haplotypes per species × marker; 0 = gap |
 | `results/curated_12S.fasta`, `results/curated_COI.fasta` | curated reference sequences, header `>accession Genus species` (readable by DADA2 `assignSpecies()`) |
 
@@ -170,18 +223,52 @@ CACCGCGGTTATACGAGAGGCCCAAGTTGATAGACATCGGCGTAAAGAGTGG...
 | `max_ambig` | `aim1_module.qmd`, setup | 0 | ambiguous bases (N, R, Y…) allowed | higher → keeps lower-quality sequences that can match several species |
 | `cap` | `scripts/01_download_genbank.R` | 50 | max records downloaded per species × marker | higher → more complete but slower; the cap can miss rare haplotypes of well-studied species |
 | inosine handling | `clean_primer()` | I → N | jgHCO2198 contains inosine (I), which pairs with any base | without this, the COI reverse primer cannot match |
+| `allow_one_primer` | `aim1_module.qmd`, setup | `TRUE` | when no forward + reverse primer pair is found, keep the sequence from just after the forward primer to the end of the record (many GenBank barcodes were submitted with the reverse primer site trimmed off); the length filter then decides whether it is kept | `FALSE` reproduces the strict both-primers result (COI loses most records, e.g. blue crab COI drops to 0 haplotypes) |
+| containment merging | `aim1_module.qmd`, curation | always on | within a species × marker, a shorter amplicon that is an exact substring of a longer one is merged into the longer one, keeping all accessions; an amplicon contained in another species' amplicon is flagged as **shared** (not resolved) | exact-string dereplication instead would count the same sequence at different lengths (from rescued records) as separate haplotypes |
 
 ## 9. Expected results
 
-*(Filled in from my run of the frozen snapshot; see `example_output/`.)*
+From my run of the frozen snapshot (retrieved 2026-12-03); identical to
+`example_output/step_counts.csv`. "Primers found" includes the rescued records.
 
-| Species | Marker | Raw | Primers found | Length OK | No ambiguity | Unique haplotypes |
+| Species | Marker | Raw | Primers found | Rescued (forward only) | Length OK | No ambiguity | Unique haplotypes |
+|---|---|---|---|---|---|---|---|
+| *Callinectes sapidus* | 12S | 33 | 0 | 0 | 0 | 0 | 0 |
+| *Callinectes sapidus* | COI | 50 | 44 | 44 | 44 | 43 | 21 |
+| *Crassostrea virginica* | 12S | 0 | 0 | 0 | 0 | 0 | 0 |
+| *Crassostrea virginica* | COI | 50 | 1 | 1 | 0 | 0 | 0 |
+| *Micropogonias undulatus* | 12S | 19 | 6 | 0 | 6 | 6 | 1 |
+| *Micropogonias undulatus* | COI | 50 | 0 | 0 | 0 | 0 | 0 |
+| *Morone saxatilis* | 12S | 22 | 11 | 0 | 10 | 10 | 2 |
+| *Morone saxatilis* | COI | 38 | 35 | 26 | 35 | 34 | 1 |
+| *Paralichthys dentatus* | 12S | 18 | 9 | 0 | 9 | 8 | 1 |
+| *Paralichthys dentatus* | COI | 27 | 25 | 17 | 24 | 23 | 4 |
+
+Amplicon lengths before the length filter (`example_output/amplicon_length_summary.csv`):
+
+| Marker | Type | n | Shortest (bp) | Median (bp) | Longest (bp) | In allowed range |
 |---|---|---|---|---|---|---|
-| TODO after download | | | | | | |
+| 12S | paired | 26 | 139 | 170 | 172 | 25 |
+| COI | paired | 17 | 313 | 313 | 313 | 17 |
+| COI | rescued | 88 | 179 | 310 | 318 | 86 |
 
-**Biological expectations to check against:**
-- MiFish 12S was designed for fishes, so crab and oyster should have **no or few 12S amplicons**. A 0 there is an expected result, not a bug.
-- COI should work across fish, crustaceans and mollusks.
+No haplotype is shared between species, so every species with at least one
+haplotype is resolved by that marker.
+
+**Notes on the gaps:**
+- ***Callinectes* 12S = 0:** MiFish was designed for fishes, so the primers do not match the crab sequences. This is an expected result, not a bug.
+- ***Crassostrea* and *Micropogonias* COI = 0:** they fail at the forward primer mlCOIintF, which matches with more than 2 mismatches (above `max_mismatch`). All 50 *Micropogonias* records need 3 mismatches; 49 of 50 *Crassostrea* records need 3–5. The one *Crassostrea* record that matched was rescued, then removed by the length filter.
+- ***Crassostrea* 12S:** this search found no 12S records for eastern oyster.
+- **Counts are a lower bound:** at most 50 records were downloaded per species × marker (`cap`), so species with more records in GenBank (e.g. 1,175 COI records for blue crab) may have more haplotypes than shown here.
+
+### If your numbers differ
+
+| Symptom | Likely cause | Fix |
+|---|---|---|
+| `there is no package called 'Biostrings'` (or another package), although you installed it | wrong R module: packages were installed under a different R version | `module load R/4.5.2-gfbf-2025b`, then reinstall the packages once (section 4) |
+| `quarto: command not found` | Quarto is not installed or not on your `PATH` (there is no Quarto module on Tinkercliffs) | use RStudio OnDemand, or install Quarto in your home directory (section 4) |
+| error reading `data/frozen/raw_12S.fasta` or `accessions.csv` | `data/frozen/` is missing (incomplete clone or ZIP, or render run from the wrong folder) | run from `I2GDS2026/FinalIndividualProject/Shuang_Yu/aim1-seafood-refdb`; check that `data/frozen/` has three files |
+| `all.equal()` is not `TRUE`, with small differences | different package versions (tested: R 4.5.2, Biostrings 2.78.0, dplyr 1.2.1, tidyr 1.3.2, readr 2.2.0, ggplot2 4.0.4, knitr 1.51, rmarkdown 2.30) | compare with the session info at the end of `example_output/my_report.html`; report the difference in your review |
 
 ## 10. Validation and verification of AI-generated code
 
