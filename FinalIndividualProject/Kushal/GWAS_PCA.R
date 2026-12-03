@@ -3,6 +3,9 @@
 # 2. PCA from the SVD of the genomic relationship matrix
 # 3. Single-marker linear regression and Manhattan plot
 
+# Install the required packages 
+install.packages(c("rrBLUP", "dplyr", "stringr"))
+
 # Load the required libraries
 library(rrBLUP)
 library(dplyr)
