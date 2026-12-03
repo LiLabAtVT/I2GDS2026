@@ -1,0 +1,326 @@
+---
+title: "Aim 1 module: in-silico PCR, curation and coverage of a seafood reference database"
+author: "Shuang Yu"
+date: today
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    code-fold: show
+    embed-resources: true
+execute:
+  echo: true
+  warning: false
+  message: false
+---
+
+## What this module does
+
+This document runs the peer-review part of my Aim 1 pipeline (in-silico PCR, curation, evaluation) on a **frozen** GenBank
+snapshot (5 Virginia seafood species × 2 markers). Render it with:
+
+```bash
+quarto render aim1_module.qmd
+```
+
+It produces `aim1_module.html` (this report) and the files in `results/`.
+Compare your numbers with `example_output/my_report.html`.
+
+| Step | What happens | Output |
+|---|---|---|
+| Input | Read the frozen FASTA + accession list | raw sequences |
+| In-silico PCR | Find primer sites, keep only the region between them | amplicons |
+| Curation | Length filter, ambiguous-base filter, dereplicate, flag problems | curated FASTA |
+| Evaluation | Count, coverage heatmap, species resolution | tables + figure |
+
+## Setup and parameters
+
+These parameters are the main choices in the pipeline. Changing them changes
+the results (see the README for what each one does).
+
+```{r setup}
+if (.Platform$OS.type == "unix") options(bitmapType = "cairo")
+suppressPackageStartupMessages({
+  library(Biostrings)
+  library(dplyr)
+  library(tidyr)
+  library(readr)
+  library(ggplot2)
+})
+
+max_mismatch <- 2     # mismatches allowed per primer in in-silico PCR
+max_ambig    <- 0     # ambiguous bases (N, R, Y, ...) allowed in a kept amplicon
+allow_one_primer <- TRUE  # if no forward+reverse pair, rescue the sequence after the forward primer
+
+species <- read_csv("data/species.csv", show_col_types = FALSE)
+primers <- read_csv("data/primers.csv", show_col_types = FALSE)
+dir.create("results", showWarnings = FALSE)
+primers
+```
+
+## Step 1: Read the frozen input
+
+```{r read-input}
+accessions <- read_csv("data/frozen/accessions.csv", show_col_types = FALSE)
+cat("Snapshot retrieved on:", unique(na.omit(accessions$retrieved)), "\n")
+
+read_marker <- function(mk) {
+  fa <- readDNAStringSet(sprintf("data/frozen/raw_%s.fasta", mk))
+  parts <- strsplit(names(fa), "\\|")
+  tibble(
+    accession = vapply(parts, `[`, "", 1),
+    organism  = gsub("_", " ", vapply(parts, `[`, "", 2)),
+    marker    = mk,
+    seq       = as.character(fa)
+  )
+}
+raw <- bind_rows(lapply(primers$marker, read_marker)) |>
+  left_join(select(accessions, accession, species_query, marker),
+            by = c("accession", "marker"))
+
+raw |> count(species_query, marker, name = "raw_records")
+```
+
+## Step 2: In-silico PCR
+
+For each sequence, search for the forward primer and the reverse complement of
+the reverse primer (allowing `max_mismatch` mismatches and IUPAC ambiguity
+codes), on both strands. Keep only the region **between** the primers, which is
+what an amplicon read would contain after primer removal.
+
+Many GenBank barcode records were submitted with the primer sequences trimmed
+off, so the reverse primer site is missing even though the target region is
+there. When `allow_one_primer` is `TRUE` and no forward+reverse pair is found,
+a record in which the forward primer is found (either strand) is **rescued**:
+the sequence from just after the forward primer to the end of the record is
+kept, and the record is marked `rescued = TRUE`. The length filter in Step 3
+then decides whether the rescued fragment is kept (for example, a mitogenome
+missing the reverse site gives a fragment thousands of bases long, which is
+removed).
+
+```{r insilico-pcr}
+# Inosine (I) in jgHCO2198 pairs with any base, so treat it as N
+clean_primer <- function(p) DNAString(gsub("I", "N", p))
+
+# Returns list(amplicon = <string or NA>, rescued = TRUE/FALSE)
+insilico_pcr <- function(seq, fwd, rev_rc, max_mm, one_primer = FALSE) {
+  strands <- list("+" = DNAString(seq), "-" = reverseComplement(DNAString(seq)))
+  # 1. Normal case: forward and reverse primer, in the right order, on one strand
+  for (s in strands) {
+    f <- matchPattern(fwd, s, max.mismatch = max_mm, fixed = FALSE)
+    r <- matchPattern(rev_rc, s, max.mismatch = max_mm, fixed = FALSE)
+    if (length(f) > 0 && length(r) > 0) {
+      f_end   <- end(f)[1]
+      r_start <- start(r)[start(r) > f_end][1]  # first reverse site after the forward site
+      if (!is.na(r_start) && r_start - f_end > 1) {
+        return(list(amplicon = as.character(subseq(s, f_end + 1, r_start - 1)),
+                    rescued = FALSE))
+      }
+    }
+  }
+  # 2. Rescue: forward primer only, keep everything after it to the end of the record
+  if (one_primer) {
+    for (s in strands) {
+      f <- matchPattern(fwd, s, max.mismatch = max_mm, fixed = FALSE)
+      if (length(f) > 0 && end(f)[1] < length(s)) {
+        return(list(amplicon = as.character(subseq(s, end(f)[1] + 1, length(s))),
+                    rescued = TRUE))
+      }
+    }
+  }
+  list(amplicon = NA_character_, rescued = FALSE)
+}
+
+amplicons <- raw |>
+  rowwise() |>
+  mutate(pcr = list({
+    p <- primers[primers$marker == marker, ]
+    insilico_pcr(seq,
+                 clean_primer(p$forward_seq),
+                 reverseComplement(clean_primer(p$reverse_seq)),
+                 max_mismatch, one_primer = allow_one_primer)
+  })) |>
+  ungroup() |>
+  mutate(amplicon     = vapply(pcr, `[[`, "", "amplicon"),
+         rescued      = vapply(pcr, `[[`, TRUE, "rescued"),
+         amplicon_len = nchar(amplicon)) |>
+  select(-pcr)
+
+amplicons |>
+  group_by(species_query, marker) |>
+  summarise(raw = n(), primers_found = sum(!is.na(amplicon)),
+            rescued_one_primer = sum(rescued), .groups = "drop")
+```
+
+Amplicon lengths by marker, for amplicons found with both primers (paired)
+versus rescued with the forward primer only, before the length filter.
+`n_length_ok` is how many fall inside the expected range in `data/primers.csv`.
+
+```{r amplicon-lengths}
+length_summary <- amplicons |>
+  filter(!is.na(amplicon)) |>
+  left_join(select(primers, marker, min_len, max_len), by = "marker") |>
+  mutate(type = ifelse(rescued, "rescued", "paired")) |>
+  group_by(marker, type) |>
+  summarise(n = n(),
+            n_length_ok = sum(amplicon_len >= min_len & amplicon_len <= max_len),
+            shortest = min(amplicon_len),
+            median = median(amplicon_len),
+            longest = max(amplicon_len),
+            .groups = "drop") |>
+  relocate(n_length_ok, .after = longest)
+write_csv(length_summary, "results/amplicon_length_summary.csv")
+knitr::kable(length_summary)
+```
+
+## Step 3: Curation
+
+1. **Length filter:** keep amplicons within the expected length range for the marker (`data/primers.csv`).
+2. **Ambiguous-base filter:** drop amplicons with more than `max_ambig` non-ACGT bases.
+3. **Name check:** flag records whose GenBank organism differs from the queried species (e.g., hybrids, subspecies, misfiled records).
+4. **Dereplicate by containment:** within each species × marker, an amplicon that is an exact substring of a longer amplicon (including an identical copy) is merged into the longer one, keeping all accessions. Each remaining (longest) sequence is one haplotype. This matters for rescued records, which run to wherever the GenBank record ends and so come in different lengths.
+5. **Shared-sequence flag:** flag haplotypes where an amplicon of one species is identical to, or contained in, an amplicon of a *different* species. These are either mislabels or species the marker cannot tell apart.
+
+```{r curation}
+curated_steps <- amplicons |>
+  left_join(select(primers, marker, min_len, max_len), by = "marker") |>
+  mutate(
+    pass_pcr    = !is.na(amplicon),
+    pass_length = pass_pcr & amplicon_len >= min_len & amplicon_len <= max_len,
+    n_ambig     = ifelse(pass_pcr, nchar(gsub("[ACGT]", "", amplicon)), NA),
+    pass_ambig  = pass_length & n_ambig <= max_ambig,
+    name_match  = organism == species_query
+  )
+
+kept <- curated_steps |> filter(pass_ambig)
+
+# Map each distinct amplicon to the longest amplicon that contains it
+# (itself if nothing longer contains it). Sequences are taken longest first, so
+# the first container found is the longest one.
+containment_rep <- function(seqs) {
+  u <- unique(seqs)
+  u <- u[order(-nchar(u), u)]
+  rep_of <- setNames(u, u)
+  for (i in seq_along(u)) {
+    for (j in seq_len(i - 1)) {
+      if (nchar(u[j]) > nchar(u[i]) && grepl(u[i], u[j], fixed = TRUE)) {
+        rep_of[[u[i]]] <- rep_of[[u[j]]]
+        break
+      }
+    }
+  }
+  unname(rep_of[seqs])
+}
+
+kept <- kept |>
+  group_by(marker, species_query) |>
+  mutate(haplotype = containment_rep(amplicon)) |>
+  ungroup()
+
+haplotypes <- kept |>
+  group_by(marker, species_query, haplotype) |>
+  summarise(n_records = n(),
+            n_variants = n_distinct(amplicon),   # distinct lengths/strings merged
+            accessions = paste(accession, collapse = ";"),
+            any_name_mismatch = any(!name_match),
+            members = list(unique(amplicon)),
+            .groups = "drop") |>
+  rename(amplicon = haplotype)
+
+# Shared across species: any member amplicon of one species' haplotype is
+# identical to, or contained in, a member amplicon of another species'
+# haplotype (same marker). Members are substrings of their haplotype, so it is
+# enough to test each member against the other haplotype's full sequence.
+contained_in_other <- function(members, other_hap) any(vapply(members, grepl, TRUE, x = other_hap, fixed = TRUE))
+haplotypes$shared_across_species <- FALSE
+for (i in seq_len(nrow(haplotypes))) {
+  for (j in seq_len(nrow(haplotypes))) {
+    if (i < j &&
+        haplotypes$marker[i] == haplotypes$marker[j] &&
+        haplotypes$species_query[i] != haplotypes$species_query[j] &&
+        (contained_in_other(haplotypes$members[[i]], haplotypes$amplicon[j]) ||
+         contained_in_other(haplotypes$members[[j]], haplotypes$amplicon[i]))) {
+      haplotypes$shared_across_species[c(i, j)] <- TRUE
+    }
+  }
+}
+shared <- haplotypes |> filter(shared_across_species)
+
+cat("Haplotypes after containment merging:", nrow(haplotypes),
+    "(from", nrow(distinct(kept, marker, species_query, amplicon)), "distinct amplicons)\n")
+cat("Haplotypes shared between different species:", nrow(shared), "\n")
+cat("Haplotypes containing a record with a different organism name:",
+    sum(haplotypes$any_name_mismatch), "\n")
+```
+
+## Step 4: Record counts at each step
+
+This is the main table to compare with my report: every number should match.
+
+```{r tracking}
+tracking <- curated_steps |>
+  group_by(species_query, marker) |>
+  summarise(raw          = n(),
+            primers_found = sum(pass_pcr),
+            rescued_one_primer = sum(rescued),
+            length_ok    = sum(pass_length),
+            no_ambig     = sum(pass_ambig, na.rm = TRUE),
+            .groups = "drop") |>
+  left_join(count(haplotypes, species_query, marker, name = "unique_haplotypes"),
+            by = c("species_query", "marker")) |>
+  complete(species_query = species$species, marker = primers$marker,
+           fill = list(raw = 0, primers_found = 0, rescued_one_primer = 0,
+                       length_ok = 0, no_ambig = 0, unique_haplotypes = 0))
+
+write_csv(tracking, "results/step_counts.csv")
+knitr::kable(tracking)
+```
+
+## Step 5: Coverage heatmap
+
+```{r heatmap, fig.width=6, fig.height=3.5}
+ggplot(tracking, aes(marker, species_query, fill = unique_haplotypes)) +
+  geom_tile(colour = "white") +
+  geom_text(aes(label = unique_haplotypes)) +
+  scale_fill_gradient(low = "#f7f7f7", high = "#861F41") +
+  labs(x = "Marker", y = NULL, fill = "Unique\nhaplotypes",
+       title = "Curated reference coverage (0 = gap)") +
+  theme_minimal()
+ggsave("results/coverage_heatmap.png", width = 6, height = 3.5, dpi = 150)
+```
+
+## Step 6: Species resolution
+
+A species is **resolved** by a marker if none of its haplotypes is identical to,
+contains, or is contained in another species' haplotype.
+
+```{r resolution}
+resolution <- haplotypes |>
+  group_by(marker, species_query) |>
+  summarise(resolved = !any(shared_across_species), .groups = "drop")
+knitr::kable(resolution)
+```
+
+## Write the curated reference FASTA
+
+Headers use the format `>accession Genus species`, which DADA2's
+`assignSpecies()` can read, so this database can be plugged straight into the
+taxonomy step taught in class.
+
+```{r write-fasta}
+for (mk in primers$marker) {
+  h <- haplotypes |> filter(marker == mk, !shared_across_species)
+  if (nrow(h) == 0) next
+  first_acc <- sub(";.*", "", h$accessions)
+  out <- DNAStringSet(h$amplicon)
+  names(out) <- paste(first_acc, h$species_query)
+  writeXStringSet(out, sprintf("results/curated_%s.fasta", mk))
+}
+list.files("results")
+```
+
+## Session info
+
+```{r session}
+sessionInfo()
+```

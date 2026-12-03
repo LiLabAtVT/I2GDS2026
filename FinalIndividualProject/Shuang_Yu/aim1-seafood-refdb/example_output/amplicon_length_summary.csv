@@ -1,0 +1,4 @@
+marker,type,n,shortest,median,longest,n_length_ok
+12S,paired,26,139,170,172,25
+COI,paired,17,313,313,313,17
+COI,rescued,88,179,310,318,86

@@ -1,0 +1,6 @@
+results/
+*.html
+!example_output/*.html
+.Rhistory
+.quarto/
+*_files/

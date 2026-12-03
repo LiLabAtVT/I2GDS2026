@@ -1,0 +1,11 @@
+species_query,marker,raw,primers_found,rescued_one_primer,length_ok,no_ambig,unique_haplotypes
+Callinectes sapidus,12S,33,0,0,0,0,0
+Callinectes sapidus,COI,50,44,44,44,43,21
+Crassostrea virginica,12S,0,0,0,0,0,0
+Crassostrea virginica,COI,50,1,1,0,0,0
+Micropogonias undulatus,12S,19,6,0,6,6,1
+Micropogonias undulatus,COI,50,0,0,0,0,0
+Morone saxatilis,12S,22,11,0,10,10,2
+Morone saxatilis,COI,38,35,26,35,34,1
+Paralichthys dentatus,12S,18,9,0,9,8,1
+Paralichthys dentatus,COI,27,25,17,24,23,4

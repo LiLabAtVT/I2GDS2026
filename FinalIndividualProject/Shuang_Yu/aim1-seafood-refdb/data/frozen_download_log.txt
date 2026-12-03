@@ -1,0 +1,11 @@
+Callinectes sapidus        12S  total in GenBank:    33 | downloading: 33
+Callinectes sapidus        COI  total in GenBank:  1175 | downloading: 50
+Crassostrea virginica      12S  total in GenBank:     0 | downloading: 0
+Crassostrea virginica      COI  total in GenBank:   305 | downloading: 50
+Morone saxatilis           12S  total in GenBank:    22 | downloading: 22
+Morone saxatilis           COI  total in GenBank:    38 | downloading: 38
+Paralichthys dentatus      12S  total in GenBank:    18 | downloading: 18
+Paralichthys dentatus      COI  total in GenBank:    27 | downloading: 27
+Micropogonias undulatus    12S  total in GenBank:    19 | downloading: 19
+Micropogonias undulatus    COI  total in GenBank:    56 | downloading: 50
+Frozen snapshot written to data/frozen/ on 2026-12-03

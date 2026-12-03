@@ -1,0 +1,3 @@
+marker,forward_name,forward_seq,reverse_name,reverse_seq,min_len,max_len,reference
+12S,MiFish-U-F,GTCGGTAAAACTCGTGCCAGC,MiFish-U-R,CATAGTGGGGTATCTAATCCCAGTTTG,140,200,"Miya et al. 2015, R Soc Open Sci 2:150088 (target region 163-185 bp)"
+COI,mlCOIintF,GGWACWGGWTGAACWGTWTAYCCYCC,jgHCO2198,TAIACYTCIGGRTGICCRAARAAYCA,280,340,"Leray et al. 2013 (mlCOIintF); Geller et al. 2013 (jgHCO2198); ~313 bp target"
