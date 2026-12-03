@@ -10,7 +10,7 @@ This Folder aims to recreate the PCA utilized within the paper. This folder more
 
 This question has been broadly clustered into two stages
 ### Random forest only
-Does Running Random Forest match the published lists from the paper? If not, why?
+Does Running Random Forest match the published lists from the paper?
 ### Random forest + Elastic Net
 Does adding the author's second stage of elastic net match the 138 gene family model?
 
@@ -36,8 +36,8 @@ as an aside the methods section menthioned they used Orthofinder 2.5.2 however l
 | Sourcedata->model_results.txt | gene lists and accuracies of the 86 models | 6, 9 |
 
 # processed data the pipeline makes and utilizes 
-| File | Made  by  | Contents | used by |
-| --- | --- | --- |
+| File | Made by  | Contents | used by |
+| --- | --- | --- | --- |
 | species_metadata.tsv | 4 | cotains phylum, and habitat data | 5,6,7,9,10,11 |
 |presence_absence_46species.tsv.gz | 5 | 46 species x ~39k orthogroups, 0,1 presence absence matrix | 6, 7,9,10,11 |
 # pipeline
@@ -135,7 +135,7 @@ Huge note: neither the paper nor any of the data presented by the authors specif
 - each selection measured against the authors 138 model and RF only top 20 overlap
 - provisionally annotates data
 - Figures produced
-  -PCA for each design, a-grid figure, accuracy figure
+  - PCA for each design, a-grid figure, accuracy figure
 
 ### helper scripts
 
@@ -143,7 +143,8 @@ Huge note: neither the paper nor any of the data presented by the authors specif
 | --- | --- |
 | env.sh | loads python modules and activates environment |
 | env_stage2.sh | 2nv.sh + R4.4.2 installs glmnet into the environments R library |
-|  |  |
+
+
 
 # Manual inputs to change in scripts
 | # | What | Where |
@@ -161,3 +162,22 @@ the paper names the model families, 5-fold CV, and "batches of 50 genes" but doe
 - the folds or seeds
 - which species and labels entered each model
 - the PCA scaling
+
+# figures
+
+<img width="3000" height="1000" alt="pca_stage2_primary_chl36" src="https://github.com/user-attachments/assets/b76b960e-8e09-488c-ba88-8e45dd63b50a" />
+<img width="1520" height="960" alt="accuracy_comparison" src="https://github.com/user-attachments/assets/fc2fdb25-0d7d-42b5-b629-660e5ebbaa6c" />
+<img width="1440" height="840" alt="alpha_grid_counts" src="https://github.com/user-attachments/assets/3adda5c6-5c0e-4c88-89c6-aefbaa845dc1" />
+
+# References
+Cross-species dissection of saline-related genes by genetically deciphering a euryhaline microalga Chlorella sp
+
+- Wang, Aoqi. et al. Nature Communications 2026 17:1. 2026-01-13. DOI: 10.1038/s41467-026-68287-6.
+
+
+
+- Sequences included in the comparative genomic and phylogenetic analysis of MEM25 Wang, Aq. DOI: 10.6084/m9.figshare.30811226.v1.
+
+- Random Forests Breiman, Leo, Breiman, Leo. Machine Learning 2001 45:1. 2001/10. DOI: 10.1023/A:1010933404324.
+- Regularization and Variable Selection Via the Elastic Net Zou, Hui, Hastie, Trevor. Journal of the Royal Statistical Society Series B: Statistical Methodology. 2005/04/01. DOI: 10.1111/j.1467-9868.2005.00503.x.
+- Friedman, J. H., Hastie, T., & Tibshirani, R. (2010). Regularization Paths for Generalized Linear Models via Coordinate Descent. Journal of Statistical Software, 33(1), 1–22. https://doi.org/10.18637/jss.v033.i01
