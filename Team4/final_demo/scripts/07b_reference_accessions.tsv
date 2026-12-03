@@ -1,0 +1,252 @@
+accession	organism_name	clade
+EU770623	Ourmia melon virus	mitovirus_botourmia
+EU770620	Epirus cherry virus	mitovirus_botourmia
+FJ157981	Cassava virus C	mitovirus_botourmia
+MK584845	Acremonium sclerotigenum ourmia-like virus 1	mitovirus_botourmia
+MG887747	Penicillium citrinum ourmia-like virus 1	mitovirus_botourmia
+KP900921	Rhizoctonia solani ourmia-like virus 1	mitovirus_botourmia
+LT593139	Magnaporthe oryzae ourmia-like virus	mitovirus_botourmia
+MK584838	Cladosporium cladosporioides ourmia-like virus 1	mitovirus_botourmia
+MK584846	Phaeoacremonium minimum ourmia-like virus 2	mitovirus_botourmia
+MK584840	Cladosporium uredinicola ourmiavirus 1	mitovirus_botourmia
+LC413503	Pyricularia oryzae ourmia like virus 3	mitovirus_botourmia
+KT598235	Soybean leaf-associated ourmiavirus 1	mitovirus_botourmia
+KT598247	Soybean leaf-associated ourmiavirus 2	mitovirus_botourmia
+KP900928	Sclerotinia sclerotiorum ourmia-like virus 1	mitovirus_botourmia
+LC413502	Pyricularia oryzae ourmia like virus 2	mitovirus_botourmia
+MK584842	Epicoccum nigrum ourmia-like virus 1	mitovirus_botourmia
+KP900929	Sclerotinia sclerotiorum ourmia-like virus 2	mitovirus_botourmia
+LC413501	Pyricularia oryzae ourmia like virus 1	mitovirus_botourmia
+MK584844	Epicoccum nigrum ourmia-like virus 2	mitovirus_botourmia
+MK584839	Penicillium sumatrense ourmia-like virus 1	mitovirus_botourmia
+MK584843	Phaeoacremonium minimum ourmia-like virus 1	mitovirus_botourmia
+MN035976	Mitovirus sp. isolate H2	mitovirus_botourmia
+AJ004930	Ophiostoma mitovirus 3a	mitovirus_botourmia
+L31849	Cryphonectria parasitica mitovirus 1	mitovirus_botourmia
+BK010432	Petunia exserta mitovirus 1	mitovirus_botourmia
+MF375475	Chenopodium quinoa mitovirus 1	mitovirus_botourmia
+BK010437	Cannabis sativa mitovirus 1	mitovirus_botourmia
+BK010716	Beta vulgaris mitovirus 1	mitovirus_botourmia
+AJ132755	Ophiostoma novo-ulmi mitovirus 5	mitovirus_botourmia
+JX401538	Sclerotinia sclerotiorum mitovirus 4	mitovirus_botourmia
+KT365895	Sclerotinia nivalis mitovirus 1	mitovirus_botourmia
+AJ132754	Ophiostoma novo-ulmi mitovirus 4	mitovirus_botourmia
+MN033004	Mitovirus sp. isolate H1	mitovirus_botourmia
+AJ132756	Ophiostoma novo-ulmi mitovirus 6	mitovirus_botourmia
+MH192990	Aspergillus fumigatus narnavirus 2	narna_levi
+MK584834	Neofusicoccum parvum narnavirus 2	narna_levi
+LC150605	Fusarium poae narnavirus 2	narna_levi
+MK584835	Cladosporium tenuissimum narnavirus 1	narna_levi
+MK584836	Alternaria tenuissima narnavirus 1	narna_levi
+MF176347	Wilkie narna-like virus 1	narna_levi
+KU295727	Phytophthora infestans RNA virus 4	narna_levi
+MN698828	Matryoshka RNA virus 1.1	narna_levi
+MN698829	Matryoshka RNA virus 1.2	narna_levi
+KU935604	Leptomonas seymouri Narna-like virus 1	narna_levi
+LC150604	Fusarium poae narnavirus 1	narna_levi
+MF176348	Wilkie narna-like virus 2	narna_levi
+U90136	Saccharomyces cerevisiae narnavirus 23S	narna_levi
+MF176258	Point-Douro narna-like virus	narna_levi
+AF039063	Saccharomyces cerevisiae narnavirus 20S RNA	narna_levi
+V00642	Enterobacteria phage MS2	narna_levi
+X03869	Enterobacteria phage GA	narna_levi
+X07489	Enterobacteria phage SP	narna_levi
+AF059242	Enterobacteria phage MX1	narna_levi
+AF369024	Chikungunya virus strain	ssRNA_misc
+X04129	Semliki forest virus	ssRNA_misc
+J02363	Sindbis virus	ssRNA_misc
+MK279480	Morchella importuna RNA virus 1	ssRNA_misc
+MH766488	Sclerotium rolfsii alphavirus-like virus 1	ssRNA_misc
+MH766490	Sclerotium rolfsii alphavirus-like virus 3	ssRNA_misc
+KC601995	Sclerotinia sclerotiorum umbra-like virus 1	ssRNA_misc
+MF444273	Sclerotinia sclerotiorum umbra-like virus 2	ssRNA_misc
+KT598231	Soybean leaf-associated ssRNA virus 1	ssRNA_misc
+KP174727	Magnaporthe oryzae RNA virus	ssRNA_misc
+MG887748	Penicillium brevicompactum ssRNA virus 1	ssRNA_misc
+MF444274	Sclerotinia sclerotiorum umbra-like virus 3	ssRNA_misc
+FJ188473	Carrot mottle virus	ssRNA_misc
+AF402620	Tobacco bushy top virus	ssRNA_misc
+Z69910	Groundnut rosette virus	ssRNA_misc
+KY357494	Agaricus bisporus virus 9	ssRNA_misc
+KX015962	Fusarium graminearum deltaflexivirus 1	ssRNA_misc
+KT581451	Sclerotinia sclerotiorum deltaflexivirus 1	ssRNA_misc
+KT598226	Soybean leaf-associated mycoflexivirus 1	ssRNA_misc
+MH299810	Sclerotinia sclerotiorum deltaflexivirus 2	ssRNA_misc
+AF057136	Grapevine rupestris stem pitting-associated virus 1	ssRNA_misc
+D21829	Apple stem pitting virus	ssRNA_misc
+X75433	Grapevine virus A	ssRNA_misc
+MF375884	Entoleuca gammaflexivirus 2	ssRNA_misc
+MK584823	Leptosphaerulina chartarum flexivirus 1	ssRNA_misc
+LC425115	Fusarium boothii large flexivirus 1	ssRNA_misc
+MK530705	Sclerotinia sclerotiorum mycotymovirus 1	ssRNA_misc
+MF444267	Sclerotinia sclerotiorum tymo-like RNA virus 4	ssRNA_misc
+AJ309022	Grapevine fleck virus	ssRNA_misc
+X07441	Turnip yellow mosaic virus	ssRNA_misc
+AF265566	Maize rayado fino virus	ssRNA_misc
+AB010300	Garlic virus A	ssRNA_misc
+M97264	Shallot virus X	ssRNA_misc
+AY147260	Sclerotinia sclerotiorum debilitation-associated RNA virus	ssRNA_misc
+LN827953	Botrytis virus F	ssRNA_misc
+AY055762	Botrytis virus X	ssRNA_misc
+AY654892	Citrus psorosis virus	ssRNA_neg
+AY535016	Lettuce ring necrosis virus	ssRNA_neg
+AB244418	Orchid fleck virus	ssRNA_neg
+AJ867584	Lettuce necrotic yellows virus	ssRNA_neg
+AB075039	Lettuce big-vein virus	ssRNA_neg
+HM998710	Parrot bornavirus 2	ssRNA_neg
+U04608	Borna disease virus 1	ssRNA_neg
+HM849038	Soybean cyst nematode socyvirus	ssRNA_neg
+FJ554525	Midway virus	ssRNA_neg
+KT598228	Soybean leaf-associated negative-stranded RNA virus 3	ssRNA_neg
+KP900931	Sclerotinia sclerotiorum negative-stranded RNA virus 2	ssRNA_neg
+KP900930	Sclerotinia sclerotiorum negative-stranded RNA virus 4	ssRNA_neg
+MF444283	Sclerotinia sclerotiorum negative-stranded RNA virus 5	ssRNA_neg
+KX884403	Hubei rhabdo-like virus 4	ssRNA_neg
+LC466007	Lentinula edodes negative-strand RNA virus 1	ssRNA_neg
+KT598229	Soybean leaf-associated negative-stranded RNA virus 4	ssRNA_neg
+MF444285	Sclerotinia sclerotiorum negative-stranded RNA virus 7	ssRNA_neg
+MF276904	Fusarium graminearum negative-stranded RNA virus 1	ssRNA_neg
+KT598225	Soybean leaf-associated negative-stranded RNA virus 1	ssRNA_neg
+KT598227	Soybean leaf-associated negative-stranded RNA virus 2	ssRNA_neg
+KJ186782	Sclerotinia sclerotiorum negative-stranded RNA virus 1	ssRNA_neg
+KC601997	Sclerotinia sclerotiorum negative-stranded RNA virus 3	ssRNA_neg
+MF444280	Sclerotinia sclerotiorum negative-stranded RNA virus 3-A	ssRNA_neg
+EF485032	La Crosse virus	ssRNA_neg
+KM245551	Guaroa virus	ssRNA_neg
+X14383	Bunyamwera virus	ssRNA_neg
+JN572068	Macaua virus	ssRNA_neg
+JN572071	Sororoca virus	ssRNA_neg
+JN968590	Cachoeira Porteira virus	ssRNA_neg
+AY563040	European mountain ash ringspot-associated virus	ssRNA_neg
+AM941711	Fig mosaic virus	ssRNA_neg
+HQ871942	Rose rosette virus	ssRNA_neg
+AB061774	Melon yellow spot virus	ssRNA_neg
+D10066	Tomato spotted wilt tospovirus	ssRNA_neg
+KT972590	Groundnut ringspot virus	ssRNA_neg
+KX884867	Xingshan nematode virus 3	ssRNA_neg
+KX884766	Jingmen bunya-like virus 1	ssRNA_neg
+KX884765	Shayang ascaridia galli virus 1	ssRNA_neg
+KX884794	Beihai sesarmid crab virus 5	ssRNA_neg
+KP900899	Macrophomina phaseolina negative-stranded RNA virus 1	ssRNA_neg
+LN827956	Botrytis cinerea negative-stranded RNA virus 1	ssRNA_neg
+MF190051	Barns Ness serrated wrack bunya phlebo-like virus 1	ssRNA_neg
+KX884747	Beihai barnacle virus 5	ssRNA_neg
+MK507779	Rhizoctonia solani bunya phlebo-like virus 1	ssRNA_neg
+MF142458	Penicillium discovirus	ssRNA_neg
+MG256513	Ixodes scapularis associated virus-5	ssRNA_neg
+LC150619	Fusarium poae negative-stranded virus 2	ssRNA_neg
+MK584854	Coniothyrium diplodiella negative-stranded RNA virus 1	ssRNA_neg
+MG887749	Penicillium roseopurpureum negative ssRNA virus 1	ssRNA_neg
+D31879	Rice stripe virus	ssRNA_neg
+MG566074	Rice hoja blanca tenuivirus	ssRNA_neg
+MF062130	Apple rubbery wood virus 1	ssRNA_neg
+MF062139	Apple rubbery wood virus 2	ssRNA_neg
+LC466008	Lentinula edodes negative-strand RNA virus 2	ssRNA_neg
+KX774630	Laurel Lake virus	ssRNA_neg
+MN520754	Grapevine associated cogu-like virus 2	ssRNA_neg
+MN520757	Grapevine associated cogu-like virus 3	ssRNA_neg
+KY781187	Watermelon crinkle leaf-associated virus 2	ssRNA_neg
+KY781184	Watermelon crinkle leaf-associated virus 1	ssRNA_neg
+KX960112	Citrus concave gum-associated virus	ssRNA_neg
+MK689372	Citrus virus A	ssRNA_neg
+MN520751	Grapevine associated cogu-like virus 1	ssRNA_neg
+MF375882	Entoleuca phenui-like virus 1	ssRNA_neg
+HM565953	Heterobasidion partitivirus 2	dsRNA_partiti
+AF047013	Fusarium poae virus 1	dsRNA_partiti
+AB113347	Rosellinia necatrix partitivirus 1	dsRNA_partiti
+AB569997	Rosellinia necatrix partitivirus 2	dsRNA_partiti
+EU489061	Beet cryptic virus 1	dsRNA_partiti
+HQ541323	Heterobasidion RNA virus 1	dsRNA_partiti
+HM560703	Beet cryptic virus 2	dsRNA_partiti
+JN117276	Pepper cryptic virus 1	dsRNA_partiti
+FR687854	Fig cryptic virus	dsRNA_partiti
+AY738336	Penicillium stoloniferum virus F	dsRNA_partiti
+KJ476945	Verticillium albo-atrum partitivirus-1	dsRNA_partiti
+MF444214	Sclerotinia sclerotiorum partitivirus 3	dsRNA_partiti
+MK279460	Thelebolus microsporus partitivirus 1	dsRNA_partiti
+D55668	Fusarium solani virus 1	dsRNA_partiti
+MK279450	Phyllosticta citriasana partitivirus 1	dsRNA_partiti
+AM491610	Botryotinia fuckeliana partitivirus 1	dsRNA_partiti
+KJ700651	Verticillium dahliae partitivirus 1	dsRNA_partiti
+KR074421	Colletotrichum truncatum partitivirus 1	dsRNA_partiti
+MH231404	Magnaporthe oryzae partitivirus 3	dsRNA_partiti
+AM087202	Ophiostoma partitivirus 1	dsRNA_partiti
+AY156521	Penicillium stoloniferum virus S	dsRNA_partiti
+GQ140627	Fusarium graminearum dsRNA mycovirus-4	dsRNA_partiti
+KX380787	Fusarium graminearum dsRNA mycovirus 5	dsRNA_partiti
+KJ742567	Gremmeniella abietina RNA virus 6	dsRNA_partiti
+KC549809	Cryphonectria parasitica bipartite mycovirus 1	dsRNA_partiti
+MH536648	Trichoderma harzianum bipartite mycovirus 1	dsRNA_partiti
+KT601101	Penicillium aurantiogriseum bipartite virus 1	dsRNA_partiti
+MK256972	Alternaria alternata botybirnavirus 1	dsRNA_toti_quad
+MF444215	Sclerotinia sclerotiorum botybirnavirus 3	dsRNA_toti_quad
+KP774592	Sclerotinia sclerotiorum botybirnavirus 1	dsRNA_toti_quad
+MH684534	Botryosphaeria dothidea botybirnavirus 1	dsRNA_toti_quad
+MF034087	Bipolaris maydis botybirnavirus 1	dsRNA_toti_quad
+KU728181	Fusarium poae dsRNA virus 3	dsRNA_toti_quad
+LC150616	Fusarium poae mycovirus 1	dsRNA_toti_quad
+GQ140626	Fusarium graminearum dsRNA mycovirus-3	dsRNA_toti_quad
+KJ549662	Botrytis cinerea RNA virus 1	dsRNA_toti_quad
+LN827952	Sclerotinia sclerotiorum dsRNA mycovirus-L	dsRNA_toti_quad
+M92355	Leishmania RNA virus 1-1	dsRNA_toti_quad
+U32108	Leishmania RNA virus 2-1	dsRNA_toti_quad
+AF337175	Gremmeniella abietina RNA virus L1	dsRNA_toti_quad
+AF527633	Coniothyrium minitans RNA virus	dsRNA_toti_quad
+AM261427	Epichloe festucae virus 1	dsRNA_toti_quad
+MH823900	Nigrospora oryzae victorivirus 2	dsRNA_toti_quad
+U41345	Helminthosporium victoriae virus 190S	dsRNA_toti_quad
+MH396496	Bipolaris maydis victorivirus 1	dsRNA_toti_quad
+AM491608	Botryotinia fuckeliana totivirus 1	dsRNA_toti_quad
+MK279494	Penicillium digitatum totivirus 2	dsRNA_toti_quad
+MK279491	Colletotrichum eremochloae totivirus 1	dsRNA_toti_quad
+LC521908	Colletotrichum fructicola victorivirus 1	dsRNA_toti_quad
+FR750562	Tolypocladium cylindrosporum virus 1	dsRNA_toti_quad
+U08999	Trichomonas vaginalis virus 1	dsRNA_toti_quad
+AF127178	Trichomonas vaginalis virus 2	dsRNA_toti_quad
+JN997472	Xanthophyllomyces dendrorhous virus L1A	dsRNA_toti_quad
+JN997473	Xanthophyllomyces dendrorhous virus L1b	dsRNA_toti_quad
+J04692	Saccharomyces cerevisiae virus L-A	dsRNA_toti_quad
+HQ158596	Tuber aestivum virus 1	dsRNA_toti_quad
+U01060	Saccharomyces cerevisiae virus L-BC	dsRNA_toti_quad
+KC610514	Scheffersomyces segobiensis virus L	dsRNA_toti_quad
+AM181142	Cherry chlorotic rusty spot associated totiviral-like dsRNA4	dsRNA_toti_quad
+AM085134	Amasya cherry disease-associated mycovirus	dsRNA_toti_quad
+AB744679	Rosellinia necatrix quadrivirus 1 W1118	dsRNA_toti_quad
+AB620063	Rosellinia necatrix quadrivirus 1 W1075	dsRNA_toti_quad
+AF071879	Porcine circovirus 1	ssDNA
+AJ301633	Canary circovirus	ssDNA
+GQ404856	Human stool-associated circular virus	ssDNA
+MF185002	Wild vitis virus 1	ssDNA
+JQ901105	Grapevine red-blotch associated virus	ssDNA
+MF510408	Prunus geminivirus A	ssDNA
+U49907	Horseradish curly top virus	ssDNA
+GU734126	Spinach severe curly top virus	ssDNA
+M24597	Beet curly top virus	ssDNA
+FJ529203	Sweet potato leaf curl Canary virus	ssDNA
+KT099156	Whitefly-associated begomovirus 7	ssDNA
+AJ489258	Tomato yellow leaf curl virus	ssDNA
+AJ783960	Wheat dwarf virus	ssDNA
+M81103	Tobacco yellow dwarf virus	ssDNA
+GU256530	Chickpea chlorosis virus-A	ssDNA
+KF371630	Faecal-associated gemycircularvirus 12	ssDNA
+KF371631	Faecal-associated gemycircularvirus 11	ssDNA
+MK430076	Fusarium graminearum gemytripvirus 1	ssDNA
+KJ938717	Caribou feces-associated gemycircularvirus	ssDNA
+KJ547634	Sewage-associated gemycircularvirus-4	ssDNA
+KT732798	Pacific flying fox faeces associated gemycircularvirus-6	ssDNA
+KT732800	Pacific flying fox faeces associated gemycircularvirus-7	ssDNA
+MG571100	Bark beetle-associated genomovirus 4	ssDNA
+MF327561	Giant panda associated gemycircularvirus	ssDNA
+GQ365709	Sclerotinia sclerotiorum hypovirulence associated DNA virus 1	ssDNA
+KJ547636	Sewage-associated gemycircularvirus-6	ssDNA
+KT862254	Faeces associated gemycircularvirus 15	ssDNA
+KT862238	Faeces associated gemycircularvirus 14	ssDNA
+KT732790	Pacific flying fox faeces associated gemycircularvirus-1	ssDNA
+JX185428	Dragonfly-associated circular virus 3	ssDNA
+KY214441	Canine feces-associated gemycircularvirus	ssDNA
+MH939415	Plant associated genomovirus 2	ssDNA
+JX185430	Dragonfly associated gemykibivirus 1	ssDNA
+KY230625	Bemisia-associated genomovirus NfO	ssDNA
+MK483076	Capybara genomovirus 4	ssDNA
+KP263545	Mongoose feces-associated gemycircularvirus b	ssDNA
+KP974693	Human associated gemyvongvirus 1	ssDNA
