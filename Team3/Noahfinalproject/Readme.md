@@ -43,6 +43,7 @@ as an aside the methods section menthioned they used Orthofinder 2.5.2 however l
 # pipeline
 | Step | Script name |
 | --- | --- |
+| 0 | 00_setup_dirs.sh |
 | 1 | 01_download_orthofinder.sh |
 | 2 | 02_download_supplementary.sh |
 | 3 | 03_build_and_verify_matrix.py |
@@ -57,6 +58,8 @@ as an aside the methods section menthioned they used Orthofinder 2.5.2 however l
 
 ## what each script does
 
+### 0
+makes nessesary folders 
 ### 1
 downloads Figshare metadata then checks each fiels MD5
 
@@ -129,8 +132,10 @@ Huge note: neither the paper nor any of the data presented by the authors specif
 - sensitivity of the primary ru
 
 ### 11
-- overlap each selection measured agains the authors 138 model and RF only top 20 overlap
-- s
+- each selection measured against the authors 138 model and RF only top 20 overlap
+- provisionally annotates data
+- Figures produced
+  -PCA for each design, a-grid figure, accuracy figure
 
 ### helper scripts
 
@@ -143,12 +148,16 @@ Huge note: neither the paper nor any of the data presented by the authors specif
 # Manual inputs to change in scripts
 | # | What | Where |
 | --- | --- | --- |
-| 1 | Project root path |  |
-| 2 | Slurm log path |  |
-| 3 | Slurm account |  |
-| 4 | Software modules |  |
-| 5 | Folder structure |  |
+| 1 | Project root path | the P= in each script |
+| 2 | Slurm log path | # Sbatch -- output= |
+| 3 | Slurm account | #Sbatch -- account |
+| 4 | Software modules | module load lines if not using cluster |
 # How my analysis differs from the author
 
-
-
+the paper names the model families, 5-fold CV, and "batches of 50 genes" but doesnt give
+- Random forest settings
+- how many RF features go to elastic net
+- the λ rule
+- the folds or seeds
+- which species and labels entered each model
+- the PCA scaling
