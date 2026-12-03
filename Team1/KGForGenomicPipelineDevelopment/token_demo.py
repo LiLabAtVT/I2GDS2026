@@ -14,10 +14,22 @@ from build_graph import load_graph
 from query import retrieve
 
 
+def matching_plans(context, plans_dir="data/plans"):
+    """All full plan texts, and the names of the plans the retrieved context drew from.
+
+    This is the "matching plan" selection behind the README token table; query.py --baseline reuses it.
+    """
+    plans = {p.stem: p.read_text() for p in sorted(Path(plans_dir).glob("*.txt"))}
+    matched = [p for p in plans if f"== Plan: {p} " in context]
+    return plans, matched
+
+
 def make_counter(model):
     """Exact tokens for `model` via Groq: prompt_tokens of a 1-token request minus the empty-prompt baseline."""
     try:
         import groq
+        from extract import load_env
+        load_env()  # picks up GROQ_API_KEY from the project's .env if it is not exported
         client = groq.Groq()  # reads GROQ_API_KEY
 
         def prompt_tokens(text):
@@ -42,8 +54,7 @@ def main():
 
     g = load_graph(args.graph)
     context = retrieve(g, args.task)
-    plans = {p.stem: p.read_text() for p in sorted(Path(args.plans_dir).glob("*.txt"))}
-    matched = [p for p in plans if f"== Plan: {p} " in context]
+    plans, matched = matching_plans(context, args.plans_dir)
     count, unit = make_counter(args.model)
 
     all_plans = count("\n\n".join(plans.values()))

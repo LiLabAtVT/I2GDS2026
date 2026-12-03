@@ -72,8 +72,21 @@ def to_graphml_safe(g):
     return h
 
 
+def to_node_link(g):
+    """graph.json always stores edges under "links". networkx >= 3.4 takes edges= (and 3.6+ defaults
+    to "edges"); older versions have no such argument and already use "links"."""
+    try:
+        return nx.node_link_data(g, edges="links")
+    except TypeError:
+        return nx.node_link_data(g)
+
+
 def load_graph(path="data/graph.json"):
-    return nx.node_link_graph(json.loads(Path(path).read_text()), directed=True, multigraph=True)
+    data = json.loads(Path(path).read_text())
+    try:
+        return nx.node_link_graph(data, directed=True, multigraph=True, edges="links")
+    except TypeError:  # networkx < 3.4
+        return nx.node_link_graph(data, directed=True, multigraph=True)
 
 
 def main():
@@ -83,7 +96,7 @@ def main():
     args = ap.parse_args()
     g = build(json.loads(Path(args.input).read_text()))
     out = Path(args.outdir)
-    (out / "graph.json").write_text(json.dumps(nx.node_link_data(g), indent=1))
+    (out / "graph.json").write_text(json.dumps(to_node_link(g), indent=1))
     nx.write_graphml(to_graphml_safe(g), out / "graph.graphml")
 
     shared = [(d["name"], d["type"], d["plans"]) for _, d in g.nodes(data=True) if len(d["plans"]) > 1]

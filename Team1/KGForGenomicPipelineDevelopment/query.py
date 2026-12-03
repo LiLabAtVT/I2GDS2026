@@ -10,9 +10,19 @@ Retrieval (deliberately simple, no embeddings):
      alternatives and evidence quotes.
 
 Usage: python query.py "time course differential expression for bulk RNA seq" [--graph data/graph.json]
+
+Optional LLM step: --answer sends the retrieved context plus the task to Groq (same client,
+model default, GROQ_API_KEY and retry logic as extract.py) and prints the answer and the
+token usage reported by the API. --baseline (with --answer) also asks the same question with
+the full text of the matching plan(s) as context. --out PATH writes the printed text to a file.
+Set KG_MOCK_LLM=1 to return a fixed fake answer (offline tests; no key or network needed).
 """
 import argparse
+import hashlib
+import json
+import os
 import re
+import sys
 
 import warnings
 
@@ -21,7 +31,15 @@ import networkx as nx  # noqa: E402
 
 from build_graph import load_graph
 
-STOP = {"for", "the", "and", "with", "of", "a", "an", "in", "to", "on", "using", "data", "analysis", "pipeline"}
+ANSWER_SYSTEM = (
+    "You are a bioinformatics pipeline assistant. Answer the question using ONLY the pipeline context provided. "
+    "If the context does not cover part of the question, say so plainly instead of guessing. Give the answer as an "
+    "ordered list of pipeline steps with the tools used at each step, then a short list of limitations. After each "
+    "claim, cite the supporting evidence quote from the context in square brackets."
+)
+NOT_RELEVANT = "No plan in the graph is relevant enough"  # marker in retrieve()'s fallback message
+
+STOP ={"for", "the", "and", "with", "of", "a", "an", "in", "to", "on", "using", "data", "analysis", "pipeline"}
 SYNONYMS = {
     "rna seq": ["rnaseq", "transcript", "expression"],
     "time course": ["temporal", "time point", "timecourse"],
@@ -177,12 +195,80 @@ def retrieve(g, task, min_frac=0.6, min_score=10):
     return "\n".join(out)
 
 
+def ask_llm(model, context, task):
+    """Answer `task` from `context` with Groq at temperature 0. Cached like extract.py (cache/ folder).
+
+    Returns {"model", "answer", "usage": {prompt_tokens, completion_tokens, total_tokens}, "cached"}.
+    """
+    from extract import CACHE, groq_chat  # groq itself is imported only inside groq_chat, after the key check
+
+    user = f"Pipeline context:\n<context>\n{context}\n</context>\n\nQuestion: {task}"
+    if os.environ.get("KG_MOCK_LLM") == "1":  # offline tests: fixed answer, fake usage, no cache write
+        return {"model": f"{model} (MOCK)", "answer": "MOCK ANSWER: offline test, no LLM was called.",
+                "usage": {"prompt_tokens": 111, "completion_tokens": 22, "total_tokens": 133}, "cached": False}
+
+    key = hashlib.sha256(json.dumps([model, ANSWER_SYSTEM, user]).encode()).hexdigest()[:16]
+    cache_file = CACHE / f"answer-{key}.json"
+    if cache_file.exists():
+        return {**json.loads(cache_file.read_text()), "cached": True}
+
+    resp = groq_chat(model, [{"role": "system", "content": ANSWER_SYSTEM}, {"role": "user", "content": user}],
+                     retry_temperature_step=0, reasoning_effort="medium", max_completion_tokens=8000)
+    choice = resp.choices[0]
+    if choice.finish_reason != "stop":
+        sys.exit(f"LLM answer incomplete (finish_reason={choice.finish_reason})")
+    record = {"model": resp.model, "answer": choice.message.content.strip(),
+              "usage": {"prompt_tokens": resp.usage.prompt_tokens, "completion_tokens": resp.usage.completion_tokens,
+                        "total_tokens": resp.usage.total_tokens}}
+    CACHE.mkdir(exist_ok=True)
+    cache_file.write_text(json.dumps(record, indent=2))
+    return {**record, "cached": False}
+
+
+def answer_report(args, context):
+    """Text printed by --answer (and --baseline): each answer followed by its API token usage line."""
+    sections = [("GRAPH CONTEXT", context)]
+    if args.baseline:
+        from token_demo import matching_plans  # same "matching plan" selection as the README token table
+
+        plans, matched = matching_plans(context, args.plans_dir)
+        if not matched:
+            sys.exit(f"No full plan text in {args.plans_dir} for the matched plan(s). Run prepare_data.py first.")
+        sections.append((f"FULL PLAN CONTEXT ({', '.join(matched)})", "\n\n".join(plans[p] for p in matched)))
+
+    out = [f"TASK: {args.task}"]
+    for label, ctx in sections:
+        rec = ask_llm(args.model, ctx, args.task)
+        u = rec["usage"]
+        out += ["", f"=== {label} ===", rec["answer"],
+                f"Token usage [{label.split(' (')[0]}]: prompt {u['prompt_tokens']:,} | completion "
+                f"{u['completion_tokens']:,} | total {u['total_tokens']:,}  (model {rec['model']}"
+                + (", cached API response)" if rec["cached"] else ")")]
+    return "\n".join(out)
+
+
 def main():
+    from extract import DEFAULT_MODEL
+
     ap = argparse.ArgumentParser()
     ap.add_argument("task")
     ap.add_argument("--graph", default="data/graph.json")
+    ap.add_argument("--answer", action="store_true", help="send the retrieved context + task to the LLM")
+    ap.add_argument("--baseline", action="store_true", help="with --answer: also answer from the full matching plan text")
+    ap.add_argument("--model", default=DEFAULT_MODEL, help="LLM for --answer")
+    ap.add_argument("--plans-dir", default="data/plans", help="prepare_data.py output, used by --baseline")
+    ap.add_argument("--out", help="also write the printed text to this file")
     args = ap.parse_args()
-    print(retrieve(load_graph(args.graph), args.task))
+    if args.baseline and not args.answer:
+        ap.error("--baseline is only valid together with --answer")
+
+    text = retrieve(load_graph(args.graph), args.task)
+    if args.answer and NOT_RELEVANT not in text:
+        text = answer_report(args, text)
+    print(text)
+    if args.out:
+        with open(args.out, "w") as f:
+            f.write(text + "\n")
 
 
 if __name__ == "__main__":

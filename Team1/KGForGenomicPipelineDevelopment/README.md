@@ -31,7 +31,7 @@ PlansFromI2GDS_students/*.docx|pdf + highlights.md
         └─ extract.py (Groq API) ──> data/extracted.json   (responses cached in cache/)
              └─ build_graph.py ──> data/graph.json, data/graph.graphml
                   ├─ visualize.py ──> graph.html
-                  ├─ query.py "task" ──> pipeline context text
+                  ├─ query.py "task" ──> pipeline context text  (optional --answer: LLM answer via Groq + token usage)
                   └─ token_demo.py "task" ──> token counts + ratio
 ```
 
@@ -40,12 +40,21 @@ PlansFromI2GDS_students/*.docx|pdf + highlights.md
 ```bash
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
-export GROQ_API_KEY=...       # needed only by extract.py (uncached) and exact token counts
 ```
 
-The key is read from the environment only. The scripts never print, log or write
-it. Don't save it inside this folder: the folder is readable by the whole group.
-`.env` and `*.env` are in `.gitignore` anyway.
+A Groq key is needed only for uncached extraction, exact token counts and
+`query.py --answer`. Put it in a `.env` file in the project folder and make the file
+private (the folder is readable by the whole group):
+
+```bash
+echo 'GROQ_API_KEY=your_key_here' > .env
+chmod 600 .env
+```
+
+The scripts load `.env` automatically (`load_env()` in `extract.py`). A key you
+`export GROQ_API_KEY=...` in your shell takes priority. The scripts never print, log
+or write the key, and `.env` is in `.gitignore`, so git will not commit it. The offline
+test ignores `.env`.
 
 ## How to run
 
@@ -108,6 +117,46 @@ bash tests/run_offline.sh
 | 7 | `query.py "task"` | Main focus: check retrieval | Finds the most relevant plan for the task and prints its steps in order, with tools, limitations and evidence quotes | Task text, `data/graph.json` | Pipeline context printed to the terminal; an unrelated task prints `No plan in the graph is relevant enough ... fall back to publications.` |
 | 8 | `token_demo.py "task"` | Compare context sizes | Counts tokens for all plans, the matching plan and the graph context | Task text, `data/graph.json`, `data/plans/*.txt` | Token table and ratios printed to the terminal (an estimate without a key; says nothing about accuracy) |
 | 9 | `bash tests/run_offline.sh` | Test every stage offline | Runs steps 4 to 8 on hand written test fixtures | `tests/fixtures/*.json` | `tests/extracted_fixture.json`, `tests/graph.json`, `tests/graph.graphml`, `tests/graph.html`; ends with `OFFLINE SMOKE TEST PASSED` |
+
+## Answering with an LLM
+
+`query.py` can send the retrieved context and your task to the same Groq model that
+`extract.py` uses (`openai/gpt-oss-120b` by default, `GROQ_API_KEY` from the
+environment). Without these flags, `query.py` prints exactly what it printed before.
+
+```bash
+.venv/bin/python query.py "time course differential expression for bulk RNA seq" --answer
+.venv/bin/python query.py "time course differential expression for bulk RNA seq" --answer --baseline
+.venv/bin/python query.py "time course differential expression for bulk RNA seq" --answer --baseline --out answer.txt
+```
+
+| Command | What it prints |
+|---|---|
+| `--answer` | The answer under `=== GRAPH CONTEXT ===`, then one line with the prompt, completion and total tokens reported by the API |
+| `--answer --baseline` | The same, plus a second answer under `=== FULL PLAN CONTEXT (<plans>) ===` that uses the full text of the matching plan(s) as context, with its own token usage line |
+| `--out PATH` | Everything above, also written to `PATH` as plain text |
+
+How it works:
+- The system prompt is the `ANSWER_SYSTEM` constant at the top of `query.py`. It
+  tells the model to use only the given context, to say when the context does not
+  cover something, to list steps with their tools and then limitations, and to cite
+  an evidence quote after each claim.
+- Requests run at temperature 0. They share the key check, client and retry code in
+  `extract.py` (`groq_chat`).
+- `--baseline` picks the matching plan(s) with the same function as `token_demo.py`
+  (`matching_plans`), so its prompt sizes are comparable with the token table below.
+- Answers are cached in `cache/answer-<hash>.json`, keyed on model, system prompt and
+  user message. A repeated run costs nothing and prints the stored usage numbers,
+  marked as a cached API response.
+- If no plan is relevant enough, the LLM is not called. The script prints the usual
+  "No plan in the graph is relevant enough" message and exits normally.
+- If `GROQ_API_KEY` is missing, the script prints a one line error and exits with a
+  non zero code.
+- `--model` changes the model. `KG_MOCK_LLM=1` returns a fixed fake answer with fake
+  usage numbers, which the offline test uses.
+
+Limitation: this step reports token usage only and does not evaluate whether either
+answer is accurate.
 
 ## Schema (`schema.py`)
 

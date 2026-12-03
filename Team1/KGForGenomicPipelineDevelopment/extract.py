@@ -22,6 +22,7 @@ from schema import EDGE_ENDPOINTS, STRICT_TYPES, ExtractionResult, normalize, sc
 
 DEFAULT_PLANS = ["Yuwen", "Shuang", "Orlando"]
 CACHE = Path("cache")
+DEFAULT_MODEL = "openai/gpt-oss-120b"
 
 SYSTEM = f"""You extract a knowledge graph of bioinformatics tools and pipeline steps from student pipeline plans.
 
@@ -117,6 +118,44 @@ def strict_schema(schema):
     return schema
 
 
+def load_env():
+    """Read KEY=value lines from the project's .env into os.environ. A variable already exported wins.
+
+    KG_ENV_FILE overrides the path (the offline test sets it to /dev/null so it never uses a real key).
+    """
+    path = Path(os.environ.get("KG_ENV_FILE", Path(__file__).with_name(".env")))
+    if not path.is_file():
+        return
+    for line in path.read_text().splitlines():
+        key, sep, value = line.strip().partition("=")
+        if sep and key and not key.startswith("#"):
+            os.environ.setdefault(key.removeprefix("export ").strip(), value.strip().strip("\"'"))
+
+
+def groq_chat(model, messages, retry_temperature_step=0.3, **kwargs):
+    """One Groq chat completion: key check, client creation and retry on schema-validation 400s.
+
+    Shared by extract.py and query.py --answer. Attempt n runs at temperature
+    n * retry_temperature_step (0, 0.3, 0.6 for extraction; pass 0 to always use 0).
+    """
+    load_env()
+    if not os.environ.get("GROQ_API_KEY"):
+        sys.exit("GROQ_API_KEY is not set. Run: export GROQ_API_KEY=...  (the key is never printed or saved)")
+    import groq  # imported lazily so cached/fixture runs need no credentials
+
+    client = groq.Groq()
+    for attempt in range(3):  # Groq rejects (400) generations that break the schema; just retry
+        try:
+            return client.chat.completions.create(
+                model=model, temperature=retry_temperature_step * attempt, messages=messages, **kwargs)
+        except groq.AuthenticationError:
+            sys.exit("Groq rejected the API key (401). Check GROQ_API_KEY.")
+        except groq.BadRequestError as err:
+            if "json_validate_failed" not in str(err) or attempt == 2:
+                raise
+            print(f"  [retry {attempt + 1}] output did not match schema")
+
+
 def call_llm(model, plan, passage, plan_text):
     user = (
         f"<full_plan name=\"{plan}\">\n{plan_text}\n</full_plan>\n\n"
@@ -129,29 +168,14 @@ def call_llm(model, plan, passage, plan_text):
         print(f"  [cache hit] {cache_file}")
         return json.loads(cache_file.read_text())
 
-    if not os.environ.get("GROQ_API_KEY"):
-        sys.exit("GROQ_API_KEY is not set. Run: export GROQ_API_KEY=...  (the key is never printed or saved)")
-    import groq  # imported lazily so cached/fixture runs need no credentials
-
-    client = groq.Groq()
-    for attempt in range(3):  # Groq rejects (400) generations that break the schema; just retry
-        try:
-            resp = client.chat.completions.create(
-                model=model,
-                temperature=0.3 * attempt,
-                reasoning_effort="medium",
-                max_completion_tokens=16000,
-                messages=[{"role": "system", "content": SYSTEM}, {"role": "user", "content": user}],
-                response_format={"type": "json_schema", "json_schema": {
-                    "name": "extraction", "strict": True, "schema": strict_schema(ExtractionResult.model_json_schema())}},
-            )
-            break
-        except groq.AuthenticationError:
-            sys.exit("Groq rejected the API key (401). Check GROQ_API_KEY.")
-        except groq.BadRequestError as err:
-            if "json_validate_failed" not in str(err) or attempt == 2:
-                raise
-            print(f"  [retry {attempt + 1}] output did not match schema")
+    resp = groq_chat(
+        model,
+        [{"role": "system", "content": SYSTEM}, {"role": "user", "content": user}],
+        reasoning_effort="medium",
+        max_completion_tokens=16000,
+        response_format={"type": "json_schema", "json_schema": {
+            "name": "extraction", "strict": True, "schema": strict_schema(ExtractionResult.model_json_schema())}},
+    )
     choice = resp.choices[0]
     if choice.finish_reason != "stop":
         sys.exit(f"Extraction for {plan} incomplete (finish_reason={choice.finish_reason})")
@@ -169,7 +193,7 @@ def call_llm(model, plan, passage, plan_text):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--model", default="openai/gpt-oss-120b")
+    ap.add_argument("--model", default=DEFAULT_MODEL)
     ap.add_argument("--plans", nargs="+", default=DEFAULT_PLANS)
     ap.add_argument("--highlights", default="data/highlights.md")
     ap.add_argument("--out", default="data/extracted.json")
