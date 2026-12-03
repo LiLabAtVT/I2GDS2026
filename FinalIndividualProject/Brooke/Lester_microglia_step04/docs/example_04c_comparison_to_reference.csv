@@ -1,0 +1,31 @@
+check,yours,reference,result
+cells,77915,77915,same
+genes,15423,15423,same
+variable_genes,2000,2000,same
+technical_genes_excluded,163,163,same
+clusters,15,15,same
+silhouette: PCA (no correction) / round-2 cluster,0.06,0.06,same
+silhouette: PCA (no correction) / 10x chemistry,0.25,0.25,same
+silhouette: PCA (no correction) / condition (age/injury),-0.031,-0.031,same
+silhouette: PCA (no correction) / mouse (sample),-0.075,-0.075,same
+variable genes in common,2000,2000,same
+cells found in both runs,77915,77915,same
+cells in cluster 0,22893,22893,same
+cells in cluster 1,8578,8578,same
+cells in cluster 2,8374,8374,same
+cells in cluster 3,7082,7082,same
+cells in cluster 4,5211,5211,same
+cells in cluster 5,5000,5000,same
+cells in cluster 6,4571,4571,same
+cells in cluster 7,3289,3289,same
+cells in cluster 8,3137,3137,same
+cells in cluster 9,2762,2762,same
+cells in cluster 10,2543,2543,same
+cells in cluster 11,2057,2057,same
+cells in cluster 12,1043,1043,same
+cells in cluster 13,781,781,same
+cells in cluster 14,594,594,same
+adjusted Rand index (cell clusters),1,1,same
+% cells with the same cluster id,100,100,same
+"tSNE correlation, tSNE_1",1,1,same
+"tSNE correlation, tSNE_2",1,1,same

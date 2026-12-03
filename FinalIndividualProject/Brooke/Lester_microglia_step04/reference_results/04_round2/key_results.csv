@@ -1,0 +1,10 @@
+metric,value
+cells,77915
+genes,15423
+variable_genes,2000
+technical_genes_excluded,163
+clusters,15
+silhouette: PCA (no correction) / round-2 cluster,0.06
+silhouette: PCA (no correction) / 10x chemistry,0.25
+silhouette: PCA (no correction) / condition (age/injury),-0.031
+silhouette: PCA (no correction) / mouse (sample),-0.075
