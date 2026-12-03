@@ -58,7 +58,7 @@ flowchart LR
     style E fill:#FCE9DA,stroke:#E5751F
 ```
 
-**Shaded steps = what peer reviewers run** (`aim1_module.qmd`).
+**Shaded （Orange) steps = what peer reviewers run** (`aim1_module.qmd`).
 Step 2 (download) was run once by me; its output is frozen in `data/frozen/`
 so that everyone works from identical input.
 
