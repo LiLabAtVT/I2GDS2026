@@ -98,7 +98,9 @@ if [[ ! -s "${SUPPLEMENT}" ]]; then
   PROBLEMS+=("The 2020 annotation supplement is missing:
       ${SUPPLEMENT}
       It is a subscription work, so it is deliberately not in this repository.
-      Fetch your own copy from https://doi.org/10.1038/s10038-019-0684-3
+      Class members (I2GDS 2026): copy it from the class ARC folder:
+        cp \"/projects/intro2gds/I2GDS2026/Team3/Elowen Final Project/10038_2019_684_MOESM1_ESM.pdf\" resources/manual_inputs/
+      Anyone else: fetch it from https://doi.org/10.1038/s10038-019-0684-3
       (supplementary annotation) and put it there under exactly that name.
       Module 20 cannot run without it, and every later module depends on it.")
 fi

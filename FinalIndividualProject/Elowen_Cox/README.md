@@ -42,7 +42,7 @@ checked against, so a wrong run has somewhere to show up.
 
 ```mermaid
 flowchart TD
-    PDF["Paper supplement PDF<br/>(you supply it)"] --> M20
+    PDF["Paper supplement PDF<br/>(copied from the class ARC folder)"] --> M20
     M10["10 · fetch genomes and annotations<br/>from INSDC (login node)"] --> M25
     M20["20 · recover the paper's annotation<br/>GATE: CDS 2,003 + 172 must match Table 2"] --> M25
     M25["25 · ID crosswalk by coordinate<br/>GATE: one-to-one, offset pattern checked"]
@@ -135,7 +135,9 @@ is filled in, that the supplement PDF is where it needs to be, and that your
 scratch directory is writable, reporting every problem at once rather than one
 per attempt. `bash run.sh --gates-only` stops after the gates;
 `bash run.sh --dry-run` resolves the DAG and computes nothing. Steps 1 and 2 are
-still yours: only you can fill in your Slurm account and fetch the supplement.
+still yours: only you can fill in your Slurm account, and the supplement PDF is
+copied from the class ARC folder with the `cp` line in step 2 (anyone outside
+the class fetches it from the DOI instead; see `resources/manual_inputs/README.md`).
 
 `run_workflow.sh` loads the pinned snakemake version from `config/modules.yaml`,
 renders the Slurm profile if a fresh clone has not got one, and passes every

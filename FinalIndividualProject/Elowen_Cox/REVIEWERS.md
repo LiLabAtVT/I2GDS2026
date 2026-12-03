@@ -15,12 +15,13 @@ the biology.
 ## Before you start
 
 1. A TinkerCliffs account with an allocation you can submit to.
-2. Your own copy of the Yamagishi 2020 supplement PDF
-   (https://doi.org/10.1038/s10038-019-0684-3, supplementary annotation,
-   `10038_2019_684_MOESM1_ESM.pdf`). VT has access. It is a subscription work,
-   so it is deliberately not in this repository — see
-   `resources/manual_inputs/README.md`. Class members can copy it from the
-   class project folder on ARC (the `cp` line below).
+2. The Yamagishi 2020 supplement PDF, `10038_2019_684_MOESM1_ESM.pdf`.
+   **You do not need to download it.** A copy is in the class project folder
+   on ARC, and the `cp` line in the run block below puts it where the pipeline
+   expects it. It is a subscription work, so it is deliberately not in this
+   repository (see `resources/manual_inputs/README.md`). Outside the class,
+   fetch it from https://doi.org/10.1038/s10038-019-0684-3 (supplementary
+   annotation); VT has access.
 3. Nothing else. Genomes and annotations are fetched from INSDC by script 10.
 
 ## The run
