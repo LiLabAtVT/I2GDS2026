@@ -79,162 +79,35 @@ it. Don't save it inside this folder: the folder is readable by the whole group.
 
 ## Peer Review Guide
 
-### Scope
-
-This project builds a knowledge graph of bioinformatics tools and pipeline steps
-from the highlighted passages of three student pipeline plans. An AI agent can then
-retrieve a short, ordered pipeline context instead of reading whole documents.
-
-The prototype measures **token counts only**: it compares the size of the retrieved
-graph context with the size of the full plan text. **Answer accuracy is not measured
-yet.**
-
-### Focus of the review
-
-These are the two steps I most want feedback on:
-
-| Step | Script | What it does |
-|---|---|---|
-| Graph build | `build_graph.py` | Merges duplicate entities across plans (same node type and normalized name, plus the `ALIASES` map) and keeps a provenance record (plan and verbatim source quote) for every node and edge |
-| Query | `query.py` | Scores plans by keyword matches, picks the plan's chosen approach, orders its steps by PRECEDES edges, and prints the pipeline context |
-
-The earlier steps (`prepare_data.py`, `extract.py`) are context. You will run them,
-but they are not the focus.
-
-### Before you start
-
-Run these commands inside `Team1/KGForGenomicPipelineDevelopment`:
+Run these commands in order inside `Team1/KGForGenomicPipelineDevelopment`. No API
+key is needed: `extract.py` reads the cached responses in `cache/`, and
+`token_demo.py` prints a labelled chars/4 estimate instead of exact token counts.
 
 ```bash
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
-```
-
-No API key is needed, except for uncached extraction and exact token counts. Without
-a key:
-- `extract.py` reads the cached responses in `cache/`.
-- `token_demo.py` prints a labelled chars/4 estimate.
-
-Offline test of every stage:
-
-```bash
-bash tests/run_offline.sh
-```
-
-### What to evaluate and how
-
-| Area | What to check | How to check it | Pass signal |
-|---|---|---|---|
-| 1. Reproducibility | The project runs from a clean setup | Run the setup above, then every command in the "How to run" table in order (steps 0 to 6), then the offline test | Every command finishes and creates the files the README names |
-| 2. Graph correctness | Each node and edge is supported by its source quote | Open `graph.html` in a browser. Hover over at least five nodes and edges, and compare each quoted source text with the plan text in `data/plans/` | The quote appears in the plan and supports the node or edge |
-| 3. Entity merging | A tool used by two plans is one node, and different tools stay separate | In `graph.html`, hover over DADA2: its tooltip should list `Plans: Orlando, Shuang`. Shared nodes are drawn larger with a thick border. Then look for any node that wrongly combines two different things | Shared tools merged, different tools not merged |
-| 4. Dropped items | What the grounding step rejected, and why | Run `.venv/bin/python extract.py`: Shuang reports `dropped 2`. Open `data/extracted.json` and read each `dropped` entry and its `reason` | The dropped items really were unsupported |
-| 5. Query relevance | Retrieval returns the right plan and a sensible pipeline | Run `query.py` with the three tasks listed below, then with one task from your own project | The right plan is returned, steps are in a sensible order, and no tool is obviously wrong |
-| 6. Token counts | Graph context size versus full plan size | Run `.venv/bin/python token_demo.py "time course differential expression for bulk RNA seq"` and compare line `(a')` with line `(b)` | The graph context is smaller than the matching plan text. This says nothing about accuracy |
-| 7. Documentation | The README is enough on its own | Note every point where you needed help outside the README | No step needed outside help |
-
-Tasks for area 5 (the first three are the tasks in the "First results" table below):
-
-```bash
+.venv/bin/python prepare_data.py
+.venv/bin/python extract.py
+.venv/bin/python build_graph.py
+.venv/bin/python visualize.py
 .venv/bin/python query.py "time course differential expression for bulk RNA seq"
 .venv/bin/python query.py "16S full length PacBio amplicon taxonomy"
 .venv/bin/python query.py "16S Illumina community assembly"
-.venv/bin/python query.py "<a task from your own project>"
+.venv/bin/python token_demo.py "time course differential expression for bulk RNA seq"
+bash tests/run_offline.sh
 ```
 
-A task that matches no plan well enough prints `No plan in the graph is relevant
-enough ... fall back to publications.` This is the intended behaviour for unrelated
-tasks.
-
-### Rating guide
-
-Rate each area from 1 to 5 and add a short comment.
-
-| Rating | Meaning |
-|---|---|
-| 1 | Does not work |
-| 2 | Works only partly |
-| 3 | Works with problems |
-| 4 | Works, with minor issues |
-| 5 | Works and is clear |
-
-Copy this template for your feedback:
-
-```text
-Peer review: <your name>
-
-1. Reproducibility
-   Rating (1 to 5):
-   Evidence (command, file or node name):
-   Suggested change:
-   Comment:
-
-2. Graph correctness
-   Rating (1 to 5):
-   Evidence (command, file or node name):
-   Suggested change:
-   Comment:
-
-3. Entity merging
-   Rating (1 to 5):
-   Evidence (command, file or node name):
-   Suggested change:
-   Comment:
-
-4. Dropped items
-   Rating (1 to 5):
-   Evidence (command, file or node name):
-   Suggested change:
-   Comment:
-
-5. Query relevance
-   Rating (1 to 5):
-   Evidence (command, file or node name):
-   Suggested change:
-   Comment:
-
-6. Token counts
-   Rating (1 to 5):
-   Evidence (command, file or node name):
-   Suggested change:
-   Comment:
-
-7. Documentation
-   Rating (1 to 5):
-   Evidence (command, file or node name):
-   Suggested change:
-   Comment:
-
-Answers to the questions for reviewers:
-```
-
-### Questions for reviewers
-
-1. Is keyword matching enough for retrieval in `query.py`, or should it use
-   embeddings?
-2. Is the validation step missing any check? The checks are the grounding rules in
-   `extract.py`: verbatim evidence, tool and database names present in the passage,
-   and allowed node types for each edge type.
-3. Are any node or edge types missing from the schema in `schema.py`?
-4. Which important relations are skipped? For example, the current graph has no
-   CHOSEN_OVER edges.
-
-### Known limitations
-
-These are the main points from "Known limitations" below:
-- **Proof of concept only.** Three plans are not enough data to evaluate the approach.
-- **Token counts only.** Answer accuracy is not measured.
-- **The highlights bound what the graph contains.** Yuwen's highlight names no
-  pipeline steps, and Orlando's highlight gives no step order.
-- **Some relations are skipped.** For example, the model created no CHOSEN_OVER
-  edges.
-
-### How to send feedback
-
-1. Open a GitHub Issue in this repository:
-   https://github.com/LiLabAtVT/I2GDS2026/issues
-2. Start the title with `Peer review:`, for example `Peer review: <your name>`.
-3. Paste the filled template from the rating guide into the issue body.
+| # | Command | Why run it | What it does | Input | Output |
+|---|---|---|---|---|---|
+| 1 | `python3 -m venv .venv` | Isolated environment for the project | Creates a Python virtual environment | None | `.venv/` folder |
+| 2 | `pip install -r requirements.txt` | Install the dependencies | Installs groq, networkx, pyvis, pydantic, python-docx and pypdf | `requirements.txt` | Packages inside `.venv/` |
+| 3 | `prepare_data.py` | Recreate the inputs from the original plans | Converts the three plans to plain text and copies the highlights | `PlansFromI2GDS_students/Yuwen.pdf`, `Shuang.docx`, `Orlando.docx`, `highlights.md` | `data/plans/{Yuwen,Shuang,Orlando}.txt`, `data/highlights.md` |
+| 4 | `extract.py` | Reproduce the LLM extraction without a key | Extracts nodes and edges from each plan's highlights, keeps only items supported by a verbatim quote, and drops the rest | `data/highlights.md`, `data/plans/*.txt`, cached responses in `cache/` | `data/extracted.json`; prints kept and dropped counts per plan (Shuang: `dropped 2`) |
+| 5 | `build_graph.py` | Main focus: check entity merging and provenance | Builds the graph, merges duplicate entities across plans (for example DADA2), and keeps a source quote for every node and edge | `data/extracted.json` | `data/graph.json`, `data/graph.graphml`; prints node and edge counts and the merged nodes |
+| 6 | `visualize.py` | Inspect the graph and its source quotes | Draws the graph, colored by node type; hovering shows the plans and source quotes | `data/graph.json` | `graph.html` (open in a browser) |
+| 7 | `query.py "task"` | Main focus: check retrieval | Finds the most relevant plan for the task and prints its steps in order, with tools, limitations and evidence quotes | Task text, `data/graph.json` | Pipeline context printed to the terminal; an unrelated task prints `No plan in the graph is relevant enough ... fall back to publications.` |
+| 8 | `token_demo.py "task"` | Compare context sizes | Counts tokens for all plans, the matching plan and the graph context | Task text, `data/graph.json`, `data/plans/*.txt` | Token table and ratios printed to the terminal (an estimate without a key; says nothing about accuracy) |
+| 9 | `bash tests/run_offline.sh` | Test every stage offline | Runs steps 4 to 8 on hand written test fixtures | `tests/fixtures/*.json` | `tests/extracted_fixture.json`, `tests/graph.json`, `tests/graph.graphml`, `tests/graph.html`; ends with `OFFLINE SMOKE TEST PASSED` |
 
 ## Schema (`schema.py`)
 
