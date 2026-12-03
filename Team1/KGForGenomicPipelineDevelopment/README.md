@@ -43,12 +43,14 @@ python3 -m venv .venv
 ```
 
 A Groq key is needed only for uncached extraction, exact token counts and
-`query.py --answer`. Put it in a `.env` file in the project folder and make the file
-private (the folder is readable by the whole group):
+uncached `query.py --answer` runs. The repository does not contain a `.env` file. To
+use your own key (free at https://console.groq.com), copy the template, replace
+`your_key_here` with your key, and keep the file private:
 
 ```bash
-echo 'GROQ_API_KEY=your_key_here' > .env
+cp .env.example .env
 chmod 600 .env
+# then edit .env: GROQ_API_KEY=your_key_here  ->  GROQ_API_KEY=<your key>
 ```
 
 The scripts load `.env` automatically (`load_env()` in `extract.py`). A key you
