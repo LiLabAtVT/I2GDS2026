@@ -169,6 +169,16 @@ the paper names the model families, 5-fold CV, and "batches of 50 genes" but doe
 <img width="1520" height="960" alt="accuracy_comparison" src="https://github.com/user-attachments/assets/fc2fdb25-0d7d-42b5-b629-660e5ebbaa6c" />
 <img width="1440" height="840" alt="alpha_grid_counts" src="https://github.com/user-attachments/assets/3adda5c6-5c0e-4c88-89c6-aefbaa845dc1" />
 
+# running just the PCA 
+
+To run just the PCA, download all files from the inputdata directory.
+The Python script also requires Python 3 with numpy, pandas, matplotlib, and scikit-learn dependencies.
+
+env_stage2.sh takes care of creating the dependencies in a subcluster environment.
+
+python -P run_final_pca.py
+
+
 # References
 Cross-species dissection of saline-related genes by genetically deciphering a euryhaline microalga Chlorella sp
 
