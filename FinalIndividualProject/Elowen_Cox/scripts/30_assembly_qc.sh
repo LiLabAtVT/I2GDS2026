@@ -59,8 +59,19 @@
 # RESOURCES  16 cores / 64 GB / 6 h provisioned in config/arc.yaml. The
 #            statistics take seconds; CheckM2 dominates. These numbers are a
 #            GUESS until piloted -- see docs/03_arc_guide.md.
-# FAILURE    Exits 1 if an input is missing or unreadable. Exits 0 with a
-#            SKIPPED note if only the CheckM2 database is absent.
+# FAILURE    Exits 1 if an input is missing or unreadable. Exits 2 if the
+#            computed statistics do not match the acceptance values below.
+#            Exits 0 with a SKIPPED note if only the CheckM2 database is absent.
+#
+# ACCEPTANCE VALUES (checked at the end, every run)
+#   complete  2 sequences, 2,817,974 bp, N50 2,586,667, GC 38.0%
+#             -- Table 2 of the paper (2,586,667 + 231,307 bp; GC 38.0%).
+#   draft     1,342 contigs, 3,187,074 bp, GC 38.0%
+#             -- the DEPOSITED BASK01 set, recorded 2026-11-13. Table 2 gives
+#             3,206,086 bp / GC 38.2% for the draft; the deposited set is
+#             19 kb smaller. That is a known published-vs-deposited
+#             discrepancy (docs/05_assumptions_register.md D-10), so the
+#             deposited values are what a correct fetch must reproduce.
 #
 # CITATIONS
 #   Yamagishi J et al. J Hum Genet. 2020;65:41-48. Table 2, Figure 2.
@@ -220,3 +231,40 @@ log ""
 log "============================================================"
 log "Summary table: ${SUMMARY}"
 log "============================================================"
+log ""
+
+# --- acceptance test -----------------------------------------------------------
+# The statistics above were printed beside the published values but never
+# compared with them, so a wrong genome could pass with RESULT unstated. Each
+# value is now checked; see ACCEPTANCE VALUES in the header for the sources.
+ACC_FAIL=0
+check_stat() {   # assembly column expected label
+  local got
+  got="$(awk -F'\t' -v a="$1" -v c="$2" '$1==a && $6=="computed"{print $c}' "${SUMMARY}")"
+  if [[ "${got}" == "$3" ]]; then
+    log "  OK    $1 $4 = ${got}"
+  else
+    log "  FAIL  $1 $4 = ${got:-<missing>}, expected $3"
+    ACC_FAIL=$((ACC_FAIL + 1))
+  fi
+}
+log "Acceptance test:"
+check_stat complete 2 2       "sequences"
+check_stat complete 3 2817974 "total_bp   (Table 2)"
+check_stat complete 4 2586667 "n50        (Table 2, chr1)"
+check_stat complete 5 38.0    "gc_percent (Table 2)"
+check_stat draft    2 1342    "contigs    (deposited BASK01; D-09/D-10)"
+check_stat draft    3 3187074 "total_bp   (deposited BASK01; Table 2 says 3,206,086, D-10)"
+check_stat draft    5 38.0    "gc_percent (deposited BASK01; Table 2 says 38.2)"
+log ""
+if (( ACC_FAIL > 0 )); then
+  log "RESULT: FAILED. ${ACC_FAIL} assembly statistic(s) do not match. The"
+  log "fetched sequences are not the ones this pipeline was validated on:"
+  log "re-run 10_fetch_reference_data.sh and check its report before going on."
+  exit 2
+fi
+if [[ -s "${OUTDIR}/checkm2/quality_report.tsv" ]]; then
+  log "RESULT: PASSED. Every statistic matches; CheckM2 ran as a new measurement."
+else
+  log "RESULT: PASSED. Every statistic matches; completeness SKIPPED (no CheckM2)."
+fi

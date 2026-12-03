@@ -1,0 +1,22 @@
+======================================================================
+65_fbox_cluster_figure.py -- F-box cluster, domain evidence
+======================================================================
+  cluster genes (in_paper_cluster=TRUE) : 14
+  with domain evidence available        : 14
+
+  domain detections across the cluster (E <= 1):
+    F-box    : 14/14
+    LRR      : 0/14
+    WD40     : 0/14
+    Ankyrin  : 0/14
+
+  Pattern AS REPORTED by the 2020 paper: F-box retained, LRR and
+  WD40 absent even at a permissive threshold.
+
+  Reminder: domain presence is not function. The dominant-negative
+  SCF-interference model is labelled speculative by its own authors,
+  and nothing here tests it.
+  wrote <results>/65_cluster_figure/fig_fbox_cluster_architecture.png
+  wrote <results>/65_cluster_figure/fig_fbox_cluster_architecture.pdf
+
+RESULT: PASSED. F-box in 14/14, LRR 0/14, WD40 0/14, matching Fig. 4 of the 2020 paper.

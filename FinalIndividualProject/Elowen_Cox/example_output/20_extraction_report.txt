@@ -1,0 +1,39 @@
+========================================================================
+20_extract_pdf_annotation.py -- extraction report
+========================================================================
+
+Records matched          : 4297
+Unique records           : 4095
+Duplicates in PDF render : 202   (artefact, reported not hidden)
+Lines failing to parse   : 0
+
+Recovered feature counts vs. published Table 2:
+  NeoClamidia_S13.chr1.v13   (last coordinate present: 2,586,667)
+    OK   CDS    recovered= 2003  published= 2003
+    OK   tRNA   recovered=   32  published=   32
+    note rRNA   recovered=    4  published=    6
+  NeoClamidia_S13.chr2.v13   (last coordinate present: 231,307)
+    OK   CDS    recovered=  172  published=  172
+    note tRNA   recovered=    0  published=    6
+    OK   rRNA   recovered=    0  published=    0
+
+CDS gene_IDs recovered   : 2175 (2175 unique)
+CDS lacking a gene_ID    : 0
+gene_IDs appearing >1x   : 0
+
+Characterised shortfalls of the source document (not errors here):
+  - NeoClamidia_S13.chr1.v13 rRNA: 4 of 6
+      the two 16S rRNA genes are absent from the supplement; both 23S and both 5S genes are present. AP017977.1 carries 6 rRNA features.
+  - NeoClamidia_S13.chr2.v13 tRNA: 0 of 6
+      chr2 structural RNAs are absent from the supplement entirely. AP017978.1 carries six tRNAs (NCS13_2_t001-t006). CDS coverage for chr2 is nonetheless complete (172, reaching 231,307).
+
+RESULT: PASSED.
+
+CDS counts reconcile exactly against the publication (2003 + 172 = 2175,
+with 2175 unique gene_IDs, none missing and none repeated). The non-CDS
+shortfalls listed above are characterised defects of the source document,
+not failures of this extraction, and do not affect the crosswalk.
+
+Reminder: identifiers in this output are in the paper's MiGAP namespace.
+They are OFFSET BY ONE from the INSDC locus tags. Never use them directly
+against the deposited proteome -- run 25_build_id_crosswalk.py first.

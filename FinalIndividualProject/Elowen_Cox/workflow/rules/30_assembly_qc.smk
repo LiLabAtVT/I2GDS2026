@@ -57,6 +57,11 @@ rule dotplot_draft_vs_complete:
         paf=RESULTS / "35_dotplot" / "draft_vs_complete.paf",
         summary=RESULTS / "35_dotplot" / "alignment_summary.tsv",
         report=RESULTS / "35_dotplot" / "35_dotplot_report.txt",
+        # The Fig. 2 dot plot. The script always wrote it but the rule never
+        # declared it, so Snakemake did not track it and a missing figure
+        # would not have been noticed.
+        fig_png=RESULTS / "35_dotplot" / "fig_dotplot.png",
+        fig_pdf=RESULTS / "35_dotplot" / "fig_dotplot.pdf",
     log:
         LOGS / "35_dotplot.log",
     envmodules:

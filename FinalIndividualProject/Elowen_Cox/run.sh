@@ -45,8 +45,9 @@
 #   is fetched or computed until every one of them is cleared.
 #
 # RESOURCES / RUNTIME
-#   About 45 minutes end to end, dominated by the Pfam scan in module 45.
-#   The gates themselves take about a minute.
+#   About an hour end to end (measured 2026-12-01: 58 minutes from a fresh
+#   clone), about 45 minutes of it the Pfam scan in module 45 as a 16-core
+#   Slurm job. The gates themselves take about a minute.
 # =============================================================================
 set -euo pipefail
 
@@ -60,7 +61,7 @@ while (($#)); do
     --dry-run)    DRY_ONLY=1 ;;
     --skip-fetch) SKIP_FETCH=1 ;;
     --no-preflight) NO_PREFLIGHT=1 ;;
-    -h|--help)    sed -n '2,54p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    -h|--help)    sed -n '2,50p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; exit 0 ;;
     *) echo "run.sh: unknown option '$1'. Try --help." >&2; exit 2 ;;
   esac
   shift

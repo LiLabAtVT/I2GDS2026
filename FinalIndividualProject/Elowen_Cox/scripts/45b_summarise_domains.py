@@ -23,9 +23,10 @@
 #
 # CONTROLS
 #   The five proteins the same paper reports as LRR-containing AND F-box-
-#   bearing are the internal positive control. If LRR is not detected in those,
-#   the method cannot detect LRR, and every negative call in the run is void.
-#   That is treated as a hard failure (exit 2), not a warning.
+#   bearing are the internal positive control. If LRR is not detected in ALL
+#   five, the method cannot be trusted to detect LRR, and every negative call
+#   in the run is void. That is treated as a hard failure (exit 2), not a
+#   warning.
 #
 # INPUTS   --domtbl, --proteins, --cluster, --crosswalk
 # OUTPUTS  domain_calls.tsv, cluster_architecture.tsv, printed summary
@@ -172,11 +173,17 @@ def main() -> int:
                    f"{n_fbox} carry an F-box, {n_lrr} an LRR, {n_wd} a WD40")
 
     out.append("")
-    if ctrl_ok == 0 and controls:
+    # ALL controls must be detected, not merely one. The README, REVIEWERS.md
+    # and the talk all state five of five; an earlier version failed only at
+    # zero of five, so a run detecting LRR in a single control passed. A method
+    # that misses LRR in four proteins the paper calls LRR-bearing cannot
+    # support a negative LRR call on the cluster.
+    if controls and ctrl_ok < len(controls):
         out += ["RESULT: FAILED.", "",
-                "  LRR was not detected in ANY of the positive controls -- proteins",
-                "  the paper itself reports as LRR-bearing. The method therefore",
-                "  cannot detect LRR here, and every negative call above is void.",
+                f"  LRR was detected in only {ctrl_ok}/{len(controls)} positive controls --",
+                "  proteins the paper itself reports as LRR-bearing. All of them must",
+                "  be detected before a missing LRR in the cluster means anything, so",
+                "  every negative call above is void.",
                 "  Check the Pfam release and the threshold before interpreting.", ""]
         print("\n".join(out))
         return 2

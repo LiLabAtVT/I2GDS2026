@@ -50,8 +50,9 @@ bash scripts/run_workflow.sh gates_only
 bash scripts/run_workflow.sh replication
 ```
 
-Budget about 45 minutes of wall time, most of it the Pfam scan. The gates
-themselves take about a minute.
+Budget about an hour of wall time. A timed run from a fresh clone on
+2026-12-01 took 58 minutes for `bash run.sh`, about 45 of them the Pfam scan
+(a 16-core Slurm job). The gates themselves take about a minute.
 
 ## What a correct run looks like
 
@@ -61,10 +62,18 @@ themselves take about a minute.
 | `20_extraction_report.txt` | ends `RESULT: PASSED`; chr1 CDS 2,003 and chr2 CDS 172 reconcile against the paper's Table 2 |
 | `25_crosswalk/crosswalk_s13_ids.tsv` | 2,175 pairs |
 | `25_crosswalk_report.txt` | offset −1 across 2,001 chr1 genes, offset 0 on chr2, one CDS at the circular origin, `RESULT: PASSED` |
-| `30_assembly_qc/assembly_qc_summary.tsv` | genome statistics matching Table 2; completeness SKIPPED unless you install the CheckM2 database |
-| `35_dotplot/alignment_summary.tsv` + figure | the draft-versus-complete redundancy of Fig. 2 |
+| `30_assembly_qc/30_assembly_qc_report.txt` | complete genome 2 sequences, 2,817,974 bp, N50 2,586,667, GC 38.0% (Table 2); deposited draft 1,342 contigs, 3,187,074 bp, GC 38.0%; `RESULT: PASSED`; completeness SKIPPED unless you install the CheckM2 database |
+| `35_dotplot/35_dotplot_report.txt` + `fig_dotplot.png` | 1,332 of 1,342 draft contigs (99.3%) align to the closed genome, the draft-versus-complete redundancy of Fig. 2; `RESULT: PASSED` |
 | `45_domains/45_domain_report.txt` | 5/5 positive controls detected as LRR; 14/14 cluster proteins carry an F-box; 0 carry LRR or WD40 |
-| `65_cluster_figure/fig_fbox_cluster_architecture.png` | the Fig. 4 cluster architecture |
+| `65_cluster_figure/fig_fbox_cluster_architecture.png` | the Fig. 4 cluster architecture; report ends `RESULT: PASSED. F-box in 14/14, LRR 0/14, WD40 0/14` |
+
+Example files to compare against, from earlier runs, are in
+[`example_output/`](example_output/).
+
+The draft's deposited size (3,187,074 bp) is 19 kb smaller than the
+3,206,086 bp in the paper's Table 2. That is a known published-versus-deposited
+difference (`docs/05_assumptions_register.md` D-10), so module 30 checks the
+draft against the deposited value.
 
 Any report that ends in something other than `PASSED` should say why in its own
 text. If one does not, that is a bug and I want to hear about it.

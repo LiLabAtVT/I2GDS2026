@@ -160,7 +160,7 @@ def skip_figure(outdir: Path, why: str) -> int:
                     dpi=300, bbox_inches="tight")
     plt.close(fig)
     (outdir / "65_cluster_figure_report.txt").write_text(
-        "SKIPPED\n" + why + "\n")
+        "SKIPPED\n" + why + "\n\nRESULT: SKIPPED. A placeholder figure states why.\n")
     print("SKIPPED: " + why)
     return 0
 
@@ -329,7 +329,8 @@ def main() -> int:
     for _, lab in DOMAINS:
         say(f"    {lab:<9}: {counts[lab]}/{n}")
     say("")
-    if counts["F-box"] and not counts["LRR"] and not counts["WD40"]:
+    as_reported = bool(counts["F-box"] and not counts["LRR"] and not counts["WD40"])
+    if as_reported:
         say("  Pattern AS REPORTED by the 2020 paper: F-box retained, LRR and")
         say("  WD40 absent even at a permissive threshold.")
     else:
@@ -342,6 +343,16 @@ def main() -> int:
     say("  and nothing here tests it.")
     for ext in ("png", "pdf"):
         say(f"  wrote {args.outdir / ('fig_fbox_cluster_architecture.' + ext)}")
+    say("")
+    # A RESULT line, like every other module, so run.sh's summary can report
+    # it. A differing pattern is a scientific finding, not a pipeline error,
+    # so it does not exit non-zero -- but it must not read as PASSED either.
+    if as_reported:
+        say(f"RESULT: PASSED. F-box in {counts['F-box']}/{n}, LRR {counts['LRR']}/{n}, "
+            f"WD40 {counts['WD40']}/{n}, matching Fig. 4 of the 2020 paper.")
+    else:
+        say(f"RESULT: DIFFERS from the 2020 paper (F-box {counts['F-box']}/{n}, "
+            f"LRR {counts['LRR']}/{n}, WD40 {counts['WD40']}/{n}). Record it in docs/05.")
 
     (args.outdir / "65_cluster_figure_report.txt").write_text("\n".join(rep) + "\n")
     return 0

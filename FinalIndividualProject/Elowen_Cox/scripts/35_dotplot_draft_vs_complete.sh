@@ -160,6 +160,7 @@ if targets:
                  "each line is one alignment segment",
                  fontsize=12, fontweight="bold", x=0.02, ha="left")
     fig.tight_layout(rect=(0, 0, 1, 0.95))
+    # Writes fig_dotplot.png and fig_dotplot.pdf, both declared rule outputs.
     for ext in ("png", "pdf"):
         fig.savefig(outdir / f"fig_dotplot.{ext}", dpi=200, bbox_inches="tight")
     plt.close(fig)

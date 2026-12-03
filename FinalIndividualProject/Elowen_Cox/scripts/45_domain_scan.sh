@@ -67,8 +67,9 @@
 #            against Pfam-A takes well under an hour on 16 cores; the request
 #            is deliberately generous and UNPILOTED.
 # FAILURE    Exits 1 on missing inputs. Exits 0 with SKIPPED if only Pfam is
-#            absent. Exits 2 if the positive controls show no LRR, because that
-#            invalidates every negative call in the same run.
+#            absent. Exits 2 unless ALL five positive controls show LRR,
+#            because a missed control invalidates every negative call in the
+#            same run.
 #
 # CITATIONS
 #   Yamagishi J et al. J Hum Genet. 2020;65:41-48, Fig. 4 and Results.
@@ -155,6 +156,23 @@ fi
 
 command -v hmmscan >/dev/null 2>&1 || {
   echo "ERROR: hmmscan not on PATH. module load HMMER/3.4-gompi-2023a" >&2; exit 1; }
+
+# --- Pfam provenance ------------------------------------------------------------
+# E-values depend on the Pfam release (model set and database size), so the
+# release actually used is recorded in the report rather than assumed.
+# Pfam.version sits beside Pfam-A.hmm when it was fetched from the EBI FTP;
+# the md5 identifies the exact file either way.
+log "Pfam provenance:"
+PFAM_DIR="$(dirname "${PFAM}")"
+if [[ -s "${PFAM_DIR}/Pfam.version" ]]; then
+  sed 's/^/  /' "${PFAM_DIR}/Pfam.version" | tee -a "${REPORT}"
+else
+  log "  Pfam.version not found beside Pfam-A.hmm -- release not recorded by file."
+fi
+log "  models   : $(grep -c '^NAME ' "${PFAM}") HMMs in Pfam-A.hmm"
+log "  md5      : $(md5sum "${PFAM}" | cut -d' ' -f1)"
+log "  hmmscan  : $(hmmscan -h 2>/dev/null | sed -n 's/^# HMMER /HMMER /p' | head -n1)"
+log ""
 
 THREADS="${SLURM_CPUS_PER_TASK:-4}"
 DOMTBL="${OUTDIR}/pfam_domtbl.txt"

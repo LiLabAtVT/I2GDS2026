@@ -277,6 +277,21 @@ else
 fi
 say ""
 
+# --- 6b. pdftotext (poppler) ---------------------------------------------------
+# Module 20 renders the annotation supplement with `pdftotext -layout`. It is a
+# system tool on TinkerCliffs rather than a pinned site module, so it is checked
+# here instead of in config/modules.yaml. This is a WARNING, not a failure: the
+# check runs on the login node while module 20 runs on a compute node, and
+# module 20 itself stops with an explicit message if pdftotext is missing there.
+say "[6b] pdftotext (needed by module 20)"
+if command -v pdftotext >/dev/null 2>&1; then
+  ok "pdftotext: $(pdftotext -v 2>&1 | head -n1)"
+else
+  warn "pdftotext not on PATH here. Module 20 cannot run without it."
+  say  "           Try:  module spider poppler   (macOS: brew install poppler)"
+fi
+say ""
+
 # --- 7. where am I ------------------------------------------------------------
 say "[7] Execution context"
 HOSTN="$(hostname -s 2>/dev/null || echo unknown)"

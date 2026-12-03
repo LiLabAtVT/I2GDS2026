@@ -1,0 +1,33 @@
+Reporting threshold: E < 1e-05
+
+POSITIVE CONTROLS -- proteins the same paper reports as LRR-bearing:
+  paper NCS13_1_0558 = NCS13_1_0557     LRR   3.5e-74  F-box   4.5e-08   OK
+  paper NCS13_1_0920 = NCS13_1_0919     LRR   1.4e-33  F-box   7.4e-06   OK
+  paper NCS13_1_0921 = NCS13_1_0920     LRR   3.4e-52  F-box   5.7e-06   OK
+  paper NCS13_1_1815 = NCS13_1_1814     LRR   1.9e-47  F-box   2.0e-04   OK
+  paper NCS13_1_1964 = NCS13_1_1963     LRR   1.0e-61  F-box   1.3e-03   OK
+
+THE TANDEM CLUSTER -- the paper reports F-box present, LRR/WD40 absent:
+  paper            INSDC                 F-box        LRR       WD40   verdict
+  NCS13_1_0045.1   NCS13_1_0044        2.7e-13       none       none   as reported
+  NCS13_1_0046.1   NCS13_1_0045        6.5e-16       none       none   as reported
+  NCS13_1_0047.1   NCS13_1_0046        2.5e-16       none       none   as reported
+  NCS13_1_0048.1   NCS13_1_0047        7.7e-15       none       none   as reported
+  NCS13_1_0049.1   NCS13_1_0048        1.4e-16       none       none   as reported
+  NCS13_1_0050.1   NCS13_1_0049        4.2e-16       none       none   as reported
+  NCS13_1_0051.1   NCS13_1_0050        4.1e-17       none       none   as reported
+  NCS13_1_0052.1   NCS13_1_0051        2.0e-16       none       none   as reported
+  NCS13_1_0053.1   NCS13_1_0052        2.1e-16       none       none   as reported
+  NCS13_1_0054.1   NCS13_1_0053        3.4e-16       none       none   as reported
+  NCS13_1_0055.1   NCS13_1_0054        3.3e-16       none       none   as reported
+  NCS13_1_0056.1   NCS13_1_0055        1.6e-15       none       none   as reported
+  NCS13_1_0057.1   NCS13_1_0056        1.6e-16       none       none   as reported
+  NCS13_1_0058.1   NCS13_1_0057        2.0e-07       none       none   as reported
+
+  of 14 cluster proteins: 14 carry an F-box, 0 an LRR, 0 a WD40
+
+RESULT: PASSED. 5/5 positive controls detected LRR,
+so negative calls on the cluster are interpretable at the stated
+threshold. Domain presence is still not function: see
+docs/05_assumptions_register.md.
+
