@@ -21,6 +21,20 @@ throughout the mouse lifespan and in the injured brain reveals complex cell-stat
 50(1), 253-271. https://doi.org/10.1016/j.immuni.2018.11.004 (data: GEO GSE121654, 41 mice from E14.5 to
 18 months plus a white-matter injury model).
 
+Where step 04 sits in the full pipeline (this folder contains step 04 only):
+
+```mermaid
+flowchart LR
+    S1["01 Download<br/>41 GEO count matrices"] --> S2["02 Merge + QC<br/>80,356 cells"]
+    S2 --> S3["03 Remove<br/>non-microglia"]
+    S3 --> S4["04 Clusters +<br/>tSNE map"]
+    S4 --> S5["05 Marker genes,<br/>match paper clusters"]
+    S5 --> S6["06 Figure 1<br/>panels"]
+    S5 --> S7["07 Cluster proportions<br/>by age (Fig 1D)"]
+    S7 --> S8["08 Template for<br/>Sham vs mild TBI"]
+    style S4 fill:#861F41,color:#ffffff,stroke:#861F41
+```
+
 Steps 01-03 (download, QC, removing non-microglial cells) produce the input for this step: 77,915
 microglia and monocytes/macrophages from 41 mice. **Step 04 normalizes the counts, picks variable genes,
 reduces them to 40 principal components, clusters the cells, and draws the tSNE map** (the paper's Fig 1B).
@@ -39,7 +53,7 @@ flowchart LR
 
 The paper used independent component analysis (ICA) and removed batch-related components by hand. This
 pipeline uses Seurat's standard PCA + Louvain workflow instead, so the target is the same biology, not the
-paper's exact numbers. **The reference run in** `reference_results/04_round2/` **is what your run should match.**
+paper's exact numbers. **The reference run in `reference_results/04_round2/` is what your run should match.**
 
 ## Requirements
 
@@ -56,6 +70,22 @@ All R packages and their exact versions are listed in `renv.lock` (Seurat 6.0.0,
 data.table 1.18.6.1, ggplot2 4.0.3, ggrastr 1.0.2, among ~200). No Rtools or compiler is needed.
 
 ## Setup
+
+Overview of what you will do (details below):
+
+```mermaid
+flowchart TD
+    A["1. Get this folder<br/>(clone or download ZIP)"] --> B["2. Download the input from ARC<br/>03_microglia_monomac.rds, 176 MB"]
+    B --> C["3. Put it in MicrogliaSingleCell_work/<br/>next to this folder"]
+    C --> D{"MD5 matches?"}
+    D -- no --> B
+    D -- yes --> E["4. Install packages<br/>00b_restore_from_snapshot.R"]
+    E --> F["Run step 04<br/>~20 min"]
+    F --> G["Run 04c<br/>compare with reference"]
+    G --> H{"All checks 'same'?"}
+    H -- yes --> I["Reproduced"]
+    H -- no --> J["See 'If your numbers differ'"]
+```
 
 **1. Get this folder.** Clone the class repository, or download it as a ZIP and unzip it. Keep the folder
 structure as it is:
@@ -98,10 +128,17 @@ parent folder/
     └── 03_microglia_monomac.rds
 ```
 
-To use another location, set `MICROGLIA_WORK_DIR` (for example a line  
+To use another location, set `MICROGLIA_WORK_DIR` (for example a line
 `MICROGLIA_WORK_DIR=C:/data/microglia_work` in a file called `.Renviron` in this folder).
 
-**4. Install the packages.** Open PowerShell **in** `Lester_microglia_step04` (in File Explorer, type
+Optional check that the download is complete (PowerShell, in the work folder):
+
+```powershell
+Get-FileHash 03_microglia_monomac.rds -Algorithm MD5
+# expected: CA52712ECCAB449B65753EE22A7C7212
+```
+
+**4. Install the packages.** Open PowerShell **in `Lester_microglia_step04`** (in File Explorer, type
 `powershell` in the address bar and press Enter) and run:
 
 ```powershell
@@ -109,9 +146,7 @@ To use another location, set `MICROGLIA_WORK_DIR` (for example a line
 ```
 
 The first time, renv installs itself, then the packages. It ends by printing `RESTORE DONE` and the
-versions of Seurat (6.0.0), harmony, scDblFinder, DESeq2 and speckle. 
-
-Why a separate script instead of
+versions of Seurat (6.0.0), harmony, scDblFinder, DESeq2 and speckle. Why a separate script instead of
 `renv::restore()`: CRAN only keeps Windows binaries of the newest version of each package, so an older
 pinned version would need compiling. The script takes the same versions as ready-made binaries from Posit
 Package Manager's archive of CRAN on 2026-11-10, the date of the lock file.
@@ -205,6 +240,27 @@ paper's cluster 4). Details are in the full pipeline's README.
 
 ## Parameters and why they were chosen
 
+The two settings that change the result most, `EXCLUDE_TECH` and `BATCH`, were chosen by running the
+alternatives and checking them against the paper:
+
+```mermaid
+flowchart TD
+    A["All genes, no batch correction"] --> B["19 clusters (paper: 13 + Mono/Mac)"]
+    B --> C["Marker genes of the extra clusters"]
+    C --> D["Gm/ribosomal pseudogenes =<br/>paper's removed batch components (Fig S2D)"]
+    C --> E["Xist/Tsix = female mice only"]
+    C --> F["Fos/Egr1/Hspa1a =<br/>dissociation stress"]
+    D --> G["Exclude these technical genes<br/>from the variable genes"]
+    E --> G
+    F --> G
+    G --> H["15 clusters = 13 microglial + 2 Mono/Mac"]
+    A --> I["Also tried: Harmony,<br/>batch = mouse"]
+    I --> J["Ages and injury samples blended;<br/>10x v1/v2 split remained"]
+    J --> K["Main run: no batch correction"]
+    H --> L["Final step 04"]
+    K --> L
+```
+
 | Setting (top of `scripts/04_round2_harmony_tsne.R`) | Value | Why |
 |---|---|---|
 | Normalization | `LogNormalize`, scale factor 10,000 | Paper's formula: log(UMI/total x 10,000 + 1) |
@@ -220,7 +276,8 @@ paper's cluster 4). Details are in the full pipeline's README.
 
 - **Input MD5 differs:** the download is incomplete; download it again.
 - **Different package versions** (check `results/04_round2/sessionInfo.txt` against the reference's): run
-`scripts/00b_restore_from_snapshot.R` again from this folder, and make sure R starts in this folder so
-`.Rprofile` switches renv on.
+  `scripts/00b_restore_from_snapshot.R` again from this folder, and make sure R starts in this folder so
+  `.Rprofile` switches renv on.
 - **Only the tSNE correlation differs, clusters identical:** expected small floating-point differences.
 - **Out of memory:** close other programs; 16 GB RAM is recommended.
+- Please note anything that differs in your peer evaluation; it tells me how portable the pipeline is.
