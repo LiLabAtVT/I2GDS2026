@@ -1,0 +1,127 @@
+{
+  "model": "openai/gpt-oss-120b",
+  "usage": {
+    "input_tokens": 3076,
+    "output_tokens": 2407
+  },
+  "result": {
+    "nodes": [
+      {
+        "name": "ASV + compositional + bin-level null model",
+        "type": "Approach",
+        "description": "Selected approach using ASVs, compositional correction, and bin-level null model",
+        "evidence": "A. ASV + compositional + bin-level null model (selected)"
+      },
+      {
+        "name": "DADA2",
+        "type": "Tool",
+        "description": "Denoising tool producing ASVs",
+        "evidence": "DADA2 ASVs"
+      },
+      {
+        "name": "ANCOM-BC2",
+        "type": "Tool",
+        "description": "Differential abundance tool",
+        "evidence": "ANCOM-BC2 paired by plot"
+      },
+      {
+        "name": "PERMANOVA",
+        "type": "Tool",
+        "description": "Statistical test for community differences",
+        "evidence": "split-plot PERMANOVA"
+      },
+      {
+        "name": "iCAMP",
+        "type": "Tool",
+        "description": "Tool for estimating assembly processes per phylogenetic bin",
+        "evidence": "iCAMP (phylogenetic bins)"
+      },
+      {
+        "name": "paired by plot",
+        "type": "Parameter",
+        "description": "Analysis paired by plot",
+        "evidence": "ANCOM-BC2 paired by plot"
+      },
+      {
+        "name": "phylogenetic bins",
+        "type": "Parameter",
+        "description": "Analysis using phylogenetic bins",
+        "evidence": "iCAMP (phylogenetic bins)"
+      },
+      {
+        "name": "needs HPC",
+        "type": "Constraint",
+        "description": "Requires high-performance computing",
+        "evidence": "needs HPC (about one day per site)"
+      },
+      {
+        "name": "processes are inferred, not measured",
+        "type": "Constraint",
+        "description": "Processes are inferred, not measured",
+        "evidence": "Processes are inferred, not measured"
+      },
+      {
+        "name": "V3\u2013V4 limits species names",
+        "type": "Constraint",
+        "description": "V3\u2013V4 region limits species names",
+        "evidence": "V3\u2013V4 limits species names"
+      }
+    ],
+    "edges": [
+      {
+        "source": "ASV + compositional + bin-level null model",
+        "target": "DADA2",
+        "type": "USES",
+        "evidence": "DADA2 ASVs"
+      },
+      {
+        "source": "ASV + compositional + bin-level null model",
+        "target": "ANCOM-BC2",
+        "type": "USES",
+        "evidence": "ANCOM-BC2 paired by plot"
+      },
+      {
+        "source": "ASV + compositional + bin-level null model",
+        "target": "PERMANOVA",
+        "type": "USES",
+        "evidence": "split-plot PERMANOVA"
+      },
+      {
+        "source": "ASV + compositional + bin-level null model",
+        "target": "iCAMP",
+        "type": "USES",
+        "evidence": "iCAMP (phylogenetic bins)"
+      },
+      {
+        "source": "ANCOM-BC2",
+        "target": "paired by plot",
+        "type": "USES",
+        "evidence": "ANCOM-BC2 paired by plot"
+      },
+      {
+        "source": "iCAMP",
+        "target": "phylogenetic bins",
+        "type": "USES",
+        "evidence": "iCAMP (phylogenetic bins)"
+      },
+      {
+        "source": "ASV + compositional + bin-level null model",
+        "target": "needs HPC",
+        "type": "HAS_LIMITATION",
+        "evidence": "needs HPC (about one day per site)"
+      },
+      {
+        "source": "ASV + compositional + bin-level null model",
+        "target": "processes are inferred, not measured",
+        "type": "HAS_LIMITATION",
+        "evidence": "Processes are inferred, not measured"
+      },
+      {
+        "source": "ASV + compositional + bin-level null model",
+        "target": "V3\u2013V4 limits species names",
+        "type": "HAS_LIMITATION",
+        "evidence": "V3\u2013V4 limits species names"
+      }
+    ]
+  }
+}

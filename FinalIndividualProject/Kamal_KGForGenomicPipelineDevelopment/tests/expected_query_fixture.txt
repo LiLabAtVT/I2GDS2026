@@ -1,0 +1,18 @@
+TASK: time course differential expression for bulk RNA seq
+PIPELINE CONTEXT FROM KNOWLEDGE GRAPH (student plans, highlighted passages only)
+
+== Plan: Yuwen -- Bulk RNA seq, chestnut blight time course (Castanea mollissima, C. dentata, F1) (relevance score 90)
+Approach: Approach 2: Time-course analysis  (chosen over: Approach 1: Time-point-specific differential expression analysis)
+Pipeline steps (no order stated in the text):
+  1. time-course differential expression -- uses: DESeq2 [likelihood ratio test], maSigPro
+Alternatives: DESeq2 <-> maSigPro
+Limitations / constraints:
+  - limited replication (affects Approach 2: Time-course analysis)
+  - unevenly spaced sampling times (affects Approach 2: Time-course analysis)
+Evidence (verbatim from plan highlights):
+  - "investigate genotype-dependent temporal expression responses"
+  - "limited replication in some conditions"
+  - "DESeq2 likelihood ratio tests (LRT)"
+  - "the unevenly spaced sampling times"
+  - "Approach 2: Time-course analysis"
+  - "(LRT) and maSigPro"

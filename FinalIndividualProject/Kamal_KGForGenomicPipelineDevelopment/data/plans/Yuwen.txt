@@ -1,0 +1,78 @@
+1.Research question: How do the timing and magnitude of transcriptional responses to 
+chestnut blight infection differ among Chinese chestnut (Castanea mollissima, CH), 
+American chestnut (Castanea dentata, Am), and their F1 hybrid? 
+My project builds on Westbrook et al. (2026), which compared gene expression 
+responses between resistant Chinese chestnut and susceptible American chestnut and 
+identified several biological processes potentially associated with disease resistance. 
+Using RNA-seq data collected at multiple time points, I hope to identify candidate 
+resistance-associated genes and investigate whether defense-related responses occur 
+earlier or more strongly in CH than in Am. I also want to explore how the F1 hybrid 
+responds relative to its parents. 
+Reference paper: Westbrook, J. W., et al. (2026). Genomic approaches to accelerate 
+American chestnut restoration. Science, 391(6786). 
+https://doi.org/10.1126/science.adw3225 
+2. Description of Input Data 
+The input data consist of RNA-seq gene counts from CH, Am, and their F1 hybrid. 
+Samples were collected at five time points (6h, 24h, 4d, 11d, and 30d), with both 
+fungal-inoculated and uninoculated controls at each time point. Three biological 
+replicates were originally planned for each condition, giving 90 samples in total. After 
+quality control, 80 samples were retained for downstream analysis, with some 
+conditions having fewer replicates.  
+3. Comparison of Two Analytical Approaches 
+Approach 1: Time-point-specific differential expression analysis. This approach uses 
+DESeq2 to identify genes responding to infection at individual time points, followed by 
+Mfuzz clustering to group genes with similar response patterns. It is straightforward and 
+provides easily interpretable DEG lists. However, it does not directly test whether 
+infection-response patterns differ over time between genotypes. 
+Approach 2: Time-course analysis. This approach uses DESeq2 likelihood ratio tests 
+(LRT) and maSigPro to investigate genotype-dependent temporal expression 
+responses. It may reveal differences in response timing, magnitude, and duration, 
+providing additional insights into disease resistance mechanisms. However, the 
+unevenly spaced sampling times and limited replication in some conditions may affect 
+the reliability of temporal patterns. 
+4. Selected Approach and Justification 
+I selected Approach 2 as my main approach, using results from Approach 1 as 
+supporting evidence. 
+I have already completed much of the time-point-specific DEG analysis and Mfuzz 
+clustering. Therefore, I would like to extend my previous work rather than repeat similar 
+analyses. Time-course analysis allows me to investigate a more specific question: 
+whether resistant and susceptible chestnut genotypes differ in how quickly and strongly 
+they respond to infection. Including F1 may also provide insights into how parental 
+transcriptional response patterns are reflected in their hybrid. 
+5. Proposed Pipeline, Expected Outputs, and Validation 
+Proposed pipeline: 
+1. Data preparation: Review the existing count matrix, sample metadata, PCA 
+results, and biological replicate numbers. 
+2. Time-course analysis: Use DESeq2 LRT to test genotype × time × treatment 
+interactions, followed by maSigPro to explore temporal response patterns. 
+Focus on 6h–11d in the primary analysis and examine 30d separately because of 
+limited replication. 
+3. Response comparison: Calculate infection-induced log2 fold changes for CH, 
+Am, and F1 at each time point. Compare response magnitude and direction, 
+identify early or sustained patterns, and visualize gene expression trajectories. 
+4. F1 analysis: Compare F1 responses with both parents and classify genes as 
+showing CH-like, Am-like, intermediate, or transgressive response patterns. 
+5. Functional analysis: Perform functional annotation and GO/pathway 
+enrichment, focusing on processes such as lipid signaling, secondary 
+metabolism, cell wall strengthening, and plant defense. Integrate these results to 
+prioritize candidate genes. 
+Expected outputs: Lists of genes with significant genotype-dependent temporal 
+responses; expression heatmaps and trajectory plots; F1 response classifications; 
+functional enrichment results; and a prioritized candidate gene table. 
+Validation strategy: Compare results with previous DESeq2 analyses, evaluate 
+consistency between DESeq2 and maSigPro, examine replicate variation and outliers, 
+and perform sensitivity analyses for time points with limited replication. Multiple-testing 
+correction will be applied, and candidate genes will be compared with published 
+findings and available functional annotations. 
+6. Scientific References Supporting the Methods 
+• Love, M. I., Huber, W., & Anders, S. (2014). Moderated estimation of fold change 
+and dispersion for RNA-seq data with DESeq2. Genome Biology, 15, 550. 
+https://doi.org/10.1186/s13059-014-0550-8 
+• Nueda, M. J., Tarazona, S., & Conesa, A. (2014). Next maSigPro: Updating 
+maSigPro bioconductor package for RNA-seq time series. Bioinformatics, 30, 
+2598–2602. https://doi.org/10.1093/bioinformatics/btu333 
+• Conesa, A., Nueda, M. J., Ferrer, A., & Talón, M. (2006). maSigPro: A method to 
+identify significantly differential expression profiles in time-course microarray 
+experiments. Bioinformatics, 22, 1096–1102. 
+https://doi.org/10.1093/bioinformatics/btl056 
+ 

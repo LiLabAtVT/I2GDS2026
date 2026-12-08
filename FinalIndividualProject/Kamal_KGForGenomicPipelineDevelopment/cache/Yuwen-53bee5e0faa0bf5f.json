@@ -1,0 +1,67 @@
+{
+  "model": "openai/gpt-oss-120b",
+  "usage": {
+    "input_tokens": 2356,
+    "output_tokens": 1374
+  },
+  "result": {
+    "nodes": [
+      {
+        "name": "Approach 2",
+        "type": "Approach",
+        "description": "Time-course analysis using DESeq2 likelihood ratio tests (LRT) and maSigPro to investigate genotype-dependent temporal expression responses.",
+        "evidence": "Approach 2: Time-course analysis. This approach uses DESeq2 likelihood ratio tests (LRT) and maSigPro to investigate genotype-dependent temporal expression responses."
+      },
+      {
+        "name": "DESeq2",
+        "type": "Tool",
+        "description": "Differential expression analysis tool used with likelihood ratio tests (LRT).",
+        "evidence": "This approach uses DESeq2 likelihood ratio tests (LRT) and maSigPro"
+      },
+      {
+        "name": "maSigPro",
+        "type": "Tool",
+        "description": "Tool for investigating genotype-dependent temporal expression responses.",
+        "evidence": "This approach uses DESeq2 likelihood ratio tests (LRT) and maSigPro"
+      },
+      {
+        "name": "likelihood ratio tests (LRT)",
+        "type": "Parameter",
+        "description": "Statistical test mode for DESeq2.",
+        "evidence": "DESeq2 likelihood ratio tests (LRT)"
+      },
+      {
+        "name": "unevenly spaced sampling times and limited replication",
+        "type": "Constraint",
+        "description": "May affect the reliability of temporal patterns.",
+        "evidence": "the unevenly spaced sampling times and limited replication in some conditions may affect the reliability of temporal patterns."
+      }
+    ],
+    "edges": [
+      {
+        "source": "Approach 2",
+        "target": "DESeq2",
+        "type": "USES",
+        "evidence": "This approach uses DESeq2 likelihood ratio tests (LRT) and maSigPro"
+      },
+      {
+        "source": "Approach 2",
+        "target": "maSigPro",
+        "type": "USES",
+        "evidence": "This approach uses DESeq2 likelihood ratio tests (LRT) and maSigPro"
+      },
+      {
+        "source": "DESeq2",
+        "target": "likelihood ratio tests (LRT)",
+        "type": "USES",
+        "evidence": "DESeq2 likelihood ratio tests (LRT)"
+      },
+      {
+        "source": "Approach 2",
+        "target": "unevenly spaced sampling times and limited replication",
+        "type": "HAS_LIMITATION",
+        "evidence": "the unevenly spaced sampling times and limited replication in some conditions may affect the reliability of temporal patterns."
+      }
+    ]
+  }
+}

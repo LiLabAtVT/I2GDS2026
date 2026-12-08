@@ -1,0 +1,452 @@
+[
+  {
+    "plan": "Yuwen",
+    "title": "Bulk RNA seq, chestnut blight time course (Castanea mollissima, C. dentata, F1)",
+    "passage_id": "Yuwen-1",
+    "passage": "Approach 2: Time-course analysis. This approach uses DESeq2 likelihood ratio tests (LRT) and maSigPro to investigate genotype-dependent temporal expression responses. It may reveal differences in response timing, magnitude, and duration, providing additional insights into disease resistance mechanisms. However, the unevenly spaced sampling times and limited replication in some conditions may affect the reliability of temporal patterns.",
+    "model": "openai/gpt-oss-120b",
+    "usage": {
+      "input_tokens": 2356,
+      "output_tokens": 1374
+    },
+    "nodes": [
+      {
+        "name": "Approach 2",
+        "type": "Approach",
+        "description": "Time-course analysis using DESeq2 likelihood ratio tests (LRT) and maSigPro to investigate genotype-dependent temporal expression responses.",
+        "evidence": "Approach 2: Time-course analysis. This approach uses DESeq2 likelihood ratio tests (LRT) and maSigPro to investigate genotype-dependent temporal expression responses.",
+        "from_highlight": true
+      },
+      {
+        "name": "DESeq2",
+        "type": "Tool",
+        "description": "Differential expression analysis tool used with likelihood ratio tests (LRT).",
+        "evidence": "This approach uses DESeq2 likelihood ratio tests (LRT) and maSigPro",
+        "from_highlight": true
+      },
+      {
+        "name": "maSigPro",
+        "type": "Tool",
+        "description": "Tool for investigating genotype-dependent temporal expression responses.",
+        "evidence": "This approach uses DESeq2 likelihood ratio tests (LRT) and maSigPro",
+        "from_highlight": true
+      },
+      {
+        "name": "likelihood ratio tests (LRT)",
+        "type": "Parameter",
+        "description": "Statistical test mode for DESeq2.",
+        "evidence": "DESeq2 likelihood ratio tests (LRT)",
+        "from_highlight": true
+      },
+      {
+        "name": "unevenly spaced sampling times and limited replication",
+        "type": "Constraint",
+        "description": "May affect the reliability of temporal patterns.",
+        "evidence": "the unevenly spaced sampling times and limited replication in some conditions may affect the reliability of temporal patterns.",
+        "from_highlight": true
+      }
+    ],
+    "edges": [
+      {
+        "source": "Approach 2",
+        "target": "DESeq2",
+        "type": "USES",
+        "evidence": "This approach uses DESeq2 likelihood ratio tests (LRT) and maSigPro",
+        "from_highlight": true
+      },
+      {
+        "source": "Approach 2",
+        "target": "maSigPro",
+        "type": "USES",
+        "evidence": "This approach uses DESeq2 likelihood ratio tests (LRT) and maSigPro",
+        "from_highlight": true
+      },
+      {
+        "source": "DESeq2",
+        "target": "likelihood ratio tests (LRT)",
+        "type": "USES",
+        "evidence": "DESeq2 likelihood ratio tests (LRT)",
+        "from_highlight": true
+      },
+      {
+        "source": "Approach 2",
+        "target": "unevenly spaced sampling times and limited replication",
+        "type": "HAS_LIMITATION",
+        "evidence": "the unevenly spaced sampling times and limited replication in some conditions may affect the reliability of temporal patterns.",
+        "from_highlight": true
+      }
+    ],
+    "dropped": []
+  },
+  {
+    "plan": "Shuang",
+    "title": "16S full length PacBio, crabmeat shelf life",
+    "passage_id": "Shuang-1",
+    "passage": "Approach A \u2013 ASV-based: DADA2 (PacBio mode) + SILVA, downstream in R. Remove primers and orient reads, quality-filter, learn PacBio-specific error rates, infer exact amplicon sequence variants (ASVs), remove chimeras, assign taxonomy with the naive Bayesian classifier against SILVA, then analyze in phyloseq/vegan.",
+    "model": "openai/gpt-oss-120b",
+    "usage": {
+      "input_tokens": 3345,
+      "output_tokens": 6656
+    },
+    "nodes": [
+      {
+        "name": "Approach A",
+        "type": "Approach",
+        "description": "ASV-based pipeline using DADA2 and SILVA in R.",
+        "evidence": "Approach A \u2013 ASV-based: DADA2 (PacBio mode) + SILVA, downstream in R.",
+        "from_highlight": true
+      },
+      {
+        "name": "DADA2",
+        "type": "Tool",
+        "description": "Software for amplicon sequence processing.",
+        "evidence": "DADA2 (PacBio mode)",
+        "from_highlight": true
+      },
+      {
+        "name": "PacBio mode",
+        "type": "Parameter",
+        "description": "Parameter specifying PacBio-specific mode for DADA2.",
+        "evidence": "DADA2 (PacBio mode)",
+        "from_highlight": true
+      },
+      {
+        "name": "SILVA",
+        "type": "Database",
+        "description": "Reference database for taxonomy.",
+        "evidence": "DADA2 (PacBio mode) + SILVA",
+        "from_highlight": true
+      },
+      {
+        "name": "phyloseq",
+        "type": "Tool",
+        "description": "R package for microbiome data analysis.",
+        "evidence": "then analyze in phyloseq/vegan.",
+        "from_highlight": true
+      },
+      {
+        "name": "vegan",
+        "type": "Tool",
+        "description": "R package for ecological analysis.",
+        "evidence": "then analyze in phyloseq/vegan.",
+        "from_highlight": true
+      },
+      {
+        "name": "Remove primers and orient reads",
+        "type": "Step",
+        "description": "Step to remove primers and orient sequencing reads.",
+        "evidence": "Remove primers and orient reads, quality-filter, learn PacBio-specific error rates, infer exact amplicon sequence variants (ASVs), remove chimeras, assign taxonomy with the naive Bayesian classifier against SILVA, then analyze in phyloseq/vegan.",
+        "from_highlight": true
+      },
+      {
+        "name": "quality-filter",
+        "type": "Step",
+        "description": "Step to filter reads based on quality.",
+        "evidence": "Remove primers and orient reads, quality-filter, learn PacBio-specific error rates, infer exact amplicon sequence variants (ASVs), remove chimeras, assign taxonomy with the naive Bayesian classifier against SILVA, then analyze in phyloseq/vegan.",
+        "from_highlight": true
+      },
+      {
+        "name": "learn PacBio-specific error rates",
+        "type": "Step",
+        "description": "Step to learn error rates specific to PacBio data.",
+        "evidence": "Remove primers and orient reads, quality-filter, learn PacBio-specific error rates, infer exact amplicon sequence variants (ASVs), remove chimeras, assign taxonomy with the naive Bayesian classifier against SILVA, then analyze in phyloseq/vegan.",
+        "from_highlight": true
+      },
+      {
+        "name": "infer exact amplicon sequence variants (ASVs)",
+        "type": "Step",
+        "description": "Step to infer exact amplicon sequence variants.",
+        "evidence": "Remove primers and orient reads, quality-filter, learn PacBio-specific error rates, infer exact amplicon sequence variants (ASVs), remove chimeras, assign taxonomy with the naive Bayesian classifier against SILVA, then analyze in phyloseq/vegan.",
+        "from_highlight": true
+      },
+      {
+        "name": "remove chimeras",
+        "type": "Step",
+        "description": "Step to remove chimeric sequences.",
+        "evidence": "Remove primers and orient reads, quality-filter, learn PacBio-specific error rates, infer exact amplicon sequence variants (ASVs), remove chimeras, assign taxonomy with the naive Bayesian classifier against SILVA, then analyze in phyloseq/vegan.",
+        "from_highlight": true
+      },
+      {
+        "name": "assign taxonomy",
+        "type": "Step",
+        "description": "Step to assign taxonomy using a naive Bayesian classifier against SILVA.",
+        "evidence": "Remove primers and orient reads, quality-filter, learn PacBio-specific error rates, infer exact amplicon sequence variants (ASVs), remove chimeras, assign taxonomy with the naive Bayesian classifier against SILVA, then analyze in phyloseq/vegan.",
+        "from_highlight": true
+      },
+      {
+        "name": "reads",
+        "type": "DataFormat",
+        "description": "Raw sequencing reads.",
+        "evidence": "Remove primers and orient reads",
+        "from_highlight": true
+      },
+      {
+        "name": "ASVs",
+        "type": "DataFormat",
+        "description": "Amplicon sequence variants generated by inference step.",
+        "evidence": "infer exact amplicon sequence variants (ASVs)",
+        "from_highlight": true
+      }
+    ],
+    "edges": [
+      {
+        "source": "Approach A",
+        "target": "DADA2",
+        "type": "USES",
+        "evidence": "Approach A \u2013 ASV-based: DADA2 (PacBio mode) + SILVA, downstream in R.",
+        "from_highlight": true
+      },
+      {
+        "source": "Approach A",
+        "target": "SILVA",
+        "type": "USES",
+        "evidence": "Approach A \u2013 ASV-based: DADA2 (PacBio mode) + SILVA, downstream in R.",
+        "from_highlight": true
+      },
+      {
+        "source": "Approach A",
+        "target": "phyloseq",
+        "type": "USES",
+        "evidence": "then analyze in phyloseq/vegan.",
+        "from_highlight": true
+      },
+      {
+        "source": "Approach A",
+        "target": "vegan",
+        "type": "USES",
+        "evidence": "then analyze in phyloseq/vegan.",
+        "from_highlight": true
+      },
+      {
+        "source": "DADA2",
+        "target": "PacBio mode",
+        "type": "USES",
+        "evidence": "DADA2 (PacBio mode)",
+        "from_highlight": true
+      },
+      {
+        "source": "Remove primers and orient reads",
+        "target": "quality-filter",
+        "type": "PRECEDES",
+        "evidence": "Remove primers and orient reads, quality-filter, learn PacBio-specific error rates, infer exact amplicon sequence variants (ASVs), remove chimeras, assign taxonomy with the naive Bayesian classifier against SILVA, then analyze in phyloseq/vegan.",
+        "from_highlight": true
+      },
+      {
+        "source": "quality-filter",
+        "target": "learn PacBio-specific error rates",
+        "type": "PRECEDES",
+        "evidence": "Remove primers and orient reads, quality-filter, learn PacBio-specific error rates, infer exact amplicon sequence variants (ASVs), remove chimeras, assign taxonomy with the naive Bayesian classifier against SILVA, then analyze in phyloseq/vegan.",
+        "from_highlight": true
+      },
+      {
+        "source": "learn PacBio-specific error rates",
+        "target": "infer exact amplicon sequence variants (ASVs)",
+        "type": "PRECEDES",
+        "evidence": "Remove primers and orient reads, quality-filter, learn PacBio-specific error rates, infer exact amplicon sequence variants (ASVs), remove chimeras, assign taxonomy with the naive Bayesian classifier against SILVA, then analyze in phyloseq/vegan.",
+        "from_highlight": true
+      },
+      {
+        "source": "infer exact amplicon sequence variants (ASVs)",
+        "target": "remove chimeras",
+        "type": "PRECEDES",
+        "evidence": "Remove primers and orient reads, quality-filter, learn PacBio-specific error rates, infer exact amplicon sequence variants (ASVs), remove chimeras, assign taxonomy with the naive Bayesian classifier against SILVA, then analyze in phyloseq/vegan.",
+        "from_highlight": true
+      },
+      {
+        "source": "remove chimeras",
+        "target": "assign taxonomy",
+        "type": "PRECEDES",
+        "evidence": "Remove primers and orient reads, quality-filter, learn PacBio-specific error rates, infer exact amplicon sequence variants (ASVs), remove chimeras, assign taxonomy with the naive Bayesian classifier against SILVA, then analyze in phyloseq/vegan.",
+        "from_highlight": true
+      },
+      {
+        "source": "assign taxonomy",
+        "target": "SILVA",
+        "type": "USES",
+        "evidence": "assign taxonomy with the naive Bayesian classifier against SILVA",
+        "from_highlight": true
+      },
+      {
+        "source": "infer exact amplicon sequence variants (ASVs)",
+        "target": "ASVs",
+        "type": "PRODUCES",
+        "evidence": "infer exact amplicon sequence variants (ASVs)",
+        "from_highlight": true
+      },
+      {
+        "source": "Remove primers and orient reads",
+        "target": "reads",
+        "type": "REQUIRES_INPUT",
+        "evidence": "Remove primers and orient reads",
+        "from_highlight": true
+      }
+    ],
+    "dropped": [
+      {
+        "kind": "edge",
+        "source": "assign taxonomy",
+        "target": "phyloseq",
+        "type": "PRECEDES",
+        "evidence": "then analyze in phyloseq/vegan.",
+        "reason": "PRECEDES not allowed from Step to Tool"
+      },
+      {
+        "kind": "edge",
+        "source": "assign taxonomy",
+        "target": "vegan",
+        "type": "PRECEDES",
+        "evidence": "then analyze in phyloseq/vegan.",
+        "reason": "PRECEDES not allowed from Step to Tool"
+      }
+    ]
+  },
+  {
+    "plan": "Orlando",
+    "title": "16S Illumina V3V4, soybean rhizosphere community assembly",
+    "passage_id": "Orlando-1",
+    "passage": "A. ASV + compositional + bin-level null model (selected)\nDADA2 ASVs; ANCOM-BC2 paired by plot; split-plot PERMANOVA; iCAMP (phylogenetic bins)\nExact variants let us follow individual Pseudomonas winners per plot; processes estimated per lineage\nHeavy: ~1,000 null communities per bin per plot pair; needs HPC (about one day per site)\nProcess shares per site, compartment and lineage; compositionally corrected enrichment\nProcesses are inferred, not measured; V3\u2013V4 limits species names",
+    "model": "openai/gpt-oss-120b",
+    "usage": {
+      "input_tokens": 3076,
+      "output_tokens": 2407
+    },
+    "nodes": [
+      {
+        "name": "ASV + compositional + bin-level null model",
+        "type": "Approach",
+        "description": "Selected approach using ASVs, compositional correction, and bin-level null model",
+        "evidence": "A. ASV + compositional + bin-level null model (selected)",
+        "from_highlight": true
+      },
+      {
+        "name": "DADA2",
+        "type": "Tool",
+        "description": "Denoising tool producing ASVs",
+        "evidence": "DADA2 ASVs",
+        "from_highlight": true
+      },
+      {
+        "name": "ANCOM-BC2",
+        "type": "Tool",
+        "description": "Differential abundance tool",
+        "evidence": "ANCOM-BC2 paired by plot",
+        "from_highlight": true
+      },
+      {
+        "name": "PERMANOVA",
+        "type": "Tool",
+        "description": "Statistical test for community differences",
+        "evidence": "split-plot PERMANOVA",
+        "from_highlight": true
+      },
+      {
+        "name": "iCAMP",
+        "type": "Tool",
+        "description": "Tool for estimating assembly processes per phylogenetic bin",
+        "evidence": "iCAMP (phylogenetic bins)",
+        "from_highlight": true
+      },
+      {
+        "name": "paired by plot",
+        "type": "Parameter",
+        "description": "Analysis paired by plot",
+        "evidence": "ANCOM-BC2 paired by plot",
+        "from_highlight": true
+      },
+      {
+        "name": "phylogenetic bins",
+        "type": "Parameter",
+        "description": "Analysis using phylogenetic bins",
+        "evidence": "iCAMP (phylogenetic bins)",
+        "from_highlight": true
+      },
+      {
+        "name": "needs HPC",
+        "type": "Constraint",
+        "description": "Requires high-performance computing",
+        "evidence": "needs HPC (about one day per site)",
+        "from_highlight": true
+      },
+      {
+        "name": "processes are inferred, not measured",
+        "type": "Constraint",
+        "description": "Processes are inferred, not measured",
+        "evidence": "Processes are inferred, not measured",
+        "from_highlight": true
+      },
+      {
+        "name": "V3\u2013V4 limits species names",
+        "type": "Constraint",
+        "description": "V3\u2013V4 region limits species names",
+        "evidence": "V3\u2013V4 limits species names",
+        "from_highlight": true
+      }
+    ],
+    "edges": [
+      {
+        "source": "ASV + compositional + bin-level null model",
+        "target": "DADA2",
+        "type": "USES",
+        "evidence": "DADA2 ASVs",
+        "from_highlight": true
+      },
+      {
+        "source": "ASV + compositional + bin-level null model",
+        "target": "ANCOM-BC2",
+        "type": "USES",
+        "evidence": "ANCOM-BC2 paired by plot",
+        "from_highlight": true
+      },
+      {
+        "source": "ASV + compositional + bin-level null model",
+        "target": "PERMANOVA",
+        "type": "USES",
+        "evidence": "split-plot PERMANOVA",
+        "from_highlight": true
+      },
+      {
+        "source": "ASV + compositional + bin-level null model",
+        "target": "iCAMP",
+        "type": "USES",
+        "evidence": "iCAMP (phylogenetic bins)",
+        "from_highlight": true
+      },
+      {
+        "source": "ANCOM-BC2",
+        "target": "paired by plot",
+        "type": "USES",
+        "evidence": "ANCOM-BC2 paired by plot",
+        "from_highlight": true
+      },
+      {
+        "source": "iCAMP",
+        "target": "phylogenetic bins",
+        "type": "USES",
+        "evidence": "iCAMP (phylogenetic bins)",
+        "from_highlight": true
+      },
+      {
+        "source": "ASV + compositional + bin-level null model",
+        "target": "needs HPC",
+        "type": "HAS_LIMITATION",
+        "evidence": "needs HPC (about one day per site)",
+        "from_highlight": true
+      },
+      {
+        "source": "ASV + compositional + bin-level null model",
+        "target": "processes are inferred, not measured",
+        "type": "HAS_LIMITATION",
+        "evidence": "Processes are inferred, not measured",
+        "from_highlight": true
+      },
+      {
+        "source": "ASV + compositional + bin-level null model",
+        "target": "V3\u2013V4 limits species names",
+        "type": "HAS_LIMITATION",
+        "evidence": "V3\u2013V4 limits species names",
+        "from_highlight": true
+      }
+    ],
+    "dropped": []
+  }
+]

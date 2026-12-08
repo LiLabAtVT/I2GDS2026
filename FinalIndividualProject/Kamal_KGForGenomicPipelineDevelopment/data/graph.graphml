@@ -1,0 +1,338 @@
+<?xml version='1.0' encoding='utf-8'?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://graphml.graphdrawing.org/xmlns http://graphml.graphdrawing.org/xmlns/1.0/graphml.xsd"><key id="d8" for="edge" attr.name="plans" attr.type="string"/>
+<key id="d7" for="edge" attr.name="provenance" attr.type="string"/>
+<key id="d6" for="edge" attr.name="type" attr.type="string"/>
+<key id="d5" for="node" attr.name="plans" attr.type="string"/>
+<key id="d4" for="node" attr.name="provenance" attr.type="string"/>
+<key id="d3" for="node" attr.name="description" attr.type="string"/>
+<key id="d2" for="node" attr.name="type" attr.type="string"/>
+<key id="d1" for="node" attr.name="name" attr.type="string"/>
+<key id="d0" for="graph" attr.name="plans" attr.type="string"/>
+<graph edgedefault="directed"><data key="d0">{"Yuwen": "Bulk RNA seq, chestnut blight time course (Castanea mollissima, C. dentata, F1)", "Shuang": "16S full length PacBio, crabmeat shelf life", "Orlando": "16S Illumina V3V4, soybean rhizosphere community assembly"}</data>
+<node id="Approach:approach2">
+  <data key="d1">Approach 2</data>
+  <data key="d2">Approach</data>
+  <data key="d3">Time-course analysis using DESeq2 likelihood ratio tests (LRT) and maSigPro to investigate genotype-dependent temporal expression responses.</data>
+  <data key="d4">[{"plan": "Yuwen", "passage_id": "Yuwen-1", "source_text": "Approach 2: Time-course analysis. This approach uses DESeq2 likelihood ratio tests (LRT) and maSigPro to investigate genotype-dependent temporal expression responses.", "from_highlight": true}]</data>
+  <data key="d5">Yuwen</data>
+</node>
+<node id="Tool:deseq2">
+  <data key="d1">DESeq2</data>
+  <data key="d2">Tool</data>
+  <data key="d3">Differential expression analysis tool used with likelihood ratio tests (LRT).</data>
+  <data key="d4">[{"plan": "Yuwen", "passage_id": "Yuwen-1", "source_text": "This approach uses DESeq2 likelihood ratio tests (LRT) and maSigPro", "from_highlight": true}]</data>
+  <data key="d5">Yuwen</data>
+</node>
+<node id="Tool:masigpro">
+  <data key="d1">maSigPro</data>
+  <data key="d2">Tool</data>
+  <data key="d3">Tool for investigating genotype-dependent temporal expression responses.</data>
+  <data key="d4">[{"plan": "Yuwen", "passage_id": "Yuwen-1", "source_text": "This approach uses DESeq2 likelihood ratio tests (LRT) and maSigPro", "from_highlight": true}]</data>
+  <data key="d5">Yuwen</data>
+</node>
+<node id="Parameter:likelihoodratiotestslrt">
+  <data key="d1">likelihood ratio tests (LRT)</data>
+  <data key="d2">Parameter</data>
+  <data key="d3">Statistical test mode for DESeq2.</data>
+  <data key="d4">[{"plan": "Yuwen", "passage_id": "Yuwen-1", "source_text": "DESeq2 likelihood ratio tests (LRT)", "from_highlight": true}]</data>
+  <data key="d5">Yuwen</data>
+</node>
+<node id="Constraint:unevenlyspacedsamplingtimesandlimitedreplication">
+  <data key="d1">unevenly spaced sampling times and limited replication</data>
+  <data key="d2">Constraint</data>
+  <data key="d3">May affect the reliability of temporal patterns.</data>
+  <data key="d4">[{"plan": "Yuwen", "passage_id": "Yuwen-1", "source_text": "the unevenly spaced sampling times and limited replication in some conditions may affect the reliability of temporal patterns.", "from_highlight": true}]</data>
+  <data key="d5">Yuwen</data>
+</node>
+<node id="Approach:approacha">
+  <data key="d1">Approach A</data>
+  <data key="d2">Approach</data>
+  <data key="d3">ASV-based pipeline using DADA2 and SILVA in R.</data>
+  <data key="d4">[{"plan": "Shuang", "passage_id": "Shuang-1", "source_text": "Approach A \u2013 ASV-based: DADA2 (PacBio mode) + SILVA, downstream in R.", "from_highlight": true}]</data>
+  <data key="d5">Shuang</data>
+</node>
+<node id="Tool:dada2">
+  <data key="d1">DADA2</data>
+  <data key="d2">Tool</data>
+  <data key="d3">Software for amplicon sequence processing.</data>
+  <data key="d4">[{"plan": "Shuang", "passage_id": "Shuang-1", "source_text": "DADA2 (PacBio mode)", "from_highlight": true}, {"plan": "Orlando", "passage_id": "Orlando-1", "source_text": "DADA2 ASVs", "from_highlight": true}]</data>
+  <data key="d5">Orlando,Shuang</data>
+</node>
+<node id="Parameter:pacbiomode">
+  <data key="d1">PacBio mode</data>
+  <data key="d2">Parameter</data>
+  <data key="d3">Parameter specifying PacBio-specific mode for DADA2.</data>
+  <data key="d4">[{"plan": "Shuang", "passage_id": "Shuang-1", "source_text": "DADA2 (PacBio mode)", "from_highlight": true}]</data>
+  <data key="d5">Shuang</data>
+</node>
+<node id="Database:silva">
+  <data key="d1">SILVA</data>
+  <data key="d2">Database</data>
+  <data key="d3">Reference database for taxonomy.</data>
+  <data key="d4">[{"plan": "Shuang", "passage_id": "Shuang-1", "source_text": "DADA2 (PacBio mode) + SILVA", "from_highlight": true}]</data>
+  <data key="d5">Shuang</data>
+</node>
+<node id="Tool:phyloseq">
+  <data key="d1">phyloseq</data>
+  <data key="d2">Tool</data>
+  <data key="d3">R package for microbiome data analysis.</data>
+  <data key="d4">[{"plan": "Shuang", "passage_id": "Shuang-1", "source_text": "then analyze in phyloseq/vegan.", "from_highlight": true}]</data>
+  <data key="d5">Shuang</data>
+</node>
+<node id="Tool:vegan">
+  <data key="d1">vegan</data>
+  <data key="d2">Tool</data>
+  <data key="d3">R package for ecological analysis.</data>
+  <data key="d4">[{"plan": "Shuang", "passage_id": "Shuang-1", "source_text": "then analyze in phyloseq/vegan.", "from_highlight": true}]</data>
+  <data key="d5">Shuang</data>
+</node>
+<node id="Step:removeprimersandorientreads">
+  <data key="d1">Remove primers and orient reads</data>
+  <data key="d2">Step</data>
+  <data key="d3">Step to remove primers and orient sequencing reads.</data>
+  <data key="d4">[{"plan": "Shuang", "passage_id": "Shuang-1", "source_text": "Remove primers and orient reads, quality-filter, learn PacBio-specific error rates, infer exact amplicon sequence variants (ASVs), remove chimeras, assign taxonomy with the naive Bayesian classifier against SILVA, then analyze in phyloseq/vegan.", "from_highlight": true}]</data>
+  <data key="d5">Shuang</data>
+</node>
+<node id="Step:qualityfilter">
+  <data key="d1">quality-filter</data>
+  <data key="d2">Step</data>
+  <data key="d3">Step to filter reads based on quality.</data>
+  <data key="d4">[{"plan": "Shuang", "passage_id": "Shuang-1", "source_text": "Remove primers and orient reads, quality-filter, learn PacBio-specific error rates, infer exact amplicon sequence variants (ASVs), remove chimeras, assign taxonomy with the naive Bayesian classifier against SILVA, then analyze in phyloseq/vegan.", "from_highlight": true}]</data>
+  <data key="d5">Shuang</data>
+</node>
+<node id="Step:learnpacbiospecificerrorrates">
+  <data key="d1">learn PacBio-specific error rates</data>
+  <data key="d2">Step</data>
+  <data key="d3">Step to learn error rates specific to PacBio data.</data>
+  <data key="d4">[{"plan": "Shuang", "passage_id": "Shuang-1", "source_text": "Remove primers and orient reads, quality-filter, learn PacBio-specific error rates, infer exact amplicon sequence variants (ASVs), remove chimeras, assign taxonomy with the naive Bayesian classifier against SILVA, then analyze in phyloseq/vegan.", "from_highlight": true}]</data>
+  <data key="d5">Shuang</data>
+</node>
+<node id="Step:inferexactampliconsequencevariantsasvs">
+  <data key="d1">infer exact amplicon sequence variants (ASVs)</data>
+  <data key="d2">Step</data>
+  <data key="d3">Step to infer exact amplicon sequence variants.</data>
+  <data key="d4">[{"plan": "Shuang", "passage_id": "Shuang-1", "source_text": "Remove primers and orient reads, quality-filter, learn PacBio-specific error rates, infer exact amplicon sequence variants (ASVs), remove chimeras, assign taxonomy with the naive Bayesian classifier against SILVA, then analyze in phyloseq/vegan.", "from_highlight": true}]</data>
+  <data key="d5">Shuang</data>
+</node>
+<node id="Step:removechimeras">
+  <data key="d1">remove chimeras</data>
+  <data key="d2">Step</data>
+  <data key="d3">Step to remove chimeric sequences.</data>
+  <data key="d4">[{"plan": "Shuang", "passage_id": "Shuang-1", "source_text": "Remove primers and orient reads, quality-filter, learn PacBio-specific error rates, infer exact amplicon sequence variants (ASVs), remove chimeras, assign taxonomy with the naive Bayesian classifier against SILVA, then analyze in phyloseq/vegan.", "from_highlight": true}]</data>
+  <data key="d5">Shuang</data>
+</node>
+<node id="Step:assigntaxonomy">
+  <data key="d1">assign taxonomy</data>
+  <data key="d2">Step</data>
+  <data key="d3">Step to assign taxonomy using a naive Bayesian classifier against SILVA.</data>
+  <data key="d4">[{"plan": "Shuang", "passage_id": "Shuang-1", "source_text": "Remove primers and orient reads, quality-filter, learn PacBio-specific error rates, infer exact amplicon sequence variants (ASVs), remove chimeras, assign taxonomy with the naive Bayesian classifier against SILVA, then analyze in phyloseq/vegan.", "from_highlight": true}]</data>
+  <data key="d5">Shuang</data>
+</node>
+<node id="DataFormat:reads">
+  <data key="d1">reads</data>
+  <data key="d2">DataFormat</data>
+  <data key="d3">Raw sequencing reads.</data>
+  <data key="d4">[{"plan": "Shuang", "passage_id": "Shuang-1", "source_text": "Remove primers and orient reads", "from_highlight": true}]</data>
+  <data key="d5">Shuang</data>
+</node>
+<node id="DataFormat:asvs">
+  <data key="d1">ASVs</data>
+  <data key="d2">DataFormat</data>
+  <data key="d3">Amplicon sequence variants generated by inference step.</data>
+  <data key="d4">[{"plan": "Shuang", "passage_id": "Shuang-1", "source_text": "infer exact amplicon sequence variants (ASVs)", "from_highlight": true}]</data>
+  <data key="d5">Shuang</data>
+</node>
+<node id="Approach:asvcompositionalbinlevelnullmodel">
+  <data key="d1">ASV + compositional + bin-level null model</data>
+  <data key="d2">Approach</data>
+  <data key="d3">Selected approach using ASVs, compositional correction, and bin-level null model</data>
+  <data key="d4">[{"plan": "Orlando", "passage_id": "Orlando-1", "source_text": "A. ASV + compositional + bin-level null model (selected)", "from_highlight": true}]</data>
+  <data key="d5">Orlando</data>
+</node>
+<node id="Tool:ancombc2">
+  <data key="d1">ANCOM-BC2</data>
+  <data key="d2">Tool</data>
+  <data key="d3">Differential abundance tool</data>
+  <data key="d4">[{"plan": "Orlando", "passage_id": "Orlando-1", "source_text": "ANCOM-BC2 paired by plot", "from_highlight": true}]</data>
+  <data key="d5">Orlando</data>
+</node>
+<node id="Tool:permanova">
+  <data key="d1">PERMANOVA</data>
+  <data key="d2">Tool</data>
+  <data key="d3">Statistical test for community differences</data>
+  <data key="d4">[{"plan": "Orlando", "passage_id": "Orlando-1", "source_text": "split-plot PERMANOVA", "from_highlight": true}]</data>
+  <data key="d5">Orlando</data>
+</node>
+<node id="Tool:icamp">
+  <data key="d1">iCAMP</data>
+  <data key="d2">Tool</data>
+  <data key="d3">Tool for estimating assembly processes per phylogenetic bin</data>
+  <data key="d4">[{"plan": "Orlando", "passage_id": "Orlando-1", "source_text": "iCAMP (phylogenetic bins)", "from_highlight": true}]</data>
+  <data key="d5">Orlando</data>
+</node>
+<node id="Parameter:pairedbyplot">
+  <data key="d1">paired by plot</data>
+  <data key="d2">Parameter</data>
+  <data key="d3">Analysis paired by plot</data>
+  <data key="d4">[{"plan": "Orlando", "passage_id": "Orlando-1", "source_text": "ANCOM-BC2 paired by plot", "from_highlight": true}]</data>
+  <data key="d5">Orlando</data>
+</node>
+<node id="Parameter:phylogeneticbins">
+  <data key="d1">phylogenetic bins</data>
+  <data key="d2">Parameter</data>
+  <data key="d3">Analysis using phylogenetic bins</data>
+  <data key="d4">[{"plan": "Orlando", "passage_id": "Orlando-1", "source_text": "iCAMP (phylogenetic bins)", "from_highlight": true}]</data>
+  <data key="d5">Orlando</data>
+</node>
+<node id="Constraint:needshpc">
+  <data key="d1">needs HPC</data>
+  <data key="d2">Constraint</data>
+  <data key="d3">Requires high-performance computing</data>
+  <data key="d4">[{"plan": "Orlando", "passage_id": "Orlando-1", "source_text": "needs HPC (about one day per site)", "from_highlight": true}]</data>
+  <data key="d5">Orlando</data>
+</node>
+<node id="Constraint:processesareinferrednotmeasured">
+  <data key="d1">processes are inferred, not measured</data>
+  <data key="d2">Constraint</data>
+  <data key="d3">Processes are inferred, not measured</data>
+  <data key="d4">[{"plan": "Orlando", "passage_id": "Orlando-1", "source_text": "Processes are inferred, not measured", "from_highlight": true}]</data>
+  <data key="d5">Orlando</data>
+</node>
+<node id="Constraint:v3v4limitsspeciesnames">
+  <data key="d1">V3–V4 limits species names</data>
+  <data key="d2">Constraint</data>
+  <data key="d3">V3–V4 region limits species names</data>
+  <data key="d4">[{"plan": "Orlando", "passage_id": "Orlando-1", "source_text": "V3\u2013V4 limits species names", "from_highlight": true}]</data>
+  <data key="d5">Orlando</data>
+</node>
+<edge source="Approach:approach2" target="Tool:deseq2" id="USES">
+  <data key="d6">USES</data>
+  <data key="d7">[{"plan": "Yuwen", "passage_id": "Yuwen-1", "source_text": "This approach uses DESeq2 likelihood ratio tests (LRT) and maSigPro", "from_highlight": true}]</data>
+  <data key="d8">Yuwen</data>
+</edge>
+<edge source="Approach:approach2" target="Tool:masigpro" id="USES">
+  <data key="d6">USES</data>
+  <data key="d7">[{"plan": "Yuwen", "passage_id": "Yuwen-1", "source_text": "This approach uses DESeq2 likelihood ratio tests (LRT) and maSigPro", "from_highlight": true}]</data>
+  <data key="d8">Yuwen</data>
+</edge>
+<edge source="Approach:approach2" target="Constraint:unevenlyspacedsamplingtimesandlimitedreplication" id="HAS_LIMITATION">
+  <data key="d6">HAS_LIMITATION</data>
+  <data key="d7">[{"plan": "Yuwen", "passage_id": "Yuwen-1", "source_text": "the unevenly spaced sampling times and limited replication in some conditions may affect the reliability of temporal patterns.", "from_highlight": true}]</data>
+  <data key="d8">Yuwen</data>
+</edge>
+<edge source="Tool:deseq2" target="Parameter:likelihoodratiotestslrt" id="USES">
+  <data key="d6">USES</data>
+  <data key="d7">[{"plan": "Yuwen", "passage_id": "Yuwen-1", "source_text": "DESeq2 likelihood ratio tests (LRT)", "from_highlight": true}]</data>
+  <data key="d8">Yuwen</data>
+</edge>
+<edge source="Approach:approacha" target="Tool:dada2" id="USES">
+  <data key="d6">USES</data>
+  <data key="d7">[{"plan": "Shuang", "passage_id": "Shuang-1", "source_text": "Approach A \u2013 ASV-based: DADA2 (PacBio mode) + SILVA, downstream in R.", "from_highlight": true}]</data>
+  <data key="d8">Shuang</data>
+</edge>
+<edge source="Approach:approacha" target="Database:silva" id="USES">
+  <data key="d6">USES</data>
+  <data key="d7">[{"plan": "Shuang", "passage_id": "Shuang-1", "source_text": "Approach A \u2013 ASV-based: DADA2 (PacBio mode) + SILVA, downstream in R.", "from_highlight": true}]</data>
+  <data key="d8">Shuang</data>
+</edge>
+<edge source="Approach:approacha" target="Tool:phyloseq" id="USES">
+  <data key="d6">USES</data>
+  <data key="d7">[{"plan": "Shuang", "passage_id": "Shuang-1", "source_text": "then analyze in phyloseq/vegan.", "from_highlight": true}]</data>
+  <data key="d8">Shuang</data>
+</edge>
+<edge source="Approach:approacha" target="Tool:vegan" id="USES">
+  <data key="d6">USES</data>
+  <data key="d7">[{"plan": "Shuang", "passage_id": "Shuang-1", "source_text": "then analyze in phyloseq/vegan.", "from_highlight": true}]</data>
+  <data key="d8">Shuang</data>
+</edge>
+<edge source="Tool:dada2" target="Parameter:pacbiomode" id="USES">
+  <data key="d6">USES</data>
+  <data key="d7">[{"plan": "Shuang", "passage_id": "Shuang-1", "source_text": "DADA2 (PacBio mode)", "from_highlight": true}]</data>
+  <data key="d8">Shuang</data>
+</edge>
+<edge source="Step:removeprimersandorientreads" target="Step:qualityfilter" id="PRECEDES">
+  <data key="d6">PRECEDES</data>
+  <data key="d7">[{"plan": "Shuang", "passage_id": "Shuang-1", "source_text": "Remove primers and orient reads, quality-filter, learn PacBio-specific error rates, infer exact amplicon sequence variants (ASVs), remove chimeras, assign taxonomy with the naive Bayesian classifier against SILVA, then analyze in phyloseq/vegan.", "from_highlight": true}]</data>
+  <data key="d8">Shuang</data>
+</edge>
+<edge source="Step:removeprimersandorientreads" target="DataFormat:reads" id="REQUIRES_INPUT">
+  <data key="d6">REQUIRES_INPUT</data>
+  <data key="d7">[{"plan": "Shuang", "passage_id": "Shuang-1", "source_text": "Remove primers and orient reads", "from_highlight": true}]</data>
+  <data key="d8">Shuang</data>
+</edge>
+<edge source="Step:qualityfilter" target="Step:learnpacbiospecificerrorrates" id="PRECEDES">
+  <data key="d6">PRECEDES</data>
+  <data key="d7">[{"plan": "Shuang", "passage_id": "Shuang-1", "source_text": "Remove primers and orient reads, quality-filter, learn PacBio-specific error rates, infer exact amplicon sequence variants (ASVs), remove chimeras, assign taxonomy with the naive Bayesian classifier against SILVA, then analyze in phyloseq/vegan.", "from_highlight": true}]</data>
+  <data key="d8">Shuang</data>
+</edge>
+<edge source="Step:learnpacbiospecificerrorrates" target="Step:inferexactampliconsequencevariantsasvs" id="PRECEDES">
+  <data key="d6">PRECEDES</data>
+  <data key="d7">[{"plan": "Shuang", "passage_id": "Shuang-1", "source_text": "Remove primers and orient reads, quality-filter, learn PacBio-specific error rates, infer exact amplicon sequence variants (ASVs), remove chimeras, assign taxonomy with the naive Bayesian classifier against SILVA, then analyze in phyloseq/vegan.", "from_highlight": true}]</data>
+  <data key="d8">Shuang</data>
+</edge>
+<edge source="Step:inferexactampliconsequencevariantsasvs" target="Step:removechimeras" id="PRECEDES">
+  <data key="d6">PRECEDES</data>
+  <data key="d7">[{"plan": "Shuang", "passage_id": "Shuang-1", "source_text": "Remove primers and orient reads, quality-filter, learn PacBio-specific error rates, infer exact amplicon sequence variants (ASVs), remove chimeras, assign taxonomy with the naive Bayesian classifier against SILVA, then analyze in phyloseq/vegan.", "from_highlight": true}]</data>
+  <data key="d8">Shuang</data>
+</edge>
+<edge source="Step:inferexactampliconsequencevariantsasvs" target="DataFormat:asvs" id="PRODUCES">
+  <data key="d6">PRODUCES</data>
+  <data key="d7">[{"plan": "Shuang", "passage_id": "Shuang-1", "source_text": "infer exact amplicon sequence variants (ASVs)", "from_highlight": true}]</data>
+  <data key="d8">Shuang</data>
+</edge>
+<edge source="Step:removechimeras" target="Step:assigntaxonomy" id="PRECEDES">
+  <data key="d6">PRECEDES</data>
+  <data key="d7">[{"plan": "Shuang", "passage_id": "Shuang-1", "source_text": "Remove primers and orient reads, quality-filter, learn PacBio-specific error rates, infer exact amplicon sequence variants (ASVs), remove chimeras, assign taxonomy with the naive Bayesian classifier against SILVA, then analyze in phyloseq/vegan.", "from_highlight": true}]</data>
+  <data key="d8">Shuang</data>
+</edge>
+<edge source="Step:assigntaxonomy" target="Database:silva" id="USES">
+  <data key="d6">USES</data>
+  <data key="d7">[{"plan": "Shuang", "passage_id": "Shuang-1", "source_text": "assign taxonomy with the naive Bayesian classifier against SILVA", "from_highlight": true}]</data>
+  <data key="d8">Shuang</data>
+</edge>
+<edge source="Approach:asvcompositionalbinlevelnullmodel" target="Tool:dada2" id="USES">
+  <data key="d6">USES</data>
+  <data key="d7">[{"plan": "Orlando", "passage_id": "Orlando-1", "source_text": "DADA2 ASVs", "from_highlight": true}]</data>
+  <data key="d8">Orlando</data>
+</edge>
+<edge source="Approach:asvcompositionalbinlevelnullmodel" target="Tool:ancombc2" id="USES">
+  <data key="d6">USES</data>
+  <data key="d7">[{"plan": "Orlando", "passage_id": "Orlando-1", "source_text": "ANCOM-BC2 paired by plot", "from_highlight": true}]</data>
+  <data key="d8">Orlando</data>
+</edge>
+<edge source="Approach:asvcompositionalbinlevelnullmodel" target="Tool:permanova" id="USES">
+  <data key="d6">USES</data>
+  <data key="d7">[{"plan": "Orlando", "passage_id": "Orlando-1", "source_text": "split-plot PERMANOVA", "from_highlight": true}]</data>
+  <data key="d8">Orlando</data>
+</edge>
+<edge source="Approach:asvcompositionalbinlevelnullmodel" target="Tool:icamp" id="USES">
+  <data key="d6">USES</data>
+  <data key="d7">[{"plan": "Orlando", "passage_id": "Orlando-1", "source_text": "iCAMP (phylogenetic bins)", "from_highlight": true}]</data>
+  <data key="d8">Orlando</data>
+</edge>
+<edge source="Approach:asvcompositionalbinlevelnullmodel" target="Constraint:needshpc" id="HAS_LIMITATION">
+  <data key="d6">HAS_LIMITATION</data>
+  <data key="d7">[{"plan": "Orlando", "passage_id": "Orlando-1", "source_text": "needs HPC (about one day per site)", "from_highlight": true}]</data>
+  <data key="d8">Orlando</data>
+</edge>
+<edge source="Approach:asvcompositionalbinlevelnullmodel" target="Constraint:processesareinferrednotmeasured" id="HAS_LIMITATION">
+  <data key="d6">HAS_LIMITATION</data>
+  <data key="d7">[{"plan": "Orlando", "passage_id": "Orlando-1", "source_text": "Processes are inferred, not measured", "from_highlight": true}]</data>
+  <data key="d8">Orlando</data>
+</edge>
+<edge source="Approach:asvcompositionalbinlevelnullmodel" target="Constraint:v3v4limitsspeciesnames" id="HAS_LIMITATION">
+  <data key="d6">HAS_LIMITATION</data>
+  <data key="d7">[{"plan": "Orlando", "passage_id": "Orlando-1", "source_text": "V3\u2013V4 limits species names", "from_highlight": true}]</data>
+  <data key="d8">Orlando</data>
+</edge>
+<edge source="Tool:ancombc2" target="Parameter:pairedbyplot" id="USES">
+  <data key="d6">USES</data>
+  <data key="d7">[{"plan": "Orlando", "passage_id": "Orlando-1", "source_text": "ANCOM-BC2 paired by plot", "from_highlight": true}]</data>
+  <data key="d8">Orlando</data>
+</edge>
+<edge source="Tool:icamp" target="Parameter:phylogeneticbins" id="USES">
+  <data key="d6">USES</data>
+  <data key="d7">[{"plan": "Orlando", "passage_id": "Orlando-1", "source_text": "iCAMP (phylogenetic bins)", "from_highlight": true}]</data>
+  <data key="d8">Orlando</data>
+</edge>
+</graph></graphml>

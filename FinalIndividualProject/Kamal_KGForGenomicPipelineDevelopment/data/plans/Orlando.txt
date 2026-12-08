@@ -1,0 +1,48 @@
+Pipeline plan: assembly of soybean rhizosphere bacterial communities at two field sites
+Orlando Chen · School of Plant and Environmental Sciences, Virginia Tech · November 2026
+1. Research question and reference paper
+Research question. How does the soybean rhizosphere bacterial community differ from bulk soil across two Virginia field sites and six genotypes, and what is the relative importance of selection, dispersal and ecological drift in assembling it?
+Reference paper. Mendes LW et al. (2014) Taxonomical and functional microbial community selection in soybean rhizosphere. ISME J 8:1577–1587, https://doi.org/10.1038/ismej.2014.17. It showed that the soybean rhizosphere is a niche-selected subset of the bulk-soil community at one site. We test whether this holds across two soils and six genotypes, and quantify how much selection, dispersal and drift contribute.
+2. Input data
+Sequences: 121 paired-end Illumina FASTQ files (16S rRNA gene V3–V4, primers 341F/805R, 2 × 250 bp, one run). Rhizosphere (soil attached to roots) and bulk soil from every plot: 2 sites (Kentland Farm, Blacksburg, VA; Eastern Virginia AREC, Warsaw, VA) × 6 Plant Introduction lines (3 high, 3 low root:shoot) × 4 blocks, pod stage, 2025. 94 samples pass QC.
+Metadata: sample table (TSV: site, compartment, plot, block, genotype) and plot-level field data (CSV: N₂O, CO₂, soil moisture and temperature, root and shoot biomass, nodules).
+Reference databases: SILVA 138 (99%) for taxonomy; NCBI 16S RefSeq type material for naming Pseudomonas variants.
+Source: field trial of the Gan lab (Virginia Tech); earlier per-site processed files are kept only for comparison.
+3. Two analytical approaches considered
+4. Selected approach and justification
+We selected Approach A. (1) iCAMP reached 10–160% higher accuracy than the whole-community null model on simulated communities (Ning et al. 2020) and reports processes per phylogenetic bin, which revealed that one Pseudomonas lineage drove the Kentland pattern. (2) ASVs are exact, reproducible labels (Callahan et al. 2016, 2017), needed to track which variant won each plot. (3) Differential-abundance tools disagree widely (Nearing et al. 2022); ANCOM-BC2 corrects for compositional bias and handles repeated measures such as the paired samples within a plot (Lin & Peddada 2024). (4) A split-plot PERMANOVA matches the design: site varies between plots, compartment within plots. The main cost, computing time, was handled on Virginia Tech's HPC cluster.
+5. Pipeline outline and expected outputs
+Primer removal and QC: cutadapt in QIIME 2 (Bolyen et al. 2019) → trimmed reads (97% kept)
+Denoising: DADA2: truncation 280/200 chosen by a pilot, one error model per run, chimera and length filters → ASV table (80,049 ASVs; median 334,768 reads per sample)
+Taxonomy and tree: SILVA 138 naive-Bayes classifier (Quast et al. 2013); MAFFT/FastTree → taxonomy, rooted tree, phyloseq object
+Diversity: rarefy to 80,000 reads; Hill numbers; mixed models with block and plot → alpha-diversity table and figure
+Composition: genus Bray–Curtis PCoA; split-plot PERMANOVA → variance explained by site, compartment, genotype
+Enrichment: ANCOM-BC2, rhizosphere vs own-plot bulk soil, per site; shared core ASVs → enriched/depleted genera, shared core
+Assembly: iCAMP per site (framework of Vellend 2010; Stegen et al. 2013); bootstrap 95% CIs → selection/dispersal/drift shares per group and per bin
+Pseudomonas variants: BLAST against NCBI type strains; winner per plot; PERMANOVA vs genotype → putative names, winner map
+Final outputs: result tables and figures for each step, a methods document, a conference poster and a 5-minute talk.
+6. Validation strategy
+Against established processing: compare with the earlier per-site pipeline; taxonomy from forward reads alone vs merged reads (r ≥ 0.996).
+Method agreement: ANCOM-BC2 vs a CLR-based Wilcoxon test (consensus, as Nearing et al. 2022 recommend); PERMANOVA on six distance measures.
+Sensitivity and uncertainty: unfiltered vs prevalence-filtered tables; iCAMP rerun with a stricter prevalence filter; bootstrap 95% CIs.
+Null and power checks: genotype-specific ASV counts vs 999 permutations; power simulation for genotype effects.
+Cross-check with Approach B and the reference paper: βNTI/RC-Bray on the same data (planned), and whether the rhizosphere is again a selected subset of bulk soil, as in Mendes et al. (2014).
+References
+Bolyen E et al. 2019. QIIME 2. Nat Biotechnol 37:852–857. https://doi.org/10.1038/s41587-019-0209-9
+Callahan BJ et al. 2016. DADA2. Nat Methods 13:581–583. https://doi.org/10.1038/nmeth.3869
+Callahan BJ et al. 2017. Exact sequence variants should replace OTUs. ISME J 11:2639–2643. https://doi.org/10.1038/ismej.2017.119
+Edgar RC. 2013. UPARSE. Nat Methods 10:996–998. https://doi.org/10.1038/nmeth.2604
+Lin H, Peddada SD. 2024. ANCOM-BC2. Nat Methods 21:83–91. https://doi.org/10.1038/s41592-023-02092-7
+Love MI et al. 2014. DESeq2. Genome Biol 15:550. https://doi.org/10.1186/s13059-014-0550-8
+Mendes LW et al. 2014. Microbial community selection in soybean rhizosphere. ISME J 8:1577–1587. https://doi.org/10.1038/ismej.2014.17
+Nearing JT et al. 2022. Differential abundance methods across 38 datasets. Nat Commun 13:342. https://doi.org/10.1038/s41467-022-28034-z
+Ning D et al. 2020. iCAMP. Nat Commun 11:4717. https://doi.org/10.1038/s41467-020-18560-z
+Quast C et al. 2013. The SILVA database. Nucleic Acids Res 41:D590–D596. https://doi.org/10.1093/nar/gks1219
+Stegen JC et al. 2013. Quantifying community assembly processes. ISME J 7:2069–2079. https://doi.org/10.1038/ismej.2013.93
+Vellend M. 2010. Conceptual synthesis in community ecology. Q Rev Biol 85:183–206. https://doi.org/10.1086/652373
+A. ASV + compositional + bin-level null model (selected) | B. OTU + count-based + community-level null model
+Methods | DADA2 ASVs; ANCOM-BC2 paired by plot; split-plot PERMANOVA; iCAMP (phylogenetic bins) | 97% OTUs (UPARSE); DESeq2; PERMANOVA; βNTI / RC-Bray for the whole community
+Scientific relevance | Exact variants let us follow individual Pseudomonas winners per plot; processes estimated per lineage | One assembly answer per community; close Pseudomonas variants merge into one OTU
+Feasibility | Heavy: ~1,000 null communities per bin per plot pair; needs HPC (about one day per site) | Faster and widely used; runs on a workstation
+Expected outcome | Process shares per site, compartment and lineage; compositionally corrected enrichment | Community-level process shares; enrichment lists more sensitive to library size
+Limitations | Processes are inferred, not measured; V3–V4 limits species names | Lower accuracy on simulated data; OTU labels not reproducible across studies; DA results vary by tool
